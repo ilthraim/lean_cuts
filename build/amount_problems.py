@@ -9,7 +9,7 @@ For each name (an existing dataset problem with at least one bitshrink):
   3. problems/<Name>Amt/{miter.btor, miter.info, meta.json}, an index entry (build rebuild_max,
      objective lex(cuts,bits)) and the set "amount"
   4. build/difftest.py --amount-fields (writes PapercutsLean/Gen/<Name>Amt.lean and checks it
-     against smt_ec's btor2z3), at the widest amounts and against builds with random amounts
+     against btorsim), at the widest amounts and against builds with random amounts
 A cut held off in the 1-bit problem as inert can be live here: a wider shrink changes more.
 """
 from __future__ import annotations
@@ -62,7 +62,7 @@ def build(name: str, index: dict) -> str:
     d = os.path.join("problems", new)
     res = run([EC_PY, "build/difftest.py", f"{d}/miter.btor", f"{d}/miter.info", new, "--traces", "10",
                "--cycles", "12", "--meta", f"{d}/meta.json", "--amount-fields"]).strip().splitlines()[-1]
-    # amounts between 0 and the widest: the z3 side runs builds muxed with random amounts
+    # amounts between 0 and the widest: btorsim runs builds muxed with random amounts
     for seed in RAND_SEEDS:
         run([PC_PY, "build/amount_build.py", design, "--mode", "rand", "--seed", str(seed)])
         run([PC_PY, "build/real_miter.py", design, "--rebuilt", "work/rebuild_rand"])
@@ -71,7 +71,7 @@ def build(name: str, index: dict) -> str:
         res += "; rand seed %d: " % seed + run(
             [EC_PY, "build/difftest.py", f"{d}/miter.btor", f"{d}/miter.info", new, "--traces", "10",
              "--cycles", "12", "--meta", f"{d}/meta.json", "--amount-fields", "--seed", str(seed),
-             "--z3-btor", rm["btor"], "--z3-info", rm["info"], "--z3-meta", os.path.join(rd, "meta.json")]
+             "--ref-btor", rm["btor"], "--ref-info", rm["info"], "--ref-meta", os.path.join(rd, "meta.json")]
         ).strip().splitlines()[-1].split(": ", 1)[1]
     held = [p for p in old["pin_zero"] if p not in meta["pin_zero"]]
     return (f"{new}: {len(meta['selects'])} selects ({len(meta['shrink'])} with amounts), "

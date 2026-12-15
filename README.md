@@ -92,5 +92,6 @@ Both copies of the design start from the same arbitrary power-up state (register
 value are free and shared) and run in lockstep on the same inputs; a cut set is valid if the
 outputs agree on every cycle of every run. This is stronger than equivalence from a reset state,
 so a cut set valid here is valid under any reset. The BTOR2 -> Lean translation
-(`build/btor2lean.py`) is trusted; `build/difftest.py` checks it against an independent BTOR2
-interpreter on random traces.
+(`build/btor2lean.py`) is trusted; `build/difftest.py` checks it against btorsim, the reference BTOR2
+simulator of Btor2Tools, on random traces (`build/difftest_all.sh` runs every problem; the last
+run's log is `results/difftest.txt`).

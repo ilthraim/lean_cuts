@@ -1,6 +1,6 @@
 #!/bin/sh
 # Regenerate every problem from problems/<Name>/ with the current emitter and difftest it against
-# smt_ec's btor2z3 (difftest.py writes PapercutsLean/Gen/<Name>.lean as it goes).
+# btorsim, the reference BTOR2 simulator (difftest.py writes PapercutsLean/Gen/<Name>.lean as it goes).
 #   PAPERCUTS_WORKSPACE=... sh build/regen_all.sh [traces] [cycles]
 set -e
 cd "$(dirname "$0")/.."
