@@ -1,0 +1,121 @@
+{
+ "duration_api_ms": 105426,
+ "stop_reason": "end_turn",
+ "session_id": "dd9f12b0-49e0-4607-aa42-70236acc3259",
+ "total_cost_usd": 0.8366661999999999,
+ "usage": {
+  "input_tokens": 22,
+  "cache_creation_input_tokens": 62982,
+  "cache_read_input_tokens": 517511,
+  "output_tokens": 11461,
+  "output_tokens_details": {
+   "thinking_tokens": 5571
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 62982,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 992,
+    "cache_read_input_tokens": 66214,
+    "cache_creation_input_tokens": 1102,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1102
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 22,
+   "outputTokens": 11461,
+   "cacheReadInputTokens": 517511,
+   "cacheCreationInputTokens": 62982,
+   "webSearchRequests": 0,
+   "costUSD": 0.8366661999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5571,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 62982,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 14,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The file compiles with no errors and no `sorry`. I only replaced the `sorry` and added helper declarations directly before `max_cut_set`.\n\nOne thing to know about the axiom check: `lean_verify` lists, besides the three standard axioms, some extra `..._native.bv_decide.ax_*` axioms. These come from `bv_decide`, which records its native verification steps that way, and the hints recommended `bv_decide`. I didn't write any `axiom` declaration or use `native_decide`. But if your checker rejects any axiom outside the standard three, it will flag this proof.\n\n**Maximal cut set: {pc_sel135, pc_sel136}, so card = 2.** No select bit appears anywhere in the `mod` next-state functions. Cuts 135 and 136 don't appear in `check` either, so turning them on changes nothing. The other 16 cuts each only change an output in `check`.\n\n**Invariant:** the modified state equals a field-by-field copy of the golden state (`m = cp g`).\n- **Power-up:** the allowed start states already have every field equal.\n- **One step:** `step_cp` proves `mod.step S (cp g) i = cp (orig.step g i)` for any `S`, with one `bv_decide` call for each of the 21 registers.\n- **Outputs:** with the copied state and `bestSel`, `check` reduces to a tautology that `bv_decide` closes.\n\n**Refuting larger sets:** `valid_check` applies `Valid` at cycle 0 with the copied start state, so the check must hold for any state and any input. `bits_zero` plugs in 12 concrete state/input pairs:\n- **Five read tests (cuts 137\u2013140, 289, 290):** most use a state with `rrtc_ctrl = 0x40000001` and everything else 0, reading addresses 0, 4, 8 and 12. Removing a case in the read mux makes it return `rrtc_ctrl` instead of 0, and bit 30 = 1 with bit 29 = 0 breaks `wb_inta_o` under cut 289. The fifth test uses `rrtc_ctrl = 0x20000000` to break `wb_inta_o` under cut 290.\n- **Seven bus tests (cuts 141\u2013150):** different combinations of `wb_cyc_i`, `wb_stb_i`, address decoding and `wb_sel_i` break `wb_ack_o` or `wb_err_o`.\n\nOne `bv_decide` call over all 12 facts shows that all 16 of those select bits must be 0. Cuts 135 and 136 can add at most 1 each, so any valid assignment has at most 2 cuts on, which is what `bestSel` has.",
+ "ttft_ms": 1607,
+ "type": "result",
+ "duration_ms": 136492,
+ "uuid": "f4541afe-3534-4713-b17e-ee1c76549ef2",
+ "ttft_stream_ms": 1132,
+ "time_to_request_ms": 368,
+ "first_content_frame_ms": 1134,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-opus-5-5": {
+   "inputTokens": 22,
+   "outputTokens": 11461,
+   "cacheReadInputTokens": 517511,
+   "cacheCreationInputTokens": 62982,
+   "webSearchRequests": 0,
+   "costUSD": 0.8366661999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5571,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 62982,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2026-12-07T08:27:35.798Z",
+ "written_at": "2026-12-03T22:07:46.800Z"
+}

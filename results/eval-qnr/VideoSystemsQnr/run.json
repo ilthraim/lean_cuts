@@ -1,0 +1,120 @@
+{
+ "name": "VideoSystemsQnr",
+ "tag": "eval-qnr",
+ "problem_sha256": "162a240be9bc55b3a451819469e1fc04f8a32026841343af34f90ff9739f624f",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": true,
+ "auto_memory": false,
+ "condition": {
+  "helpers": false,
+  "source": false
+ },
+ "started_utc": "2026-12-14T02:31:39+00:00",
+ "wall_s": 1089.4,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 7.1279996,
+ "turns": 66,
+ "duration_ms": 1085176,
+ "duration_api_ms": 950082,
+ "usage": {
+  "input_tokens": 82,
+  "cache_creation_input_tokens": 469946,
+  "cache_read_input_tokens": 5700418,
+  "output_tokens": 111401,
+  "output_tokens_details": {
+   "thinking_tokens": 60533
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 469946,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 82,
+   "outputTokens": 111401,
+   "cacheReadInputTokens": 5700418,
+   "cacheCreationInputTokens": 469946,
+   "webSearchRequests": 0,
+   "costUSD": 7.1279996,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 60533,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 469946,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 13,
+  "Grep": 6,
+  "Glob": 2,
+  "Edit": 26,
+  "ToolSearch": 1,
+  "mcp__lean-lsp__lean_diagnostic_messages": 17
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 30,
+ "proof_lines": 490,
+ "witness": {
+  "pc_sel13": 1,
+  "pc_sel15": 1,
+  "pc_sel_jpeg_qnr_divider_12": 1,
+  "pc_sel_jpeg_qnr_divider_18": 1,
+  "pc_sel_jpeg_qnr_divider_19": 1,
+  "pc_sel_jpeg_qnr_divider_21": 1,
+  "pc_sel_jpeg_qnr_divider_divider_2": 1,
+  "pc_sel_jpeg_qnr_divider_divider_10": 1,
+  "pc_sel_jpeg_qnr_divider_divider_12": 1,
+  "pc_sel_jpeg_qnr_divider_divider_14": 1,
+  "pc_sel_jpeg_qnr_divider_divider_18": 1,
+  "pc_sel_jpeg_qnr_divider_divider_24": 1,
+  "pc_sel_jpeg_qnr_divider_divider_25": 1
+ },
+ "objective": {
+  "card": 13
+ },
+ "versions": {
+  "repo_commit": "fd2273a39679fdebdfe37f5f3692e1713593d745",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles with no errors or warnings and no `sorry`. `witness`, `witness_max` and `max_cut_set` (proved as `exact \u27e8witness, witness_max\u27e9`) are all in place.\n\n**Maximal cut set: 13 cuts.** In the model, 21 select bits are never read by the step functions or the check, so turning them on changes nothing. Pair constraints cap how many of them can be on at once at 13. The witness turns on `pc_sel13`, `pc_sel15`, divider cuts 12, 18, 19 and 21, and divider_divider cuts 2, 10, 12, 14, 18, 24 and 25. All 41 cuts that the design does read turn out to be invalid from power-up.\n\n**Validity.** I used `Miter.valid_of_inv` with the invariant `m = toMod g`: the muxed state equals the golden state field by field. One step preserves it (`witness_step`): `simp` handles most fields and `bv_decide` closes the rest. The only field that needed it is `divider_iz`, whose sign-extend/negate expression is written differently in the two copies.\n\n**Refuting larger sets.** I proved each of the 41 read cuts must be 0 in any admissible valid assignment, one lemma per cut. Each lemma picks a concrete starting state (golden and muxed equal) and a concrete input sequence, and shows the check fails at a chosen cycle. The cuts are handled in layers, from the outputs back into the divider, so each layer can assume the earlier ones are already 0:\n- **Cycle 0:** `douten` forced to 0 (`pc_sel16`).\n- **Cycle 1:** the `qnt_cnt`, `dep` and `rq` cuts.\n- **Cycle 2:** the `divider_q` cuts.\n- **Cycle 3:** the `divider_divider_q` gating and the `spipe` gating.\n- **Cycles 4\u20135:** the divider's `q_pipe`, `s_pipe` and `d_pipe` gating and its add/subtract cuts.\n- **Cycles 15\u201316:** the cuts at the divider input (loading `id` and `iz`, the negation, the two bit-shrinks, and `pc_sel12`). A difference there has to pass through the whole 12-stage divider pipeline before it shows up on `dout`.\n\nThe deep traces are chosen so that the other cuts still undecided at that point have no effect. For example, the inputs reload the same value a register already holds, or feed `din = 0`, so either branch of a cut gives the same result and `simp` drops it. With that, `simp` evaluates each trace with the remaining cut bits left symbolic, and `bv_decide` finishes the few short traces where a branch stays open. Where a cut's partner must be off, that fact comes from `admissible`. `card_bound` then gives `card S \u2264 13` for every admissible valid `S`, using the pair constraints on the free cuts.\n\nThe file also contains scratch-free helper defs (`selZ`, `toMod`, test states and inputs) and nine `set_option maxHeartbeats 4000000 in` lines for the long pipeline traces, which is the allowed maximum."
+}

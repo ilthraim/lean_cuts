@@ -1,0 +1,104 @@
+{
+ "name": "Fht",
+ "tag": "eval-small",
+ "problem_sha256": "2a9df414e00b03f35275d86753f2a62990b6a43acea57e83acbe268c970ae240",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": false,
+ "started_utc": "2026-12-09T22:11:39+00:00",
+ "wall_s": 156.5,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 0.8296674,
+ "turns": 11,
+ "duration_ms": 149023,
+ "duration_api_ms": 135916,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 60167,
+  "cache_read_input_tokens": 153617,
+  "output_tokens": 15878,
+  "output_tokens_details": {
+   "thinking_tokens": 9416
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 60167,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 15878,
+   "cacheReadInputTokens": 153617,
+   "cacheCreationInputTokens": 60167,
+   "webSearchRequests": 0,
+   "costUSD": 0.8296674,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 9416,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 60167,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 2,
+  "Edit": 4,
+  "ToolSearch": 1,
+  "mcp__lean-lsp__lean_diagnostic_messages": 3
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 11,
+ "proof_lines": 160,
+ "witness": {
+  "pc_sel1": 1,
+  "pc_sel6": 1,
+  "pc_sel7": 1,
+  "pc_sel9": 1
+ },
+ "objective": {
+  "card": 4
+ },
+ "versions": {
+  "repo_commit": "ecbe4ff5c63f6d4a73828ac8db78e440e48fd9f9",
+  "repo_dirty": false,
+  "claude_code": "2.1.330 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "The proof is finished, and `Problem.lean` now compiles with no errors and no `sorry`. The only remaining messages are \"unused simp argument\" lint warnings.\n\n**Maximal cut set (`witness`):** `pc_sel1`, `pc_sel6`, `pc_sel7` and `pc_sel9` are on, for a card of 4.\n- **`pc_sel1`:** with the \"keep-true\" cut, the 2-bit counter always does `cnt+1`. Going from 3 to 0 happens by overflow anyway, so nothing changes.\n- **`pc_sel6`, `pc_sel7`:** these select bits never appear in the modified design, so turning them on has no effect.\n- **`pc_sel9`:** this clears the top bit of `temp_d`. That only matters when `cnt=3`, and the values it affects are overwritten (at `cnt=0`) before anything reads them.\n\n**Invariant (`Inv`):**\n- `data_o`, `cnt` and `data_d` are equal in both copies.\n- `cnt = 0 \u2228 comp_d` is equal.\n- `cnt = 3 \u2192 temp_d` is equal.\n\nI applied it with `Miter.valid_of_inv`. The step and check obligations are each closed by `simp only [...]` followed by `bv_decide`, with the input and states fully symbolic.\n\n**Refuting larger sets:** Each of the other 10 cuts gets its own lemma: if `sel` is admissible and valid, that cut is 0, whatever the other bits are.\n- **How each refutation works:** a short run of 1 to 3 cycles with reset held inactive (`reset=1`, the design runs normally) and `data_i=0`. It starts from a hand-picked shared state, with the pipeline already loaded or one register non-zero. `bv_decide` then shows the outputs differ, with all `Sel` fields left symbolic.\n- **Order:**\n  1. `pc_sel3` is refuted first, using only admissibility (which forces `pc_sel2=0`).\n  2. The rest (`pc_sel0`, `pc_sel2`, `pc_sel4`, `pc_sel5`, `pc_sel8`, `pc_sel11`, `pc_sel12`, `pc_sel13`, `pc_sel14`) may then assume `pc_sel3=0`. `pc_sel0` also uses admissibility to get `pc_sel1=0`.\n\nWith those 10 bits at 0, `card` is at most 4, which `simp` + `omega` closes using the 1-bit bounds (`isLt`) on the four remaining fields. `max_cut_set` is `\u27e8witness, witness_max\u27e9`."
+}

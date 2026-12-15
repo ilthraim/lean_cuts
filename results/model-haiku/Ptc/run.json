@@ -1,0 +1,107 @@
+{
+ "name": "Ptc",
+ "tag": "model-haiku",
+ "problem_sha256": "74a5e0c43afa9abb029c9434eaa8cd12363e77f3b913d49767d76fd15d4337fb",
+ "model_requested": "haiku",
+ "effort": "default",
+ "models_used": [
+  "claude-haiku-5-5"
+ ],
+ "budget_usd": 10.0,
+ "max_turns": 100,
+ "timeout_s": 1800,
+ "isolate_config": true,
+ "auto_memory": false,
+ "condition": {
+  "helpers": false,
+  "source": false,
+  "persist": false
+ },
+ "started_utc": "2026-12-14T21:15:42+00:00",
+ "wall_s": 385.2,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 0.15495611999999997,
+ "turns": 9,
+ "duration_ms": 382206,
+ "duration_api_ms": 305751,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 100630,
+  "cache_read_input_tokens": 531520,
+  "output_tokens": 73556,
+  "output_tokens_details": {
+   "thinking_tokens": 65631
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 100630,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 73556,
+   "cacheReadInputTokens": 531520,
+   "cacheCreationInputTokens": 100630,
+   "webSearchRequests": 0,
+   "costUSD": 0.15495611999999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 65631,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 100630,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 2,
+  "Edit": 3,
+  "mcp__lean-lsp__lean_diagnostic_messages": 2,
+  "mcp__lean-lsp__lean_verify": 1
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 7,
+ "proof_lines": 147,
+ "witness": {},
+ "objective": {
+  "card": 0
+ },
+ "solution_scrubbed": false,
+ "versions": {
+  "repo_commit": "59aa2d0602fc16c18d6a31ab14a90aea72b49842",
+  "repo_dirty": true,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "The file compiles with no errors and no `sorry`. The maximal cut set is the empty one: every cut is switched off, so `witness` has all 21 bits at 0 and `card witness = 0`.\n\n**Why only the empty set is valid.** Power-up states are free and shared, so validity must hold on every diagonal pair (golden state equal to muxed state) at cycle 0, and the pwm register must agree after one step.\n\n- **Output-side cuts (34\u201346).** Each one makes the check mismatch on some input from a diagonal state. Cuts 34\u201336 change `wb_dat_o`. Cuts 41\u201346 change `wb_err_o`, and the golden err depends on `cyc`, `stb`, decoding and `sel` in a way no single select can reproduce. Cuts 37\u201340 change `wb_ack_o`, and with err fixed to golden they still mismatch.\n- **Pwm cuts (24\u201327, 101, 102, 135, 136).** The golden next value is `0` on reset-or-lrc-match, `1` on hrc-match, else hold. Matching it on all states forces `s24 = s26 = s27 = 0`, `s25 = 0`, `s101 = s102 = 0`, `s135 = s136 = 0`.\n\n**Proof structure.**\n- `witness` is the all-zero `Sel`. `witness_valid` uses `Miter.valid_of_inv` with the invariant `t = dg s` (mod state equals golden state), with `bv_decide` for the field equalities and the check.\n- `bits_zero` takes any valid `S`. It instantiates validity at fixed concrete states and inputs: a 19-point cycle-0 grid over `cyc`, `stb`, `sel`, and address decoding, plus five one-step pwm instances (reset asserted, and each lrc/hrc match combination). `bv_decide` then forces all 21 bits to 0.\n- `witness_max` concludes that any admissible valid `S` has `card S = 0`, so `card S \u2264 card witness`.\n- `max_cut_set := \u27e8witness, witness_max\u27e9`.\n\nThe proof uses `bv_decide`, so `lean_verify` lists `_native.bv_decide.ax` axioms alongside the standard ones. This is the standard footprint of `bv_decide`, which the hints recommend, but it is not `native_decide`. If the checker rejects it, the proof would need a `decide`-based replacement."
+}

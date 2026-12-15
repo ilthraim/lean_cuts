@@ -1,0 +1,100 @@
+{
+ "name": "CaPrng",
+ "tag": "eval-small",
+ "problem_sha256": "1fd72fd29730de46c0a93c10d22d2a0f560cc4a818cf24217636fd012f08e7c1",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": false,
+ "started_utc": "2026-12-09T22:14:26+00:00",
+ "wall_s": 183.5,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 1.0102434,
+ "turns": 12,
+ "duration_ms": 178580,
+ "duration_api_ms": 120213,
+ "usage": {
+  "input_tokens": 16,
+  "cache_creation_input_tokens": 82885,
+  "cache_read_input_tokens": 246697,
+  "output_tokens": 14888,
+  "output_tokens_details": {
+   "thinking_tokens": 5187
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 82885,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 16,
+   "outputTokens": 14888,
+   "cacheReadInputTokens": 246697,
+   "cacheCreationInputTokens": 82885,
+   "webSearchRequests": 0,
+   "costUSD": 1.0102434,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5187,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 82885,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 3,
+  "Grep": 3,
+  "ToolSearch": 1,
+  "Edit": 2,
+  "mcp__lean-lsp__lean_diagnostic_messages": 2
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 16,
+ "proof_lines": 206,
+ "witness": {},
+ "objective": {
+  "card": 0
+ },
+ "versions": {
+  "repo_commit": "ecbe4ff5c63f6d4a73828ac8db78e440e48fd9f9",
+  "repo_dirty": false,
+  "claude_code": "2.1.330 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "The proof is complete: `Problem.lean` compiles with no errors and no `sorry`. The only diagnostic is a linter warning about an unused simp argument (`mkIn`), which doesn't affect compilation.\n\n**Cut set proved maximal:** the empty set. `witness` has all 14 select bits at 0, so `card = 0`. Every cut, alone or combined with others, changes the output.\n\n**Invariant:** the corresponding registers are equal (`ca_state_reg` and `update_rule_reg`). With all cuts off, `mod` computes the same thing as `orig`, so `bv_decide` proves the invariant is preserved and implies the check.\n\n**Refuting larger sets:** I proved each select bit must be 0 for any valid assignment, one bit at a time. Each lemma `cK` may assume the bits already proved 0, which makes each counterexample hold whatever the remaining bits are; this ordering also covers the admissibility pairs. Each refutation uses one concrete starting state and one or two input cycles, plus `bv_decide` over the select bits that are still free:\n- **sel10:** fails at cycle 0, starting from state `0x80000000`, because the check zeroes bit 31.\n- **sel1, then sel0:** \"always reset\" and \"never reset\", refuted with state `1`.\n- **sel5, sel4, sel9, sel8, sel14, sel15, sel7, sel6:** the write-enable and load-pattern cuts, refuted with state `1`, rule `0`, init pattern `2`, and suitable `load_init_pattern` / `next_pattern` values. Each fails after one step.\n- **sel12:** refuted with state all ones, rule `0x80` and `next_pattern` set. The original's next state is all ones; the modified copy's is 0.\n- **sel3, then sel2:** the rule-register cuts need two cycles: load rule `0xFF` (or not), then step the pattern.\n\nBits removed by the cuts I have to show that every admissible valid assignment has `card \u2264 0`."
+}

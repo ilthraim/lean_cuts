@@ -1,0 +1,16 @@
+{
+ "name": "VideoSystemsQnr",
+ "tag": "run3",
+ "model": "opus",
+ "status": "finished",
+ "wall_s": 2071.3,
+ "cost_usd": 6.6595097999999995,
+ "turns": 97,
+ "accepted": true,
+ "reason": null,
+ "bv_decide_native": 55,
+ "proof_lines": 565,
+ "agent_summary": "very corresponding register is equal.\n- `usedEq` / `step_congr` / `check_congr` show that two assignments agreeing on the 41 used bits have the same `mod.step` and `check`. So my assignment is valid exactly when the all-zero one is.\n- For the all-zero assignment, preservation is checked field by field with `bv_decide`, and the output check follows from equal registers.\n\n**Refuting larger sets:** I showed that every admissible valid assignment has all 41 used bits at 0. Then `card_le` (using the pair limits from `admissible` and `omega`) bounds `card` by 13. The refutations come in a fixed order, and each lemma may assume the earlier bits are already 0:\n- **32 shallow/mid cuts** (output control, `rq`, `divider_q`, `divider_divider_q`, `spipe` enable, `q_pipe`/`s_pipe`/`d_pipe` enables and sign conditions): each uses a hand-picked power-up state with the relevant register preloaded. The check fails within 0\u20135 cycles. The proof unfolds the trace with `simp`, leaving the other select bits symbolic, and closes it with `bv_decide` plus admissibility.\n- **9 deep cuts** that enter at the head of the divider pipeline (`divider_0`\u2013`5`, `divider_14`, `divider_15`, `pc_sel12`): these need 15\u201316 cycles to reach the output.\n  - For each one I build a concrete assignment from the still-free deep bits, and `valid_congr` transfers validity to it.\n  - A `decide +kernel` lemma then checks the concrete trace for every admissible combination of those free bits, up to 128 combinations for one cut.",
+ "archive": true,
+ "note": "run before the repository split: older prompt (no witness), default effort, older Gen file header; witness, if present, read off solution.lean by hand"
+}

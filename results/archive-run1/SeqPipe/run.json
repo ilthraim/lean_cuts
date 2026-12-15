@@ -1,0 +1,16 @@
+{
+ "name": "SeqPipe",
+ "tag": "run1",
+ "model": "opus",
+ "status": "finished",
+ "wall_s": 40.3,
+ "cost_usd": 0.19912439999999998,
+ "turns": 8,
+ "accepted": true,
+ "reason": null,
+ "bv_decide_native": 0,
+ "proof_lines": 37,
+ "agent_summary": ".lean` now compiles with no errors and no `sorry`.\n\n**Maximal cut set:** only `pc_sel3 = 1`, so the cardinality is 1. In this model `pc_sel3` affects nothing. The other three cuts each change the behaviour that can be seen at the output:\n- `pc_sel0` removes the saturation at 255, so the sum wraps instead.\n- `pc_sel1` clears bit 7 of `q0` before the add.\n- `pc_sel2` forces the enable on.\n\n**Invariant (`sel3_valid`):** corresponding registers are equal: `q`, `p1` and `q0` match between the golden and modified copies. It holds at power-up because every register starts at 0. With `pc_sel0`, `pc_sel1` and `pc_sel2` all off, the modified `q0` update is the same as the golden one, which `bv_decide` confirms after unfolding. The pipeline registers just copy along, and `q` being equal gives the output check.\n\n**Refuting larger sets:** all runs start from the all-zero state, and each uses one input repeated every cycle.\n- Input `d=1, en=0, rst=0`, checked at cycle 3: if `pc_sel2` is on, the modified `q0` becomes 1 while the golden one stays at 0, and that difference reaches `q` two cycles later.\n- Input `d=128, en=1, rst=0`, checked at cycle 4: the golden `q0` goes 128 \u2192 255 (saturated). If `pc_sel0` or `pc_sel1` is on, the modified copy gets 0 or 128 instead.\n\nThe proof splits the selector into its four 1-bit fields and checks all 16 combinations. Each one is either settled directly with `card \u2264 1` by `decide`, or one of the two runs above evaluates to a false check, also by `decide`.",
+ "archive": true,
+ "note": "run before the repository split: older prompt (no witness), default effort, older Gen file header; witness, if present, read off solution.lean by hand"
+}

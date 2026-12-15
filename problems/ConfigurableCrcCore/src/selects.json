@@ -1,0 +1,98 @@
+{
+ "pc_sel0": {
+  "module": "cfg_crc",
+  "muxed_select": "pc_sel0",
+  "type": "if(keep-false)",
+  "line": 18,
+  "golden": "golden/cfg_crc.sv",
+  "muxed": "muxed/cfg_crc_muxed.sv"
+ },
+ "pc_sel1": {
+  "module": "cfg_crc",
+  "muxed_select": "pc_sel1",
+  "type": "if(keep-true)",
+  "line": 18,
+  "golden": "golden/cfg_crc.sv",
+  "muxed": "muxed/cfg_crc_muxed.sv"
+ },
+ "pc_sel2": {
+  "module": "cfg_crc",
+  "muxed_select": "pc_sel2",
+  "type": "if(keep-false)",
+  "line": 21,
+  "golden": "golden/cfg_crc.sv",
+  "muxed": "muxed/cfg_crc_muxed.sv"
+ },
+ "pc_sel3": {
+  "module": "cfg_crc",
+  "muxed_select": "pc_sel3",
+  "type": "if(keep-true)",
+  "line": 21,
+  "golden": "golden/cfg_crc.sv",
+  "muxed": "muxed/cfg_crc_muxed.sv"
+ },
+ "pc_sel4": {
+  "module": "cfg_crc",
+  "muxed_select": "pc_sel4",
+  "type": "if(keep-false)",
+  "line": 24,
+  "golden": "golden/cfg_crc.sv",
+  "muxed": "muxed/cfg_crc_muxed.sv"
+ },
+ "pc_sel5": {
+  "module": "cfg_crc",
+  "muxed_select": "pc_sel5",
+  "type": "if(keep-true)",
+  "line": 24,
+  "golden": "golden/cfg_crc.sv",
+  "muxed": "muxed/cfg_crc_muxed.sv"
+ },
+ "pc_sel6": {
+  "module": "cfg_crc",
+  "muxed_select": "pc_sel6",
+  "type": "binop(xor,keep-left)",
+  "line": 12,
+  "golden": "golden/cfg_crc.sv",
+  "muxed": "muxed/cfg_crc_muxed.sv"
+ },
+ "pc_sel7": {
+  "module": "cfg_crc",
+  "muxed_select": "pc_sel7",
+  "type": "binop(xor,keep-right)",
+  "line": 12,
+  "golden": "golden/cfg_crc.sv",
+  "muxed": "muxed/cfg_crc_muxed.sv"
+ },
+ "pc_sel8": {
+  "module": "cfg_crc",
+  "muxed_select": "pc_sel8",
+  "type": "binop(xor,keep-left)",
+  "line": 25,
+  "golden": "golden/cfg_crc.sv",
+  "muxed": "muxed/cfg_crc_muxed.sv"
+ },
+ "pc_sel9": {
+  "module": "cfg_crc",
+  "muxed_select": "pc_sel9",
+  "type": "binop(xor,keep-right)",
+  "line": 25,
+  "golden": "golden/cfg_crc.sv",
+  "muxed": "muxed/cfg_crc_muxed.sv"
+ },
+ "pc_sel10": {
+  "module": "cfg_crc",
+  "muxed_select": "pc_sel10",
+  "type": "force-const(0)",
+  "line": 12,
+  "golden": "golden/cfg_crc.sv",
+  "muxed": "muxed/cfg_crc_muxed.sv"
+ },
+ "pc_sel11": {
+  "module": "cfg_crc",
+  "muxed_select": "pc_sel11",
+  "type": "force-const(1)",
+  "line": 12,
+  "golden": "golden/cfg_crc.sv",
+  "muxed": "muxed/cfg_crc_muxed.sv"
+ }
+}

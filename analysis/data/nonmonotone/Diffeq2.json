@@ -1,0 +1,44 @@
+{
+ "name": "Diffeq2",
+ "depth": 10,
+ "counts": {
+  "excluded": 5
+ },
+ "cuts": [
+  {
+   "cut": "pc_sel0",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 14.9,
+   "desc": "diffeq_f_systemC cut 0: if(keep-false), line 13"
+  },
+  {
+   "cut": "pc_sel1",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "diffeq_f_systemC cut 1: if(keep-true), line 13"
+  },
+  {
+   "cut": "pc_sel2",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.7,
+   "desc": "diffeq_f_systemC cut 2: if(keep-false), line 18"
+  },
+  {
+   "cut": "pc_sel3",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.2,
+   "desc": "diffeq_f_systemC cut 3: if(keep-true), line 18"
+  },
+  {
+   "cut": "pc_sel4",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 13.8,
+   "desc": "diffeq_f_systemC cut 4: bitshrink, line 10"
+  }
+ ]
+}

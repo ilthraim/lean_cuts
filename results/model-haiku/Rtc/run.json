@@ -1,0 +1,112 @@
+{
+ "name": "Rtc",
+ "tag": "model-haiku",
+ "problem_sha256": "afeaf2d131985034f8be561e3eed461b4989dd36804d24c28824fb0a51bbc163",
+ "model_requested": "haiku",
+ "effort": "default",
+ "models_used": [
+  "claude-haiku-5-5"
+ ],
+ "budget_usd": 10.0,
+ "max_turns": 100,
+ "timeout_s": 1800,
+ "isolate_config": true,
+ "auto_memory": false,
+ "condition": {
+  "helpers": false,
+  "source": false,
+  "persist": false
+ },
+ "started_utc": "2026-12-14T21:22:17+00:00",
+ "wall_s": 1657.0,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 0.3828065799999999,
+ "turns": 27,
+ "duration_ms": 1652364,
+ "duration_api_ms": 475738,
+ "usage": {
+  "input_tokens": 50,
+  "cache_creation_input_tokens": 169311,
+  "cache_read_input_tokens": 3198934,
+  "output_tokens": 112842,
+  "output_tokens_details": {
+   "thinking_tokens": 97844
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 169311,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 50,
+   "outputTokens": 112842,
+   "cacheReadInputTokens": 3198934,
+   "cacheCreationInputTokens": 169311,
+   "webSearchRequests": 0,
+   "costUSD": 0.3828065799999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 97844,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 169311,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 8,
+  "Grep": 2,
+  "Edit": 6,
+  "mcp__lean-lsp__lean_diagnostic_messages": 8,
+  "mcp__lean-lsp__lean_multi_attempt": 1,
+  "mcp__lean-lsp__lean_verify": 1
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 22,
+ "proof_lines": 355,
+ "witness": {
+  "pc_sel135": 1,
+  "pc_sel136": 1
+ },
+ "objective": {
+  "card": 2
+ },
+ "solution_scrubbed": false,
+ "versions": {
+  "repo_commit": "59aa2d0602fc16c18d6a31ab14a90aea72b49842",
+  "repo_dirty": true,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "The file compiles with no errors and no `sorry`. `max_cut_set` is proved from `witness` and `witness_max`.\n\n**Maximal cut set:** `pc_sel135` and `pc_sel136` on, all other 16 select bits off, so `card = 2`. Cuts 135 and 136 are referenced nowhere in the model, so they never change anything and are always valid. Every other cut is invalid.\n\n**Why the other cuts fail:**\n- **137\u2013140** (readback muxes): each one makes `wb_dat_o` take the wrong branch for its address, which mismatches at a concrete state.\n- **289, 290** (`wb_inta_o`): each mismatches on one of the two `rrtc_ctrl` bit patterns.\n- **145, 146** (`wb_err_o`): the error term either ignores `cyc`/`stb` or ignores `wb_sel`/`adr`, so it cannot equal the golden `cyc & stb & (~fd | sel\u226015)`.\n- **147\u2013150**: with 145/146 off, each still gives a mismatch at a concrete input.\n- **141\u2013144** (`wb_ack_o`): with the error path unchanged, each choice gives a wrong acknowledge at a concrete input.\n\n**Invariant:** the mod state equals the orig state, `orig = ofMod mod`, with `ofMod` a field-wise copy. `Miter.valid_of_inv` is applied with this relation. Every field's next-state equation is checked by `bv_decide`, and the check holds on equal states.\n\n**Refutations:** for `witness_max`, each invalid bit is forced off by a one-cycle `check` at a fixed power-up state and input, using `Miter.Valid` at `n = 0`. Earlier bits are used as hypotheses in later ones. `card_le` then sums the bounds for `card \u2264 2`.\n\n**Notes:**\n- The `bv_decide` proofs make the final theorem depend on `Papercuts.Gen.Rtc.*._native.bv_decide.ax_1_5` axioms, in addition to `propext`, `Classical.choice` and `Quot.sound`. `bv_decide` is the tool the hints recommend, but if the checker rejects those axioms, these are the lemmas responsible.\n- `set_option maxHeartbeats 4000000 in` is used once (on `fe_rrtc_ctrl`), within the allowed limit."
+}

@@ -1,0 +1,69 @@
+{
+ "design": "opencores__configurable_crc_core",
+ "btor": "miter.btor",
+ "info": "miter.info",
+ "pin_zero": [],
+ "exclusive": [
+  [
+   "pc_sel0",
+   "pc_sel1"
+  ],
+  [
+   "pc_sel2",
+   "pc_sel3"
+  ],
+  [
+   "pc_sel4",
+   "pc_sel5"
+  ],
+  [
+   "pc_sel6",
+   "pc_sel7"
+  ],
+  [
+   "pc_sel8",
+   "pc_sel9"
+  ],
+  [
+   "pc_sel10",
+   "pc_sel11"
+  ]
+ ],
+ "selects": [
+  "pc_sel0",
+  "pc_sel1",
+  "pc_sel2",
+  "pc_sel3",
+  "pc_sel4",
+  "pc_sel5",
+  "pc_sel6",
+  "pc_sel7",
+  "pc_sel8",
+  "pc_sel9",
+  "pc_sel10",
+  "pc_sel11"
+ ],
+ "cuts": {
+  "pc_sel0": "cfg_crc cut 0: if(keep-false), line 18",
+  "pc_sel1": "cfg_crc cut 1: if(keep-true), line 18",
+  "pc_sel2": "cfg_crc cut 2: if(keep-false), line 21",
+  "pc_sel3": "cfg_crc cut 3: if(keep-true), line 21",
+  "pc_sel4": "cfg_crc cut 4: if(keep-false), line 24",
+  "pc_sel5": "cfg_crc cut 5: if(keep-true), line 24",
+  "pc_sel6": "cfg_crc cut 6: binop(xor,keep-left), line 12",
+  "pc_sel7": "cfg_crc cut 7: binop(xor,keep-right), line 12",
+  "pc_sel8": "cfg_crc cut 8: binop(xor,keep-left), line 25",
+  "pc_sel9": "cfg_crc cut 9: binop(xor,keep-right), line 25",
+  "pc_sel10": "cfg_crc cut 10: force-const(0), line 12",
+  "pc_sel11": "cfg_crc cut 11: force-const(1), line 12"
+ },
+ "control_net": [],
+ "registers_dropped": [],
+ "nodes": 109,
+ "states": 2,
+ "inputs": 17,
+ "cegis_comb": {
+  "searched": 12,
+  "in_set": 0
+ }
+}

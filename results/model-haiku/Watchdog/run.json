@@ -1,0 +1,107 @@
+{
+ "name": "Watchdog",
+ "tag": "model-haiku",
+ "problem_sha256": "447d849234e060fc56f44996d4d57778fe3f36fb0d1252723da6c0eb7b6aacb7",
+ "model_requested": "haiku",
+ "effort": "default",
+ "models_used": [
+  "claude-haiku-5-5"
+ ],
+ "budget_usd": 10.0,
+ "max_turns": 100,
+ "timeout_s": 1800,
+ "isolate_config": true,
+ "auto_memory": false,
+ "condition": {
+  "helpers": false,
+  "source": false,
+  "persist": false
+ },
+ "started_utc": "2026-12-14T21:11:32+00:00",
+ "wall_s": 244.9,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 0.04670529,
+ "turns": 9,
+ "duration_ms": 241939,
+ "duration_api_ms": 233005,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 71873,
+  "cache_read_input_tokens": 409829,
+  "output_tokens": 56462,
+  "output_tokens_details": {
+   "thinking_tokens": 50982
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 71873,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 56462,
+   "cacheReadInputTokens": 409829,
+   "cacheCreationInputTokens": 71873,
+   "webSearchRequests": 0,
+   "costUSD": 0.04670529,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 50982,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 71873,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 2,
+  "Edit": 3,
+  "mcp__lean-lsp__lean_diagnostic_messages": 2,
+  "Grep": 1
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 3,
+ "proof_lines": 72,
+ "witness": {},
+ "objective": {
+  "card": 0
+ },
+ "solution_scrubbed": false,
+ "versions": {
+  "repo_commit": "59aa2d0602fc16c18d6a31ab14a90aea72b49842",
+  "repo_dirty": true,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles with no errors, no warnings, and no `sorry`. The maximal cut set is the empty one: every cut is off, so the maximum is 0 cuts.\n\n**Witness:** `def witness : Sel` has all 17 select bits at 0. The theorem `witness_max : miter.IsMax admissible card witness` is proved, and `max_cut_set` is closed by `exact \u27e8witness, witness_max\u27e9`.\n\n**Why nothing can be turned on.** Every cut changes one of three things the check compares directly, and the power-up states are free, so each change shows up on some cycle:\n- **Pc13/pc14 (forced-const on the `stb` read):** the check compares golden `stb` with the muxed `stb`, so forcing it constant fails on the first cycle.\n- **Pc9/pc10 (`stb` next-state):** the muxed `stb` next-state no longer equals `wb_stb & wb_cyc`.\n- **Pc0\u20133, 8, 11, 12, 15, 16 (`wb_dat_o` next-state):** the cut alters the load/decrement choice or the loaded value. Pc8 (bit-31 clear) only matters when `stb & we` and `dat_ir[31]`, which the free states allow.\n- **Pc4\u20137 (`wb_int_o` next-state):** each one changes the set/hold result for some state.\n\n**Invariant for validity.** The witness is proved valid with `Miter.valid_of_inv`, using `Inv s t` = \"all five registers equal\". With every cut off, both steps compute the same next state, so the invariant is preserved and the check holds.\n\n**Refutation of larger sets.** `witness_max` takes an arbitrary valid `sel'` and specializes `Valid` to nine concrete traces: two single-state checks at cycle 0 (for pc13/pc14), three cycle-1 checks from the zero state (for pc9/pc10 and the int bits), five cycle-1 checks on `wb_dat_o` states (ones, 0 with `dat_ir=5`, `stb=1`, `we=1`, and `dat_ir=0x80000000`), and three more cycle-1 checks on `wb_int_o` states (dat=5 with `stb=1`, zero state, dat=5 with `stb=0`). Each trace has no reset and inputs with reset released. `bv_decide` then forces all 17 bits to 0, and `card` of the all-zero assignment is 0. Admissibility is not needed for this step."
+}

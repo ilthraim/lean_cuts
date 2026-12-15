@@ -1,0 +1,110 @@
+{
+ "name": "CaPrngAmt",
+ "tag": "eval-amount",
+ "problem_sha256": "5dcff2e9ae0ac57fc77fb1d763bd13a7f56c22fb1988489b8cb595ab7057cc46",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": true,
+ "condition": {
+  "helpers": false,
+  "source": false
+ },
+ "started_utc": "2026-12-13T20:31:14+00:00",
+ "wall_s": 4803.1,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 4.2510088,
+ "turns": 83,
+ "duration_ms": 4797634,
+ "duration_api_ms": 468562,
+ "usage": {
+  "input_tokens": 120,
+  "cache_creation_input_tokens": 285118,
+  "cache_read_input_tokens": 4715224,
+  "output_tokens": 51327,
+  "output_tokens_details": {
+   "thinking_tokens": 23819
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 285118,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 120,
+   "outputTokens": 51327,
+   "cacheReadInputTokens": 4715224,
+   "cacheCreationInputTokens": 285118,
+   "webSearchRequests": 0,
+   "costUSD": 4.2510088,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 23819,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 285118,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 7,
+  "Grep": 5,
+  "Edit": 24,
+  "ToolSearch": 5,
+  "mcp__lean-lsp__lean_diagnostic_messages": 27,
+  "mcp__lean-lsp__lean_goal": 7,
+  "mcp__lean-lsp__lean_run_code": 3,
+  "mcp__lean-lsp__lean_build": 1,
+  "mcp__lean-lsp__lean_multi_attempt": 2,
+  "mcp__lean-lsp__lean_verify": 1
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 7,
+ "proof_lines": 182,
+ "witness": {},
+ "objective": {
+  "cuts": 0,
+  "bits": 0
+ },
+ "versions": {
+  "repo_commit": "2dc00466cd05a537f1de3bb4b4f2c2b278e081a3",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles with no errors, no warnings and no `sorry`. I gave `lean_verify` the fully-qualified `Papercuts.Gen.CaPrngAmt.max_cut_set`. It reports the standard axioms plus the `_native.bv_decide` ones that `bv_decide` itself generates; the hints recommend that tactic.\n\n**Maximal set: no cuts.** `witness` sets every field to 0, so `cuts = 0` and `bits = 0`. Every cut, on its own or combined with any admissible others, can be caught by a trace. So the only admissible valid assignment is all-zero, and `witness_max` follows.\n\n**Validity.** I used `Miter.valid_of_inv` with the invariant \"both copies have equal `ca_state_reg` and equal `update_rule_reg`\". That holds at power-up because `init` makes the states shared. With all cuts off, one step of `mod` matches `orig` (`witness_step`, by `bv_decide`). The check then holds because a mask of 0 on cut 10 is the identity (`check_witness`).\n\n**Refutations** (`all_zero`). I proved a lemma for each short trace that says what the check forces, with every other cut left free:\n- **Cut 10:** at cycle 0, starting from state `0xFFFFFFFF`, any nonzero amount clears bit 31 in the compared value.\n- **One-cycle traces.** Each starts from state `0x7FFFFFFC` with rule `0xFF`:\n  - **B (reset asserted):** rules out cut 0.\n  - **D (load pattern `0x80000000`):** rules out cuts 1, 4, 6 and 11, then 8, 15 and 16.\n  - **C (idle cycle):** rules out cuts 5 and 17, then 9.\n  - **F (next pattern):** rules out cuts 7, 12, 13 and 14.\n- **Masking between cuts.** Some cuts hide others; for example, cut 9 forces the write-enable on, which hides cuts 14 and 15. Those lemma conclusions are conditional on the hiding cut being off, and the admissible pairs are taken as premises. The lemmas are then chained in the order above.\n- **Cuts 2 and 3 (two cycles):** first load a new rule (or, for cut 3, leave it unchanged), then step the automaton. Once every other field is known to be 0, each case is a concrete run, evaluated with `simp` (`refG2`, `refG3`).\n\nTwo problems came up. A first attempt that put all the traces into one `bv_decide` timed out, so I split it into one lemma per trace. Separately, `bv_decide` stalled indefinitely in some lemmas (even a trivial one) for a reason I didn't pin down. Moving those goals into standalone lemmas, or evaluating the concrete runs with `simp` instead, got around it."
+}

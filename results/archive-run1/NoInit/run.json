@@ -1,0 +1,16 @@
+{
+ "name": "NoInit",
+ "tag": "run1",
+ "model": "opus",
+ "status": "finished",
+ "wall_s": 22.7,
+ "cost_usd": 0.13359859999999998,
+ "turns": 7,
+ "accepted": true,
+ "reason": null,
+ "bv_decide_native": 0,
+ "proof_lines": 24,
+ "agent_summary": "`Problem.lean` now compiles with no errors or warnings, and it contains no `sorry`. I added one helper theorem, `sel0_bad`, and replaced the `sorry` in `max_cut_set`; no existing lines were changed.\n\n- **Maximal cut set:** `pc_sel1 = 1`, `pc_sel0 = 0`, so one cut is on. `pc_sel1` never appears in the design's logic, so turning it on changes nothing.\n- **Invariant:** `g.q = m.q`, the two corresponding registers being equal. It holds at power-up because `init` requires that. With `pc_sel0 = 0`, both copies compute `q + d`, so one step keeps it. It is also exactly what the check tests. Nothing stronger was needed.\n- **Refuting larger sets:** any assignment with `pc_sel0 = 1` is invalid. `sel0_bad` shows this with one run: start both registers at 0, feed `d = 1` on every cycle, and check cycle 1. The golden copy has `q = 1` and the cut copy has `q = 15` (0 \u2212 1 wraps around in 4 bits). So every valid assignment has `pc_sel0 = 0`, which caps its cut count at `pc_sel1 \u2264 1`, the count of the chosen set.",
+ "archive": true,
+ "note": "run before the repository split: older prompt (no witness), default effort, older Gen file header; witness, if present, read off solution.lean by hand"
+}

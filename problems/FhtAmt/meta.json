@@ -1,0 +1,101 @@
+{
+ "design": "opencores__fht",
+ "btor": "miter.btor",
+ "info": "miter.info",
+ "pin_zero": [],
+ "exclusive": [
+  [
+   "pc_sel0",
+   "pc_sel1"
+  ],
+  [
+   "pc_sel2",
+   "pc_sel3"
+  ],
+  [
+   "pc_sel15",
+   "pc_sel16"
+  ]
+ ],
+ "selects": [
+  "pc_sel0",
+  "pc_sel1",
+  "pc_sel2",
+  "pc_sel3",
+  "pc_sel4",
+  "pc_sel5",
+  "pc_sel6",
+  "pc_sel7",
+  "pc_sel8",
+  "pc_sel9",
+  "pc_sel10",
+  "pc_sel11",
+  "pc_sel12",
+  "pc_sel13",
+  "pc_sel14",
+  "pc_sel15",
+  "pc_sel16"
+ ],
+ "cuts": {
+  "pc_sel0": "fht cut 0: if(keep-false), line 32",
+  "pc_sel1": "fht cut 1: if(keep-true), line 32",
+  "pc_sel2": "fht cut 2: if(keep-false), line 64",
+  "pc_sel3": "fht cut 3: if(keep-true), line 64",
+  "pc_sel4": "fht cut 4: bitshrink, line 7, removes 7 bits",
+  "pc_sel5": "fht cut 5: bitshrink, line 8, removes 7 bits",
+  "pc_sel6": "fht cut 6: bitshrink, line 9, removes 7 bits",
+  "pc_sel7": "fht cut 7: bitshrink, line 10, removes 7 bits",
+  "pc_sel8": "fht cut 8: bitshrink, line 11, removes 7 bits",
+  "pc_sel9": "fht cut 9: bitshrink, line 12, removes 7 bits",
+  "pc_sel10": "fht cut 10: bitshrink, line 13, removes 7 bits",
+  "pc_sel11": "fht cut 11: bitshrink, line 14, removes 1 bit",
+  "pc_sel12": "fht cut 12: case(prune-item), line 41",
+  "pc_sel13": "fht cut 13: case(prune-item), line 45",
+  "pc_sel14": "fht cut 14: case(prune-item), line 49",
+  "pc_sel15": "fht cut 15: force-const(0), line 15",
+  "pc_sel16": "fht cut 16: force-const(1), line 15"
+ },
+ "shrink": {
+  "pc_sel4": {
+   "amount": 7,
+   "width": 8
+  },
+  "pc_sel5": {
+   "amount": 7,
+   "width": 8
+  },
+  "pc_sel6": {
+   "amount": 7,
+   "width": 8
+  },
+  "pc_sel7": {
+   "amount": 7,
+   "width": 8
+  },
+  "pc_sel8": {
+   "amount": 7,
+   "width": 8
+  },
+  "pc_sel9": {
+   "amount": 7,
+   "width": 8
+  },
+  "pc_sel10": {
+   "amount": 7,
+   "width": 8
+  },
+  "pc_sel11": {
+   "amount": 1,
+   "width": 2
+  }
+ },
+ "control_net": [],
+ "registers_dropped": [],
+ "nodes": 235,
+ "states": 10,
+ "inputs": 20,
+ "cegis_comb": {
+  "searched": 14,
+  "in_set": 3
+ }
+}

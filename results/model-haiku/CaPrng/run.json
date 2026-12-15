@@ -1,0 +1,107 @@
+{
+ "name": "CaPrng",
+ "tag": "model-haiku",
+ "problem_sha256": "1fd72fd29730de46c0a93c10d22d2a0f560cc4a818cf24217636fd012f08e7c1",
+ "model_requested": "haiku",
+ "effort": "default",
+ "models_used": [
+  "claude-haiku-5-5"
+ ],
+ "budget_usd": 10.0,
+ "max_turns": 100,
+ "timeout_s": 1800,
+ "isolate_config": true,
+ "auto_memory": false,
+ "condition": {
+  "helpers": false,
+  "source": false,
+  "persist": false
+ },
+ "started_utc": "2026-12-14T21:18:20+00:00",
+ "wall_s": 412.4,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 0.18650521000000003,
+ "turns": 22,
+ "duration_ms": 409488,
+ "duration_api_ms": 276196,
+ "usage": {
+  "input_tokens": 38,
+  "cache_creation_input_tokens": 111789,
+  "cache_read_input_tokens": 1867395,
+  "output_tokens": 62425,
+  "output_tokens_details": {
+   "thinking_tokens": 54090
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 111789,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 38,
+   "outputTokens": 62425,
+   "cacheReadInputTokens": 1867395,
+   "cacheCreationInputTokens": 111789,
+   "webSearchRequests": 0,
+   "costUSD": 0.18650521000000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 54090,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 111789,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 3,
+  "Edit": 10,
+  "mcp__lean-lsp__lean_diagnostic_messages": 6,
+  "mcp__lean-lsp__lean_verify": 2
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 16,
+ "proof_lines": 82,
+ "witness": {},
+ "objective": {
+  "card": 0
+ },
+ "solution_scrubbed": false,
+ "versions": {
+  "repo_commit": "59aa2d0602fc16c18d6a31ab14a90aea72b49842",
+  "repo_dirty": true,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "The file compiles with no errors, no warnings, and no `sorry`. The maximal cut set is the empty one: no cuts on, card 0.\n\n**Result**\n- `def witness : Sel` has every select bit at 0.\n- `theorem witness_max : miter.IsMax admissible card witness` is proved, and `max_cut_set` is `\u27e8witness, witness_max\u27e9`.\n\n**Why nothing can be cut from power-up.** The check compares the golden state with the muxed state after every step, and power-up states are free, so each cut must leave the next state unchanged for every state and input:\n- **pc_sel10** (bit 31 read as 0): the check already fails at the power-up state, where bit 31 can be 1.\n- **pc_sel12** (update-rule bit 7 read as 0): with the state all ones and rule `0x80`, the golden next state is all ones and the muxed one is 0.\n- **pc_sel0 / pc_sel1** (reset): pc_sel1 forces a zero state with reset released, and pc_sel0 leaves the state unchanged under reset (or writes a nonzero value), so either breaks the reset value. Both are refuted at one step.\n- **pc_sel4\u20139, pc_sel14, pc_sel15** (load and write enables): each changes either the write enable or the load select, so a single step differs for some input.\n- **pc_sel2 / pc_sel3** (update-rule load): the state itself still agrees after one step, but the update rule diverges. Two steps then expose it: a write with the state zero computes a different value from the two rules.\n\n**Invariant for the witness.** Validity uses `Miter.valid_of_inv` with \"golden and muxed state components are equal\". With all cuts off the muxed step equals the golden step (`wit_ca`, `wit_ur`), and the check reduces to equality of the state.\n\n**Upper bound.** `bits_zero` instantiates `Valid S` at seven concrete one-step tests, two two-step tests, and one power-up test. It concludes that every select bit is 0, so any valid admissible `S` has card 0.\n\n**Caveat:** the proof uses `bv_decide`, which the hints suggest. Its proofs depend on an extra axiom (`Lean.ofReduceBool`, the same mechanism as `native_decide`), which `lean_verify` lists as non-standard. If the checker rejects that, the bit-level steps would need to be redone by hand."
+}

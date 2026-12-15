@@ -1,0 +1,99 @@
+{
+ "name": "PtcRst",
+ "tag": "eval-reset",
+ "problem_sha256": "9997ef174f8ba284e206b250cfabe53472fe7db374712779d3701da9e6bbd106",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": false,
+ "started_utc": "2026-12-11T21:03:29+00:00",
+ "wall_s": 411.9,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 1.4838234000000001,
+ "turns": 23,
+ "duration_ms": 407065,
+ "duration_api_ms": 182550,
+ "usage": {
+  "input_tokens": 24,
+  "cache_creation_input_tokens": 117459,
+  "cache_read_input_tokens": 578977,
+  "output_tokens": 21413,
+  "output_tokens_details": {
+   "thinking_tokens": 10380
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 117459,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 24,
+   "outputTokens": 21413,
+   "cacheReadInputTokens": 578977,
+   "cacheCreationInputTokens": 117459,
+   "webSearchRequests": 0,
+   "costUSD": 1.4838234000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 10380,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 117459,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 3,
+  "ToolSearch": 1,
+  "Edit": 11,
+  "mcp__lean-lsp__lean_diagnostic_messages": 7
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 11,
+ "proof_lines": 160,
+ "witness": {},
+ "objective": {
+  "card": 0
+ },
+ "versions": {
+  "repo_commit": "d161616e30d8bf7dafae204cfbfced422511f294",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "The proof is finished: `Problem.lean` compiles with no errors and no `sorry`. The only warnings are linter notes about unused `simp` arguments.\n\n**Maximal cut set:** the empty set. `witness` has every select bit at 0, so `card witness = 0`. Every one of the 21 cuts fails from reset, including in combination with others.\n\n**Validity:** the invariant `Inv` says that each of the six golden registers equals the matching muxed register. With all selects at 0, the muxed step function equals the golden one, so `bv_decide` proves that `Inv` survives one step (`inv_step`) and that it implies the check (`inv_ok`). For the after-reset premise I used `AfterReset.induct'`: `init` already makes the states equal, and `inv_step` covers every cycle, with or without reset.\n\n**Refutations:** each test starts from one reset cycle, using the `refute` helper built from `AfterReset.first`. The concrete check failures are unfolded and the select bits are pinned down with `bv_decide`, using `admissible` where needed.\n- **pwm cuts (24\u201327, 101, 102, 135, 136)** \u2014 `t_pwm`, two runs:\n  - Power up with `pwm_pad_o = 1` and check right after reset. This catches cuts that stop reset from clearing the pwm output.\n  - Write `lrc = 1`, then `ctrl = 1`, then run idle cycles. Checks at cycles 1, 3 and 4 catch cuts that force the output to 1 too early, never set it on the `hrc` match, or never clear it on the `lrc` match.\n- **read-data case cuts (34, 35, 36)** \u2014 `t_d1`, `t_d2`, `t_d3`: write a nonzero `hrc`, `lrc` or `ctrl`, then read it back on the next cycle. With the cut on, the muxed copy returns the counter (0) instead.\n- **ack/err logic cuts (37\u201346)** \u2014 `t_rest`: twelve one-cycle checks right after reset. They vary `cyc`, `stb`, whether the address decodes fully, and `wb_sel_i` between 15 and 0.\n\n`witness_max` combines these to show any admissible valid assignment has all bits 0, so its `card` is 0. `max_cut_set` is `\u27e8witness, witness_max\u27e9`."
+}

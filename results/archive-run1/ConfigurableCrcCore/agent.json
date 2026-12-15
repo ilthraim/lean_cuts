@@ -1,0 +1,121 @@
+{
+ "duration_api_ms": 53522,
+ "stop_reason": "end_turn",
+ "session_id": "1d8659df-6037-45c9-aa65-d22ead87d8c7",
+ "total_cost_usd": 0.2523298,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 16033,
+  "cache_read_input_tokens": 68829,
+  "output_tokens": 5513,
+  "output_tokens_details": {
+   "thinking_tokens": 3189
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 16033,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 614,
+    "cache_read_input_tokens": 20199,
+    "cache_creation_input_tokens": 168,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 168
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 5513,
+   "cacheReadInputTokens": 68829,
+   "cacheCreationInputTokens": 16033,
+   "webSearchRequests": 0,
+   "costUSD": 0.2523298,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3189,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 16033,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "`Problem.lean` now compiles with no errors, warnings, `sorry`s or banned constructs. I only replaced the `sorry` and added helper declarations directly before `max_cut_set`.\n\n**Largest valid cut set:** the empty one. Every one of the 12 cuts breaks equivalence, alone or combined with others, so the maximum number of cuts is 0. The witness is `sel0`, with all select bits at 0.\n\n**Invariant:** plain register equality, `g.dat_o = m.dat_o`, used with `Miter.valid_of_inv`. It holds at power-up because `init` says the two states are equal. It is preserved by a step because, with all selects at 0, `mod.dat_o.next` reduces to `orig.dat_o.next` (shown with `bv_decide` after unfolding). It implies the check directly. No stronger invariant was needed, because the whole register is the output.\n\n**Refuting larger sets:**\n- `one_step_eq`: any valid `S` must match the golden next-state on one step. This follows by taking validity at cycle 1 from the shared state `x`, with input `i` at cycle 0 and a non-reset input at cycle 1.\n- `all_zero`: I applied that to 7 concrete (state, input) points:\n  - state `0` with `crc_en` and `dat_i` set in each combination\n  - state `1` with `rst_syn = 1`\n  - states `18` and `31` with `crc_en = 1` and `dat_i` at 1 or 0\n\n  After unfolding, `bv_decide` shows those 7 equations together force all 12 select bits to 0. This handles all 4096 assignments at once, without splitting cases.\n- Any valid assignment therefore has `card = 0`, which is at most `card sel0`.",
+ "ttft_ms": 1702,
+ "type": "result",
+ "duration_ms": 55616,
+ "uuid": "c03b6bcd-b263-4e38-98c1-31df7ba4b0c1",
+ "ttft_stream_ms": 1174,
+ "time_to_request_ms": 96,
+ "first_content_frame_ms": 1176,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 5513,
+   "cacheReadInputTokens": 68829,
+   "cacheCreationInputTokens": 16033,
+   "webSearchRequests": 0,
+   "costUSD": 0.2523298,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3189,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 16033,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2026-12-07T08:27:35.798Z",
+ "written_at": "2026-12-03T22:02:48.503Z"
+}

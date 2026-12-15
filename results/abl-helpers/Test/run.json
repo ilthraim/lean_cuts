@@ -1,0 +1,152 @@
+{
+ "name": "Test",
+ "tag": "abl-helpers",
+ "problem_sha256": "0de603502e69d7abbde7612a7b14a568fa3096c24f05440d454eb1ba7e1bcae6",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": true,
+ "condition": {
+  "helpers": true,
+  "source": false
+ },
+ "started_utc": "2026-12-13T23:35:33+00:00",
+ "wall_s": 761.5,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 5.004034,
+ "turns": 57,
+ "duration_ms": 756394,
+ "duration_api_ms": 557938,
+ "usage": {
+  "input_tokens": 60,
+  "cache_creation_input_tokens": 369646,
+  "cache_read_input_tokens": 3623130,
+  "output_tokens": 66100,
+  "output_tokens_details": {
+   "thinking_tokens": 36645
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 369646,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 60,
+   "outputTokens": 66100,
+   "cacheReadInputTokens": 3623130,
+   "cacheCreationInputTokens": 369646,
+   "webSearchRequests": 0,
+   "costUSD": 5.004034,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 36645,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 369646,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 5,
+  "Glob": 1,
+  "ToolSearch": 1,
+  "Edit": 26,
+  "mcp__lean-lsp__lean_diagnostic_messages": 15,
+  "mcp__lean-lsp__lean_goal": 7,
+  "Grep": 1
+ },
+ "paths_outside_scratch": [
+  "Glob:<scratch-root>/abl-helpers"
+ ],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 15,
+ "proof_lines": 371,
+ "witness": {
+  "pc_sel_top_u_dp_2": 1,
+  "pc_sel_top_u_dp_3": 1,
+  "pc_sel_top_u_dp_17": 1,
+  "pc_sel_top_u_dp_dsp_block_16_8_false_inst_0_0": 1,
+  "pc_sel_top_u_mul_u_FPMult_0": 1,
+  "pc_sel_top_u_mul_u_FPMult_3": 1,
+  "pc_sel_top_u_mul_u_FPMult_7": 1,
+  "pc_sel_top_u_mul_u_FPMult_9": 1,
+  "pc_sel_top_u_mul_u_FPMult_10": 1,
+  "pc_sel_top_u_mul_u_FPMult_11": 1,
+  "pc_sel_top_u_mul_u_FPMult_12": 1,
+  "pc_sel_top_u_mul_u_FPMult_13": 1,
+  "pc_sel_top_u_mul_u_FPMult_15": 1,
+  "pc_sel_top_u_mul_u_FPMult_16": 1,
+  "pc_sel_top_u_mul_u_FPMult_17": 1,
+  "pc_sel_top_u_mul_u_FPMult_25": 1,
+  "pc_sel_top_u_mul_u_FPMult_ExecuteModule_5": 1,
+  "pc_sel_top_u_mul_u_FPMult_ExecuteModule_7": 1,
+  "pc_sel_top_u_mul_u_FPMult_NormalizeModule_0": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_0": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_2": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_4": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_6": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_8": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_10": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_12": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_14": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_16": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_18": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_20": 1,
+  "pc_sel_top_u_mul_u_FPMult_RoundModule_6": 1,
+  "pc_sel_top_u_mul_u_FPMult_RoundModule_7": 1
+ },
+ "objective": {
+  "card": 32
+ },
+ "versions": {
+  "repo_commit": "dcb4faa1dadba9707993a59a62bd5a43c07844c1",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles with no errors and no `sorry`; the only warnings are unused simp arguments. The two `set_option` lines in the file are from the generated header, not mine. The largest valid cut set has **32 cuts**, defined as `witness` and proven maximal in `witness_max`; `max_cut_set` is `\u27e8witness, witness_max\u27e9`.\n\n**The cut set (32 cuts):**\n- **11 selects the model never reads:** dp_2, dp_3, dp_17, dsp_false_0, FPMult_0, 10, 12, 15, NormalizeModule_0, RoundModule_6, 7.\n- **Cuts that only touch the NaN/Inf flag bits (15 cuts).** These bits flow pipe_1[0..4] \u2192 pipe_2[18..22] \u2192 pipe_3[36..40] \u2192 pipe_4[0..4] and never reach an output. The cuts are one PrepModule cut from each of the 11 pairs (the even-numbered ones), plus FPMult_7, 16, 3 and 17.\n- **Exponent bit 8 (3 cuts):** FPMult_9, 11, 13. Only the low 8 bits of the exponent reach the output, so this bit is dead.\n- **The rounding bit GRS (3 cuts):** FPMult_25, ExecuteModule_5, ExecuteModule_7. After one step the two values GRS chooses between (RoundM and RoundMP) are always equal, so its value never matters.\n\n**Invariant (`Inv`):** all registers are equal in the golden and modified copies, except:\n- pipe_1 is equal only on bits [5..55];\n- pipe_2 on bits [0..14] and bit 16;\n- pipe_3 on bits [0..23], [25..32] and bit 34. Bit 35 (GRS) must either be equal, or the golden copy's RoundM and RoundMP fields must match;\n- pipe_4 on bits [5..20].\n\nEach step was proven by splitting the two states into their fields, substituting the equal ones, simplifying with the concrete `witness`, and closing each piece with `bv_decide`.\n\n**Refuting the other 66 cuts:** I used six grouped lemmas, `g1` to `g6`. Each takes an admissible, valid `sel` and concludes that a list of selects is 0.\n- Each lemma uses a few short traces from hand-picked power-up states, with the relevant pipeline stage already loaded. The traces run between 1 and 8 cycles, depending on how deep the cut sits.\n- I simplified the check results with every other select left symbolic, and `bv_decide` closed each implication. So each refutation holds whatever the other cuts are set to.\n- Later groups take the earlier groups' results as hypotheses, which stops one cut masking another and keeps the formulas small.\n- One case did need an extra trace: RoundModule_0 and RoundModule_3 together cancel out on my first pipe_3 values, so I added traces with values where they don't.\n\n**The count:** with the 66 refuted cuts forced to 0, 18 selects remain that can each be at most 1, plus 14 admissible pairs that contribute at most 1 each (the 11 PrepModule pairs, FPMult_25/26, ExecuteModule 5/6 and 7/8). That bounds `card` at 32, and `card witness = 32` is checked by `decide`.",
+ "original_verdict": {
+  "accepted": false,
+  "reason": "does not compile",
+  "axioms": null,
+  "bv_decide_native": null,
+  "proof_lines": null,
+  "witness": null,
+  "objective": null,
+  "rejudged_utc": "2026-12-14T02:07:51+00:00",
+  "rejudge_reason": "checker could not import PapercutsLean.Helpers (not built on the run host; check_proof now builds imported modules)"
+ }
+}

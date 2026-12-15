@@ -1,0 +1,101 @@
+{
+ "name": "Diffeq2Rst",
+ "tag": "eval-reset",
+ "problem_sha256": "fb6a8408fbf2d308e4e67a5fec55beac20b95558f1793a129efd49097414aeec",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": false,
+ "started_utc": "2026-12-11T20:42:16+00:00",
+ "wall_s": 69.9,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 0.5690418,
+ "turns": 8,
+ "duration_ms": 64197,
+ "duration_api_ms": 58226,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 52036,
+  "cache_read_input_tokens": 117629,
+  "output_tokens": 6459,
+  "output_tokens_details": {
+   "thinking_tokens": 2673
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 52036,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 6459,
+   "cacheReadInputTokens": 117629,
+   "cacheCreationInputTokens": 52036,
+   "webSearchRequests": 0,
+   "costUSD": 0.5690418,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2673,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 52036,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 2,
+  "Edit": 2,
+  "ToolSearch": 1,
+  "mcp__lean-lsp__lean_diagnostic_messages": 2
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 1,
+ "proof_lines": 49,
+ "witness": {
+  "pc_sel4": 1
+ },
+ "objective": {
+  "card": 1
+ },
+ "versions": {
+  "repo_commit": "d161616e30d8bf7dafae204cfbfced422511f294",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "The proof is finished: `Problem.lean` compiles with no errors and no `sorry`, and `witness`, `witness_max` and `max_cut_set` are all in place.\n\n**Maximal cut set:** only `pc_sel4` is on, the bit-shrink that clears the top bit of `uport * dxport`. Its card is 1. The other four cuts (`pc_sel0`\u2013`pc_sel3`) all break equivalence after reset, so no admissible valid set has two or more cuts.\n\n**Why `pc_sel4` is valid:** reset sets x, y and u to 0 in both copies. With y = 0 and u = 0, the next u is 0 \u2212 0 \u2212 dx\u00b73\u00b70 = 0 and the next y is 0 + 0\u00b7dx = 0. So y and u stay 0 forever, the product `u * dx` is always 0, and clearing its top bit changes nothing.\n- **Invariant:** each pair of corresponding registers is equal, and the golden copy's `yport` and `uport` are both 0.\n- **Holds after reset:** proved with `AfterReset.induct'` and `bv_decide`.\n- **Kept by each step with reset released:** proved with `bv_decide`.\n- **Implies the check:** proved with `simp`.\n\n**Refuting the other cuts:** every run uses one reset cycle from the power-up state x = 5, y = 0, u = 0, with reset input a = 0, dx = 1. I then hold one released input constant and look at the check on cycle 1.\n- **Trace A (a = 0, dx = 1):** this refutes `pc_sel3` whenever `pc_sel1` is off. The golden x stays 0, but the forced update moves the modified x to 1.\n- **Trace B (a = 1, dx = 1):** the golden x becomes 1. This refutes `pc_sel1` (the modified x is held at 0) and `pc_sel2` when `pc_sel3` is off (the modified x never updates).\n- **`pc_sel0` without `pc_sel1`:** the modified copy ignores reset and keeps x = 5 (or 6), so both traces fail.\n\nThe proof splits each `Sel` field into its two possible values (32 cases) and checks each case with `decide` against these two traces and admissibility. That shows `pc_sel0`\u2013`pc_sel3` are all off in any valid assignment, so card \u2264 1."
+}

@@ -1,0 +1,125 @@
+{
+ "name": "Xtea",
+ "tag": "abl-helpers",
+ "problem_sha256": "e7e4fd8a03adb7b0d9edbb3b9b31eaa9020d7d36d0d463c6bd6d812fcdbe29f4",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": true,
+ "condition": {
+  "helpers": true,
+  "source": false
+ },
+ "started_utc": "2026-12-13T23:44:57+00:00",
+ "wall_s": 3168.2,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 5.2393214,
+ "turns": 54,
+ "duration_ms": 3164049,
+ "duration_api_ms": 685293,
+ "usage": {
+  "input_tokens": 78,
+  "cache_creation_input_tokens": 330881,
+  "cache_read_input_tokens": 4670207,
+  "output_tokens": 82896,
+  "output_tokens_details": {
+   "thinking_tokens": 38431
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 330881,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 78,
+   "outputTokens": 82896,
+   "cacheReadInputTokens": 4670207,
+   "cacheCreationInputTokens": 330881,
+   "webSearchRequests": 0,
+   "costUSD": 5.2393214,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 38431,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 330881,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 8,
+  "Glob": 1,
+  "Edit": 19,
+  "ToolSearch": 2,
+  "mcp__lean-lsp__lean_diagnostic_messages": 20,
+  "mcp__lean-lsp__lean_multi_attempt": 1,
+  "Grep": 1,
+  "mcp__lean-lsp__lean_verify": 1
+ },
+ "paths_outside_scratch": [
+  "Glob:<scratch-root>/abl-helpers"
+ ],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 67,
+ "proof_lines": 842,
+ "witness": {
+  "pc_sel66": 1,
+  "pc_sel93": 1,
+  "pc_sel119": 1,
+  "pc_sel145": 1
+ },
+ "objective": {
+  "card": 4
+ },
+ "versions": {
+  "repo_commit": "dcb4faa1dadba9707993a59a62bd5a43c07844c1",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "The proof is finished. `Problem.lean` compiles with no errors, the `sorry` is gone, and nothing marks a declaration as using `sorry`. An axiom check with `lean_verify` timed out after 5 minutes, so I couldn't run that extra confirmation; the clean diagnostics are the evidence. The file takes several minutes to elaborate because stages 5\u20139 are slow.\n\n**Maximal cut set (card = 4):** `witness` turns on `pc_sel66`, `pc_sel93`, `pc_sel119` and `pc_sel145`. These are the \"and keep-left\" cuts on the `selectslice` updates in states 5, 8, 10 and 13. Each one drops an `& 3` mask, but only the low 2 bits are kept afterwards anyway, so the result doesn't change.\n\n**Validity (`witness_valid`):** I used `Miter.valid_of_inv` with the invariant \"every golden register equals the matching muxed register\". It holds at power-up by `init`, it gives the check directly, and each register's next-state equality is closed by `simp only [miter_unfold, witness]; bv_decide`.\n\n**Refuting larger sets (`stage1` to `stage9`):** for every admissible valid `sel`, each of the other 172 selects is forced to 0. Each proof assumes the select is 1, picks a power-up state, runs a short concrete trace with `Miter.checks_of_valid`, and gets a contradiction from `simp` (finished with `bv_decide` when other selects are still symbolic). The trace values are chosen so the mismatch shows up whatever the not-yet-fixed selects are, and the stages run in dependency order:\n1. **States 1\u201317 and `pc_sel9`:** each of `pc_sel33`\u2013`pc_sel49` skips the hold or output case for one state, so the output goes to 0 on the next cycle. `pc_sel9` then fails at state 129.\n2. **State-transition prunes (`pc_sel15`\u2013`pc_sel32`):** the muxed FSM jumps to the input nibble, which is 0 (15 for state 0), and the outputs differ within 2\u20133 cycles.\n3. **State-3 `while_flag` cuts, x-related cuts and workunit top bits:** the 15/16 path is distinguished from the 4/5 path. Admissible pairs are used where both cuts of a pair interact.\n4. **`pc_sel8`, `pc_sel11`, `pc_sel14` and the selectslice-case prunes (`pc_sel50`\u2013`pc_sel65`):** the traces start in state 6, 7, 9, 11 or 14. The other workunit, the sum and the key are set to 0, so every remaining variant gives the same wrong value.\n5. **Round-function binop cuts (24 per state for states 6, 9, 11, 14):** these are done in the order outer xor, inner xor, then shifts. The source word is 0 with a nonzero key slice for the outer keep-left cut, 1 for outer keep-right, and 32 for the rest. With those values every leftover variant differs from the golden result.\n6. **Last group:** the other selectslice cuts (`pc_sel67`, `68`, `94`, `120`, `146`, `147`), the modereg cuts (`pc_sel2`, `3`, `174`, `175`) and the sum-init cuts (`pc_sel4`, `5`). These are the longest traces, 7 to 14 cycles. A helper lemma `one_or` (`1#1 ||| x = 1#1`) stops the encrypt and decrypt paths from blowing up symbolically.\n\nThe count follows from `simp [card, \u2026]` plus `omega`, using that the four witness selects are each at most 1. `max_cut_set` is `\u27e8witness, witness_max\u27e9`. The only `set_option` I added is `maxHeartbeats 4000000` on the stage theorems.",
+ "original_verdict": {
+  "accepted": false,
+  "reason": "does not compile",
+  "axioms": null,
+  "bv_decide_native": null,
+  "proof_lines": null,
+  "witness": null,
+  "objective": null,
+  "rejudged_utc": "2026-12-14T02:12:48+00:00",
+  "rejudge_reason": "checker could not import PapercutsLean.Helpers (not built on the run host; check_proof now builds imported modules)"
+ }
+}

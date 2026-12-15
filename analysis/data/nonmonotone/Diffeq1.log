@@ -1,0 +1,14 @@
+Diffeq1: 12 selects, 4 exclusive pairs, depth 10, built in 0 s
+  pc_sel0: excluded (1 iters, 11.1 s)
+  pc_sel1: excluded (0 iters, 0.4 s)
+  pc_sel10: excluded (1 iters, 4.4 s)
+  pc_sel11: excluded (0 iters, 0.1 s)
+  pc_sel2: excluded (0 iters, 0.1 s)
+  pc_sel3: excluded (0 iters, 4.2 s)
+  pc_sel4: excluded (0 iters, 1.9 s)
+  pc_sel5: excluded (0 iters, 2.8 s)
+  pc_sel6: excluded (0 iters, 0.2 s)
+  pc_sel7: excluded (0 iters, 7.3 s)
+  pc_sel8: excluded (0 iters, 4.6 s)
+  pc_sel9: excluded (0 iters, 57.2 s)
+Diffeq1: {'excluded': 12}; 14 traces; 94 s

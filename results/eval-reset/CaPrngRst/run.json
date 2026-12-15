@@ -1,0 +1,100 @@
+{
+ "name": "CaPrngRst",
+ "tag": "eval-reset",
+ "problem_sha256": "e6b8ff46b7dc177e25fbf2a12ce16848e6d55c17cc1d7ac9af7003c07e442c91",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": false,
+ "started_utc": "2026-12-11T20:47:48+00:00",
+ "wall_s": 351.1,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 1.194144,
+ "turns": 20,
+ "duration_ms": 346362,
+ "duration_api_ms": 137625,
+ "usage": {
+  "input_tokens": 22,
+  "cache_creation_input_tokens": 99557,
+  "cache_read_input_tokens": 467700,
+  "output_tokens": 15203,
+  "output_tokens_details": {
+   "thinking_tokens": 8178
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 99557,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 22,
+   "outputTokens": 15203,
+   "cacheReadInputTokens": 467700,
+   "cacheCreationInputTokens": 99557,
+   "webSearchRequests": 0,
+   "costUSD": 1.194144,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 8178,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 99557,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 2,
+  "Grep": 1,
+  "ToolSearch": 1,
+  "Edit": 8,
+  "mcp__lean-lsp__lean_diagnostic_messages": 7
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 3,
+ "proof_lines": 83,
+ "witness": {},
+ "objective": {
+  "card": 0
+ },
+ "versions": {
+  "repo_commit": "d161616e30d8bf7dafae204cfbfced422511f294",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles with no errors, no warnings and no `sorry`.\n\n**Maximal cut set:** every cut has to stay off. `witness` sets all 14 select bits to 0, so its card is 0. Each cut on its own changes the outputs on some run after reset, so no admissible assignment with any cut on is valid.\n\n**Validity (`witness_valid`):** I used `Miter.validR_of_inv` with the invariant \"both copies have equal `ca_state_reg` and equal `update_rule_reg`\" (`EqInv`). With every select off, the modified step matches the golden step for any input, including reset cycles. That is `witness_step`, proved by unfolding both steps and running `bv_decide`. Because it covers reset cycles too, `AfterReset.induct'` gives the invariant right after reset. The check then reduces to the register equality, also closed by `bv_decide`.\n\n**Refutation (`refute`):** for an arbitrary `sel` that is valid from reset, I applied `ValidR` to five short concrete runs, keeping `sel` symbolic. Each run starts with one reset cycle from a chosen power-up state:\n1. Power-up state `ca_state = 1`, then idle, checked at cycle 0. This catches cut 0: the cut copy is never reset.\n2. Load pattern `0x80000001`, checked at cycle 1. This catches cuts 1, 4, 6, 8, 10 and 15 (forced reset, missing write, wrong data, or bit 31 dropped).\n3. Load pattern 1, then idle, checked at cycle 2. This catches cuts 5 and 9 (a write every cycle).\n4. Load pattern 1, then `next_pattern`, checked at cycle 2. This catches cuts 7 and 14, and cut 3 (rule 0 gets loaded from the input).\n5. Load pattern all-ones with update rule `0xFF`, then `next_pattern`, checked at cycle 2. This catches cut 2 (the rule never loads) and cut 12 (rule bit 7 reads as 0).\n\nAfter unfolding, one `bv_decide` over the five check equations proves that every select bit is 0, so `card sel' = 0`. That single unfold and `bv_decide` needed `set_option maxHeartbeats 4000000 in` on `refute`, which is the cap the rules allow. `witness_max` combines admissibility, validity and `refute`, and `max_cut_set` is `\u27e8witness, witness_max\u27e9`."
+}

@@ -1,0 +1,121 @@
+{
+ "duration_api_ms": 1311717,
+ "stop_reason": "end_turn",
+ "session_id": "9d67991f-1be7-413a-982c-75ff280ed97f",
+ "total_cost_usd": 6.6595097999999995,
+ "usage": {
+  "input_tokens": 112,
+  "cache_creation_input_tokens": 247493,
+  "cache_read_input_tokens": 8219589,
+  "output_tokens": 151760,
+  "output_tokens_details": {
+   "thinking_tokens": 83938
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 247493,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1105,
+    "cache_read_input_tokens": 247056,
+    "cache_creation_input_tokens": 4771,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4771
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 112,
+   "outputTokens": 151760,
+   "cacheReadInputTokens": 8219589,
+   "cacheCreationInputTokens": 247493,
+   "webSearchRequests": 0,
+   "costUSD": 6.6595097999999995,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 83938,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 247493,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 97,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "`Problem.lean` now compiles with no errors and no `sorry`. The only diagnostic is an \"unused simp argument\" lint warning.\n\n`lean_verify` shows `max_cut_set` depends on auxiliary axioms that `bv_decide` generates, in addition to the standard ones. That is how `bv_decide` (which the hints recommend) certifies its results, but your checker may count them. There is no `native_decide`, and I added one option, `set_option maxRecDepth 100000 in`, on lemma `m25`.\n\n**Maximal cut set (13 cuts):** `pc_sel13`, `pc_sel15`, `divider_12`, `divider_18`, `divider_19`, `divider_21`, `divider_divider_2`, `divider_divider_10`, `divider_divider_12`, `divider_divider_14`, `divider_divider_18`, `divider_divider_24`, `divider_divider_25`.\n- These are the 21 select bits that nothing in `mod.step` or `check` reads. Taking one from each of the 8 admissible pairs among them plus the 5 unpaired ones gives 13. The other 41 cuts are all invalid.\n- Three of the chosen cuts (`divider_19` and `divider_21`, plus `divider_20`/`divider_22` as alternatives) are listed as \"held off\" in the `Sel` comment. They are still free fields counted by `card`, and no-ops in this model, so I included them.\n\n**Invariant:** `init` itself, meaning every corresponding register is equal.\n- `usedEq` / `step_congr` / `check_congr` show that two assignments agreeing on the 41 used bits have the same `mod.step` and `check`. So my assignment is valid exactly when the all-zero one is.\n- For the all-zero assignment, preservation is checked field by field with `bv_decide`, and the output check follows from equal registers.\n\n**Refuting larger sets:** I showed that every admissible valid assignment has all 41 used bits at 0. Then `card_le` (using the pair limits from `admissible` and `omega`) bounds `card` by 13. The refutations come in a fixed order, and each lemma may assume the earlier bits are already 0:\n- **32 shallow/mid cuts** (output control, `rq`, `divider_q`, `divider_divider_q`, `spipe` enable, `q_pipe`/`s_pipe`/`d_pipe` enables and sign conditions): each uses a hand-picked power-up state with the relevant register preloaded. The check fails within 0\u20135 cycles. The proof unfolds the trace with `simp`, leaving the other select bits symbolic, and closes it with `bv_decide` plus admissibility.\n- **9 deep cuts** that enter at the head of the divider pipeline (`divider_0`\u2013`5`, `divider_14`, `divider_15`, `pc_sel12`): these need 15\u201316 cycles to reach the output.\n  - For each one I build a concrete assignment from the still-free deep bits, and `valid_congr` transfers validity to it.\n  - A `decide +kernel` lemma then checks the concrete trace for every admissible combination of those free bits, up to 128 combinations for one cut.",
+ "ttft_ms": 1535,
+ "type": "result",
+ "duration_ms": 2065681,
+ "uuid": "a90fb2ca-ce65-4668-8977-7c86dfca3eca",
+ "ttft_stream_ms": 1005,
+ "time_to_request_ms": 97,
+ "first_content_frame_ms": 1008,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-opus-5-5": {
+   "inputTokens": 112,
+   "outputTokens": 151760,
+   "cacheReadInputTokens": 8219589,
+   "cacheCreationInputTokens": 247493,
+   "webSearchRequests": 0,
+   "costUSD": 6.6595097999999995,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 83938,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 247493,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2027-01-03T23:09:36.595Z",
+ "written_at": "2026-12-07T17:05:29.786Z"
+}

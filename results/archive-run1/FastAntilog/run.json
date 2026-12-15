@@ -1,0 +1,16 @@
+{
+ "name": "FastAntilog",
+ "tag": "run1",
+ "model": "opus",
+ "status": "finished",
+ "wall_s": 39.3,
+ "cost_usd": 0.21107080000000003,
+ "turns": 6,
+ "accepted": true,
+ "reason": null,
+ "bv_decide_native": 0,
+ "proof_lines": 33,
+ "agent_summary": "UT` takes bits 15..38 of `(1#16 ++ LUTout) <<< barrelshfcnt`.\n- **Cut 0** clears bit 3 of the shift count, which matters whenever the count is \u2265 8.\n- **Cut 1** clears bit 22 of `LUTout`. That bit always lands in the visible output window, and many table values have it set.\n- **Cut 2** clears the output's top bit, which is 1 when the shift count is 15.\n- **Cut 3** removes the shift entirely.\n\n**Validity of the empty set:** I used `Miter.valid_of_inv` with the invariant \"all three corresponding registers are equal\" (`DOUT`, `LUTout`, `barrelshfcnt`). It holds at power-up because `init` makes the two copies start equal. The `LUTout` and `barrelshfcnt` updates depend only on the input, so they match by `rfl`. After rewriting with the equal registers, `bv_decide` shows the two `DOUT` updates agree when all selects are 0. The check then follows directly from `DOUT` being equal.\n\n**Refuting larger sets:** one concrete run covers all 15 nonzero assignments. It starts from the shared power-up state `LUTout = 8207884` (bit 22 set), `barrelshfcnt = 15`, `DOUT = 0`, with input `DIN = 0`, and looks at cycle 1:\n- Lemma `witness` turns validity of any assignment into \"the check holds on this run\".\n- `max_cut_set` splits each of the four select bits into 0 or 1 (via a small helper, `bv1_cases`), giving 16 cases.\n- In the all-zero case the size bound is closed by `decide`.\n- In each of the other 15, `decide` evaluates the check to `false`, which contradicts that assignment's assumed validity.",
+ "archive": true,
+ "note": "run before the repository split: older prompt (no witness), default effort, older Gen file header; witness, if present, read off solution.lean by hand"
+}

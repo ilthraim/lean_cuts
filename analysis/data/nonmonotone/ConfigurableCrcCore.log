@@ -1,0 +1,14 @@
+ConfigurableCrcCore: 12 selects, 6 exclusive pairs, depth 10, built in 0 s
+  pc_sel0: excluded (0 iters, 0.0 s)
+  pc_sel1: excluded (0 iters, 0.0 s)
+  pc_sel10: excluded (0 iters, 0.0 s)
+  pc_sel11: excluded (0 iters, 0.0 s)
+  pc_sel2: excluded (0 iters, 0.0 s)
+  pc_sel3: excluded (0 iters, 0.0 s)
+  pc_sel4: excluded (0 iters, 0.0 s)
+  pc_sel5: excluded (0 iters, 0.0 s)
+  pc_sel6: excluded (0 iters, 0.0 s)
+  pc_sel7: excluded (0 iters, 0.0 s)
+  pc_sel8: excluded (0 iters, 0.0 s)
+  pc_sel9: excluded (0 iters, 0.0 s)
+ConfigurableCrcCore: {'excluded': 12}; 12 traces; 0 s

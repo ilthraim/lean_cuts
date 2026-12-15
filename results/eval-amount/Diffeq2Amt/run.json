@@ -1,0 +1,104 @@
+{
+ "name": "Diffeq2Amt",
+ "tag": "eval-amount",
+ "problem_sha256": "309cecaea49c25f00f1e8f329fd3d3e0fd6063625e448d26dbea54f4a3b3d3fd",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": true,
+ "condition": {
+  "helpers": false,
+  "source": false
+ },
+ "started_utc": "2026-12-13T20:31:14+00:00",
+ "wall_s": 77.8,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 0.5410048,
+ "turns": 12,
+ "duration_ms": 72241,
+ "duration_api_ms": 48208,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 50403,
+  "cache_read_input_tokens": 147424,
+  "output_tokens": 5412,
+  "output_tokens_details": {
+   "thinking_tokens": 1839
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 50403,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 5412,
+   "cacheReadInputTokens": 147424,
+   "cacheCreationInputTokens": 50403,
+   "webSearchRequests": 0,
+   "costUSD": 0.5410048,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1839,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 50403,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 2,
+  "Edit": 5,
+  "ToolSearch": 1,
+  "mcp__lean-lsp__lean_diagnostic_messages": 3
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 1,
+ "proof_lines": 51,
+ "witness": {},
+ "objective": {
+  "cuts": 0,
+  "bits": 0
+ },
+ "versions": {
+  "repo_commit": "2dc00466cd05a537f1de3bb4b4f2c2b278e081a3",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles with no errors and no `sorry`.\n\n**Maximal cut set:** the empty one. `witness` has every select at 0, including `pc_sel4 = 0`, so no bits are removed. No cut can be added without the outputs differing within one cycle.\n\n**Invariant (`witness_valid`):** the three registers are equal (`xport`, `yport`, `uport`). With all selects at 0, the modified step matches the golden step, using two small `bv_decide` lemmas:\n- `mask_zero`: a shift amount of 0 leaves the masked product unchanged.\n- `sel_zero`: `~~~0 &&& (0 ||| b) = b`.\n\nMy first attempt ran `bv_decide` on the whole step, and the SAT solver timed out on the multiplications. Rewriting with these two lemmas closes the goal by `rfl` instead.\n\n**Refutation (`valid_zero`):** any valid assignment must have every select at 0. I take five one-cycle runs from equal starting states, keep the select fields as unknowns, and let `bv_decide` derive that all of them are 0:\n- **A** (reset asserted, x = 1, a = 0, dx = 0): `pc_sel0` (reset never fires) leaves x at 1 where the golden copy goes to 0.\n- **B** (no reset, x = 1 \u2265 a = 0): `pc_sel1` (always reset) sets x to 0 where the golden copy keeps 1.\n- **C** (x = 0 < a = 1, dx = 1): `pc_sel2` (update never taken) leaves x at 0 where the golden copy goes to 1.\n- **D** (x = 1 \u2265 a = 0, dx = 1): `pc_sel3` (update always taken) makes x 2 where the golden copy keeps 1.\n- **E** (u = 0x80000000, dx = 1, x < a): any shrink amount of 1 or more clears bit 31 of `u*dx`, so `yport` differs.\n\n`witness_max` then gives `cuts = 0` and `bits = 0` for every valid assignment, and `max_cut_set` is `\u27e8witness, witness_max\u27e9`."
+}

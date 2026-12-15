@@ -1,0 +1,589 @@
+{
+ "design": "opencores__scalable_arbiter__demo_filters",
+ "btor": "miter.btor",
+ "info": "miter.info",
+ "pin_zero": [
+  "pc_sel_demo_filters_debouncer_18",
+  "pc_sel_demo_filters_stretcher_17"
+ ],
+ "exclusive": [
+  [
+   "pc_sel0",
+   "pc_sel1"
+  ],
+  [
+   "pc_sel2",
+   "pc_sel3"
+  ],
+  [
+   "pc_sel4",
+   "pc_sel5"
+  ],
+  [
+   "pc_sel_demo_filters_usec_pulser_0",
+   "pc_sel_demo_filters_usec_pulser_1"
+  ],
+  [
+   "pc_sel_demo_filters_usec_pulser_2",
+   "pc_sel_demo_filters_usec_pulser_3"
+  ],
+  [
+   "pc_sel_demo_filters_usec_pulser_4",
+   "pc_sel_demo_filters_usec_pulser_5"
+  ],
+  [
+   "pc_sel_demo_filters_usec_pulser_6",
+   "pc_sel_demo_filters_usec_pulser_7"
+  ],
+  [
+   "pc_sel_demo_filters_usec_pulser_8",
+   "pc_sel_demo_filters_usec_pulser_9"
+  ],
+  [
+   "pc_sel_demo_filters_usec_pulser_10",
+   "pc_sel_demo_filters_usec_pulser_11"
+  ],
+  [
+   "pc_sel_demo_filters_usec_pulser_12",
+   "pc_sel_demo_filters_usec_pulser_13"
+  ],
+  [
+   "pc_sel_demo_filters_usec_pulser_14",
+   "pc_sel_demo_filters_usec_pulser_15"
+  ],
+  [
+   "pc_sel_demo_filters_usec_pulser_17",
+   "pc_sel_demo_filters_usec_pulser_18"
+  ],
+  [
+   "pc_sel_demo_filters_usec_pulser_20",
+   "pc_sel_demo_filters_usec_pulser_21"
+  ],
+  [
+   "pc_sel_demo_filters_usec_pulser_23",
+   "pc_sel_demo_filters_usec_pulser_24"
+  ],
+  [
+   "pc_sel_demo_filters_usec_pulser_25",
+   "pc_sel_demo_filters_usec_pulser_26"
+  ],
+  [
+   "pc_sel_demo_filters_usec_pulser_27",
+   "pc_sel_demo_filters_usec_pulser_28"
+  ],
+  [
+   "pc_sel_demo_filters_msec_pulser_0",
+   "pc_sel_demo_filters_msec_pulser_1"
+  ],
+  [
+   "pc_sel_demo_filters_msec_pulser_2",
+   "pc_sel_demo_filters_msec_pulser_3"
+  ],
+  [
+   "pc_sel_demo_filters_msec_pulser_4",
+   "pc_sel_demo_filters_msec_pulser_5"
+  ],
+  [
+   "pc_sel_demo_filters_msec_pulser_6",
+   "pc_sel_demo_filters_msec_pulser_7"
+  ],
+  [
+   "pc_sel_demo_filters_msec_pulser_8",
+   "pc_sel_demo_filters_msec_pulser_9"
+  ],
+  [
+   "pc_sel_demo_filters_msec_pulser_10",
+   "pc_sel_demo_filters_msec_pulser_11"
+  ],
+  [
+   "pc_sel_demo_filters_msec_pulser_12",
+   "pc_sel_demo_filters_msec_pulser_13"
+  ],
+  [
+   "pc_sel_demo_filters_msec_pulser_14",
+   "pc_sel_demo_filters_msec_pulser_15"
+  ],
+  [
+   "pc_sel_demo_filters_msec_pulser_17",
+   "pc_sel_demo_filters_msec_pulser_18"
+  ],
+  [
+   "pc_sel_demo_filters_msec_pulser_20",
+   "pc_sel_demo_filters_msec_pulser_21"
+  ],
+  [
+   "pc_sel_demo_filters_msec_pulser_23",
+   "pc_sel_demo_filters_msec_pulser_24"
+  ],
+  [
+   "pc_sel_demo_filters_msec_pulser_25",
+   "pc_sel_demo_filters_msec_pulser_26"
+  ],
+  [
+   "pc_sel_demo_filters_msec_pulser_27",
+   "pc_sel_demo_filters_msec_pulser_28"
+  ],
+  [
+   "pc_sel_demo_filters_debouncer_0",
+   "pc_sel_demo_filters_debouncer_1"
+  ],
+  [
+   "pc_sel_demo_filters_debouncer_2",
+   "pc_sel_demo_filters_debouncer_3"
+  ],
+  [
+   "pc_sel_demo_filters_debouncer_4",
+   "pc_sel_demo_filters_debouncer_5"
+  ],
+  [
+   "pc_sel_demo_filters_debouncer_6",
+   "pc_sel_demo_filters_debouncer_7"
+  ],
+  [
+   "pc_sel_demo_filters_debouncer_8",
+   "pc_sel_demo_filters_debouncer_9"
+  ],
+  [
+   "pc_sel_demo_filters_debouncer_10",
+   "pc_sel_demo_filters_debouncer_11"
+  ],
+  [
+   "pc_sel_demo_filters_debouncer_12",
+   "pc_sel_demo_filters_debouncer_13"
+  ],
+  [
+   "pc_sel_demo_filters_debouncer_14",
+   "pc_sel_demo_filters_debouncer_15"
+  ],
+  [
+   "pc_sel_demo_filters_debouncer_21",
+   "pc_sel_demo_filters_debouncer_22"
+  ],
+  [
+   "pc_sel_demo_filters_debouncer_24",
+   "pc_sel_demo_filters_debouncer_25"
+  ],
+  [
+   "pc_sel_demo_filters_debouncer_27",
+   "pc_sel_demo_filters_debouncer_28"
+  ],
+  [
+   "pc_sel_demo_filters_debouncer_29",
+   "pc_sel_demo_filters_debouncer_30"
+  ],
+  [
+   "pc_sel_demo_filters_debouncer_31",
+   "pc_sel_demo_filters_debouncer_32"
+  ],
+  [
+   "pc_sel_demo_filters_debouncer_33",
+   "pc_sel_demo_filters_debouncer_34"
+  ],
+  [
+   "pc_sel_demo_filters_debouncer_35",
+   "pc_sel_demo_filters_debouncer_36"
+  ],
+  [
+   "pc_sel_demo_filters_debouncer_37",
+   "pc_sel_demo_filters_debouncer_38"
+  ],
+  [
+   "pc_sel_demo_filters_debouncer_39",
+   "pc_sel_demo_filters_debouncer_40"
+  ],
+  [
+   "pc_sel_demo_filters_debouncer_41",
+   "pc_sel_demo_filters_debouncer_42"
+  ],
+  [
+   "pc_sel_demo_filters_stretcher_0",
+   "pc_sel_demo_filters_stretcher_1"
+  ],
+  [
+   "pc_sel_demo_filters_stretcher_2",
+   "pc_sel_demo_filters_stretcher_3"
+  ],
+  [
+   "pc_sel_demo_filters_stretcher_4",
+   "pc_sel_demo_filters_stretcher_5"
+  ],
+  [
+   "pc_sel_demo_filters_stretcher_6",
+   "pc_sel_demo_filters_stretcher_7"
+  ],
+  [
+   "pc_sel_demo_filters_stretcher_8",
+   "pc_sel_demo_filters_stretcher_9"
+  ],
+  [
+   "pc_sel_demo_filters_stretcher_10",
+   "pc_sel_demo_filters_stretcher_11"
+  ],
+  [
+   "pc_sel_demo_filters_stretcher_12",
+   "pc_sel_demo_filters_stretcher_13"
+  ],
+  [
+   "pc_sel_demo_filters_stretcher_14",
+   "pc_sel_demo_filters_stretcher_15"
+  ],
+  [
+   "pc_sel_demo_filters_stretcher_20",
+   "pc_sel_demo_filters_stretcher_21"
+  ],
+  [
+   "pc_sel_demo_filters_stretcher_23",
+   "pc_sel_demo_filters_stretcher_24"
+  ],
+  [
+   "pc_sel_demo_filters_stretcher_26",
+   "pc_sel_demo_filters_stretcher_27"
+  ],
+  [
+   "pc_sel_demo_filters_stretcher_28",
+   "pc_sel_demo_filters_stretcher_29"
+  ],
+  [
+   "pc_sel_demo_filters_stretcher_30",
+   "pc_sel_demo_filters_stretcher_31"
+  ],
+  [
+   "pc_sel_demo_filters_stretcher_32",
+   "pc_sel_demo_filters_stretcher_33"
+  ],
+  [
+   "pc_sel_demo_filters_stretcher_34",
+   "pc_sel_demo_filters_stretcher_35"
+  ],
+  [
+   "pc_sel_demo_filters_stretcher_36",
+   "pc_sel_demo_filters_stretcher_37"
+  ],
+  [
+   "pc_sel_demo_filters_stretcher_38",
+   "pc_sel_demo_filters_stretcher_39"
+  ],
+  [
+   "pc_sel_demo_filters_stretcher_40",
+   "pc_sel_demo_filters_stretcher_41"
+  ],
+  [
+   "pc_sel_demo_filters_stretcher_42",
+   "pc_sel_demo_filters_stretcher_43"
+  ]
+ ],
+ "selects": [
+  "pc_sel0",
+  "pc_sel1",
+  "pc_sel2",
+  "pc_sel3",
+  "pc_sel4",
+  "pc_sel5",
+  "pc_sel_demo_filters_usec_pulser_0",
+  "pc_sel_demo_filters_usec_pulser_1",
+  "pc_sel_demo_filters_usec_pulser_2",
+  "pc_sel_demo_filters_usec_pulser_3",
+  "pc_sel_demo_filters_usec_pulser_4",
+  "pc_sel_demo_filters_usec_pulser_5",
+  "pc_sel_demo_filters_usec_pulser_6",
+  "pc_sel_demo_filters_usec_pulser_7",
+  "pc_sel_demo_filters_usec_pulser_8",
+  "pc_sel_demo_filters_usec_pulser_9",
+  "pc_sel_demo_filters_usec_pulser_10",
+  "pc_sel_demo_filters_usec_pulser_11",
+  "pc_sel_demo_filters_usec_pulser_12",
+  "pc_sel_demo_filters_usec_pulser_13",
+  "pc_sel_demo_filters_usec_pulser_14",
+  "pc_sel_demo_filters_usec_pulser_15",
+  "pc_sel_demo_filters_usec_pulser_16",
+  "pc_sel_demo_filters_usec_pulser_17",
+  "pc_sel_demo_filters_usec_pulser_18",
+  "pc_sel_demo_filters_usec_pulser_19",
+  "pc_sel_demo_filters_usec_pulser_20",
+  "pc_sel_demo_filters_usec_pulser_21",
+  "pc_sel_demo_filters_usec_pulser_22",
+  "pc_sel_demo_filters_usec_pulser_23",
+  "pc_sel_demo_filters_usec_pulser_24",
+  "pc_sel_demo_filters_usec_pulser_25",
+  "pc_sel_demo_filters_usec_pulser_26",
+  "pc_sel_demo_filters_usec_pulser_27",
+  "pc_sel_demo_filters_usec_pulser_28",
+  "pc_sel_demo_filters_msec_pulser_0",
+  "pc_sel_demo_filters_msec_pulser_1",
+  "pc_sel_demo_filters_msec_pulser_2",
+  "pc_sel_demo_filters_msec_pulser_3",
+  "pc_sel_demo_filters_msec_pulser_4",
+  "pc_sel_demo_filters_msec_pulser_5",
+  "pc_sel_demo_filters_msec_pulser_6",
+  "pc_sel_demo_filters_msec_pulser_7",
+  "pc_sel_demo_filters_msec_pulser_8",
+  "pc_sel_demo_filters_msec_pulser_9",
+  "pc_sel_demo_filters_msec_pulser_10",
+  "pc_sel_demo_filters_msec_pulser_11",
+  "pc_sel_demo_filters_msec_pulser_12",
+  "pc_sel_demo_filters_msec_pulser_13",
+  "pc_sel_demo_filters_msec_pulser_14",
+  "pc_sel_demo_filters_msec_pulser_15",
+  "pc_sel_demo_filters_msec_pulser_16",
+  "pc_sel_demo_filters_msec_pulser_17",
+  "pc_sel_demo_filters_msec_pulser_18",
+  "pc_sel_demo_filters_msec_pulser_19",
+  "pc_sel_demo_filters_msec_pulser_20",
+  "pc_sel_demo_filters_msec_pulser_21",
+  "pc_sel_demo_filters_msec_pulser_22",
+  "pc_sel_demo_filters_msec_pulser_23",
+  "pc_sel_demo_filters_msec_pulser_24",
+  "pc_sel_demo_filters_msec_pulser_25",
+  "pc_sel_demo_filters_msec_pulser_26",
+  "pc_sel_demo_filters_msec_pulser_27",
+  "pc_sel_demo_filters_msec_pulser_28",
+  "pc_sel_demo_filters_debouncer_0",
+  "pc_sel_demo_filters_debouncer_1",
+  "pc_sel_demo_filters_debouncer_2",
+  "pc_sel_demo_filters_debouncer_3",
+  "pc_sel_demo_filters_debouncer_4",
+  "pc_sel_demo_filters_debouncer_5",
+  "pc_sel_demo_filters_debouncer_6",
+  "pc_sel_demo_filters_debouncer_7",
+  "pc_sel_demo_filters_debouncer_8",
+  "pc_sel_demo_filters_debouncer_9",
+  "pc_sel_demo_filters_debouncer_10",
+  "pc_sel_demo_filters_debouncer_11",
+  "pc_sel_demo_filters_debouncer_12",
+  "pc_sel_demo_filters_debouncer_13",
+  "pc_sel_demo_filters_debouncer_14",
+  "pc_sel_demo_filters_debouncer_15",
+  "pc_sel_demo_filters_debouncer_16",
+  "pc_sel_demo_filters_debouncer_17",
+  "pc_sel_demo_filters_debouncer_19",
+  "pc_sel_demo_filters_debouncer_20",
+  "pc_sel_demo_filters_debouncer_21",
+  "pc_sel_demo_filters_debouncer_22",
+  "pc_sel_demo_filters_debouncer_23",
+  "pc_sel_demo_filters_debouncer_24",
+  "pc_sel_demo_filters_debouncer_25",
+  "pc_sel_demo_filters_debouncer_26",
+  "pc_sel_demo_filters_debouncer_27",
+  "pc_sel_demo_filters_debouncer_28",
+  "pc_sel_demo_filters_debouncer_29",
+  "pc_sel_demo_filters_debouncer_30",
+  "pc_sel_demo_filters_debouncer_31",
+  "pc_sel_demo_filters_debouncer_32",
+  "pc_sel_demo_filters_debouncer_33",
+  "pc_sel_demo_filters_debouncer_34",
+  "pc_sel_demo_filters_debouncer_35",
+  "pc_sel_demo_filters_debouncer_36",
+  "pc_sel_demo_filters_debouncer_37",
+  "pc_sel_demo_filters_debouncer_38",
+  "pc_sel_demo_filters_debouncer_39",
+  "pc_sel_demo_filters_debouncer_40",
+  "pc_sel_demo_filters_debouncer_41",
+  "pc_sel_demo_filters_debouncer_42",
+  "pc_sel_demo_filters_stretcher_0",
+  "pc_sel_demo_filters_stretcher_1",
+  "pc_sel_demo_filters_stretcher_2",
+  "pc_sel_demo_filters_stretcher_3",
+  "pc_sel_demo_filters_stretcher_4",
+  "pc_sel_demo_filters_stretcher_5",
+  "pc_sel_demo_filters_stretcher_6",
+  "pc_sel_demo_filters_stretcher_7",
+  "pc_sel_demo_filters_stretcher_8",
+  "pc_sel_demo_filters_stretcher_9",
+  "pc_sel_demo_filters_stretcher_10",
+  "pc_sel_demo_filters_stretcher_11",
+  "pc_sel_demo_filters_stretcher_12",
+  "pc_sel_demo_filters_stretcher_13",
+  "pc_sel_demo_filters_stretcher_14",
+  "pc_sel_demo_filters_stretcher_15",
+  "pc_sel_demo_filters_stretcher_16",
+  "pc_sel_demo_filters_stretcher_18",
+  "pc_sel_demo_filters_stretcher_19",
+  "pc_sel_demo_filters_stretcher_20",
+  "pc_sel_demo_filters_stretcher_21",
+  "pc_sel_demo_filters_stretcher_22",
+  "pc_sel_demo_filters_stretcher_23",
+  "pc_sel_demo_filters_stretcher_24",
+  "pc_sel_demo_filters_stretcher_25",
+  "pc_sel_demo_filters_stretcher_26",
+  "pc_sel_demo_filters_stretcher_27",
+  "pc_sel_demo_filters_stretcher_28",
+  "pc_sel_demo_filters_stretcher_29",
+  "pc_sel_demo_filters_stretcher_30",
+  "pc_sel_demo_filters_stretcher_31",
+  "pc_sel_demo_filters_stretcher_32",
+  "pc_sel_demo_filters_stretcher_33",
+  "pc_sel_demo_filters_stretcher_34",
+  "pc_sel_demo_filters_stretcher_35",
+  "pc_sel_demo_filters_stretcher_36",
+  "pc_sel_demo_filters_stretcher_37",
+  "pc_sel_demo_filters_stretcher_38",
+  "pc_sel_demo_filters_stretcher_39",
+  "pc_sel_demo_filters_stretcher_40",
+  "pc_sel_demo_filters_stretcher_41",
+  "pc_sel_demo_filters_stretcher_42",
+  "pc_sel_demo_filters_stretcher_43"
+ ],
+ "cuts": {
+  "pc_sel0": "demo_filters cut 0: force-const(0), line 9",
+  "pc_sel1": "demo_filters cut 1: force-const(1), line 9",
+  "pc_sel2": "demo_filters cut 2: force-const(0), line 10",
+  "pc_sel3": "demo_filters cut 3: force-const(1), line 10",
+  "pc_sel4": "demo_filters cut 4: force-const(0), line 11",
+  "pc_sel5": "demo_filters cut 5: force-const(1), line 11",
+  "pc_sel_demo_filters_usec_pulser_0": "demo_filters_usec_pulser cut 0: ternary(keep-false), line 12",
+  "pc_sel_demo_filters_usec_pulser_1": "demo_filters_usec_pulser cut 1: ternary(keep-true), line 12",
+  "pc_sel_demo_filters_usec_pulser_2": "demo_filters_usec_pulser cut 2: ternary(keep-false), line 15",
+  "pc_sel_demo_filters_usec_pulser_3": "demo_filters_usec_pulser cut 3: ternary(keep-true), line 15",
+  "pc_sel_demo_filters_usec_pulser_4": "demo_filters_usec_pulser cut 4: if(keep-false), line 23",
+  "pc_sel_demo_filters_usec_pulser_5": "demo_filters_usec_pulser cut 5: if(keep-true), line 23",
+  "pc_sel_demo_filters_usec_pulser_6": "demo_filters_usec_pulser cut 6: if(keep-false), line 36",
+  "pc_sel_demo_filters_usec_pulser_7": "demo_filters_usec_pulser cut 7: if(keep-true), line 36",
+  "pc_sel_demo_filters_usec_pulser_8": "demo_filters_usec_pulser cut 8: if(keep-false), line 41",
+  "pc_sel_demo_filters_usec_pulser_9": "demo_filters_usec_pulser cut 9: if(keep-true), line 41",
+  "pc_sel_demo_filters_usec_pulser_10": "demo_filters_usec_pulser cut 10: if(keep-false), line 66",
+  "pc_sel_demo_filters_usec_pulser_11": "demo_filters_usec_pulser cut 11: if(keep-true), line 66",
+  "pc_sel_demo_filters_usec_pulser_12": "demo_filters_usec_pulser cut 12: if(keep-false), line 79",
+  "pc_sel_demo_filters_usec_pulser_13": "demo_filters_usec_pulser cut 13: if(keep-true), line 79",
+  "pc_sel_demo_filters_usec_pulser_14": "demo_filters_usec_pulser cut 14: if(keep-false), line 82",
+  "pc_sel_demo_filters_usec_pulser_15": "demo_filters_usec_pulser cut 15: if(keep-true), line 82",
+  "pc_sel_demo_filters_usec_pulser_16": "demo_filters_usec_pulser cut 16: bitshrink, line 58",
+  "pc_sel_demo_filters_usec_pulser_17": "demo_filters_usec_pulser cut 17: binop(and,keep-left), line 23",
+  "pc_sel_demo_filters_usec_pulser_18": "demo_filters_usec_pulser cut 18: binop(and,keep-right), line 23",
+  "pc_sel_demo_filters_usec_pulser_19": "demo_filters_usec_pulser cut 19: binop(shl,keep-left), line 23",
+  "pc_sel_demo_filters_usec_pulser_20": "demo_filters_usec_pulser cut 20: binop(and,keep-left), line 36",
+  "pc_sel_demo_filters_usec_pulser_21": "demo_filters_usec_pulser cut 21: binop(and,keep-right), line 36",
+  "pc_sel_demo_filters_usec_pulser_22": "demo_filters_usec_pulser cut 22: binop(shl,keep-left), line 36",
+  "pc_sel_demo_filters_usec_pulser_23": "demo_filters_usec_pulser cut 23: binop(land,keep-left), line 52",
+  "pc_sel_demo_filters_usec_pulser_24": "demo_filters_usec_pulser cut 24: binop(land,keep-right), line 52",
+  "pc_sel_demo_filters_usec_pulser_25": "demo_filters_usec_pulser cut 25: binop(xor,keep-left), line 67",
+  "pc_sel_demo_filters_usec_pulser_26": "demo_filters_usec_pulser cut 26: binop(xor,keep-right), line 67",
+  "pc_sel_demo_filters_usec_pulser_27": "demo_filters_usec_pulser cut 27: force-const(0), line 59",
+  "pc_sel_demo_filters_usec_pulser_28": "demo_filters_usec_pulser cut 28: force-const(1), line 59",
+  "pc_sel_demo_filters_msec_pulser_0": "demo_filters_msec_pulser cut 0: ternary(keep-false), line 12",
+  "pc_sel_demo_filters_msec_pulser_1": "demo_filters_msec_pulser cut 1: ternary(keep-true), line 12",
+  "pc_sel_demo_filters_msec_pulser_2": "demo_filters_msec_pulser cut 2: ternary(keep-false), line 15",
+  "pc_sel_demo_filters_msec_pulser_3": "demo_filters_msec_pulser cut 3: ternary(keep-true), line 15",
+  "pc_sel_demo_filters_msec_pulser_4": "demo_filters_msec_pulser cut 4: if(keep-false), line 23",
+  "pc_sel_demo_filters_msec_pulser_5": "demo_filters_msec_pulser cut 5: if(keep-true), line 23",
+  "pc_sel_demo_filters_msec_pulser_6": "demo_filters_msec_pulser cut 6: if(keep-false), line 36",
+  "pc_sel_demo_filters_msec_pulser_7": "demo_filters_msec_pulser cut 7: if(keep-true), line 36",
+  "pc_sel_demo_filters_msec_pulser_8": "demo_filters_msec_pulser cut 8: if(keep-false), line 41",
+  "pc_sel_demo_filters_msec_pulser_9": "demo_filters_msec_pulser cut 9: if(keep-true), line 41",
+  "pc_sel_demo_filters_msec_pulser_10": "demo_filters_msec_pulser cut 10: if(keep-false), line 66",
+  "pc_sel_demo_filters_msec_pulser_11": "demo_filters_msec_pulser cut 11: if(keep-true), line 66",
+  "pc_sel_demo_filters_msec_pulser_12": "demo_filters_msec_pulser cut 12: if(keep-false), line 79",
+  "pc_sel_demo_filters_msec_pulser_13": "demo_filters_msec_pulser cut 13: if(keep-true), line 79",
+  "pc_sel_demo_filters_msec_pulser_14": "demo_filters_msec_pulser cut 14: if(keep-false), line 82",
+  "pc_sel_demo_filters_msec_pulser_15": "demo_filters_msec_pulser cut 15: if(keep-true), line 82",
+  "pc_sel_demo_filters_msec_pulser_16": "demo_filters_msec_pulser cut 16: bitshrink, line 58",
+  "pc_sel_demo_filters_msec_pulser_17": "demo_filters_msec_pulser cut 17: binop(and,keep-left), line 23",
+  "pc_sel_demo_filters_msec_pulser_18": "demo_filters_msec_pulser cut 18: binop(and,keep-right), line 23",
+  "pc_sel_demo_filters_msec_pulser_19": "demo_filters_msec_pulser cut 19: binop(shl,keep-left), line 23",
+  "pc_sel_demo_filters_msec_pulser_20": "demo_filters_msec_pulser cut 20: binop(and,keep-left), line 36",
+  "pc_sel_demo_filters_msec_pulser_21": "demo_filters_msec_pulser cut 21: binop(and,keep-right), line 36",
+  "pc_sel_demo_filters_msec_pulser_22": "demo_filters_msec_pulser cut 22: binop(shl,keep-left), line 36",
+  "pc_sel_demo_filters_msec_pulser_23": "demo_filters_msec_pulser cut 23: binop(land,keep-left), line 52",
+  "pc_sel_demo_filters_msec_pulser_24": "demo_filters_msec_pulser cut 24: binop(land,keep-right), line 52",
+  "pc_sel_demo_filters_msec_pulser_25": "demo_filters_msec_pulser cut 25: binop(xor,keep-left), line 67",
+  "pc_sel_demo_filters_msec_pulser_26": "demo_filters_msec_pulser cut 26: binop(xor,keep-right), line 67",
+  "pc_sel_demo_filters_msec_pulser_27": "demo_filters_msec_pulser cut 27: force-const(0), line 59",
+  "pc_sel_demo_filters_msec_pulser_28": "demo_filters_msec_pulser cut 28: force-const(1), line 59",
+  "pc_sel_demo_filters_debouncer_0": "demo_filters_debouncer cut 0: ternary(keep-false), line 15",
+  "pc_sel_demo_filters_debouncer_1": "demo_filters_debouncer cut 1: ternary(keep-true), line 15",
+  "pc_sel_demo_filters_debouncer_2": "demo_filters_debouncer cut 2: ternary(keep-false), line 18",
+  "pc_sel_demo_filters_debouncer_3": "demo_filters_debouncer cut 3: ternary(keep-true), line 18",
+  "pc_sel_demo_filters_debouncer_4": "demo_filters_debouncer cut 4: if(keep-false), line 26",
+  "pc_sel_demo_filters_debouncer_5": "demo_filters_debouncer cut 5: if(keep-true), line 26",
+  "pc_sel_demo_filters_debouncer_6": "demo_filters_debouncer cut 6: if(keep-false), line 39",
+  "pc_sel_demo_filters_debouncer_7": "demo_filters_debouncer cut 7: if(keep-true), line 39",
+  "pc_sel_demo_filters_debouncer_8": "demo_filters_debouncer cut 8: if(keep-false), line 44",
+  "pc_sel_demo_filters_debouncer_9": "demo_filters_debouncer cut 9: if(keep-true), line 44",
+  "pc_sel_demo_filters_debouncer_10": "demo_filters_debouncer cut 10: if(keep-false), line 91",
+  "pc_sel_demo_filters_debouncer_11": "demo_filters_debouncer cut 11: if(keep-true), line 91",
+  "pc_sel_demo_filters_debouncer_12": "demo_filters_debouncer cut 12: if(keep-false), line 94",
+  "pc_sel_demo_filters_debouncer_13": "demo_filters_debouncer cut 13: if(keep-true), line 94",
+  "pc_sel_demo_filters_debouncer_14": "demo_filters_debouncer cut 14: if(keep-false), line 104",
+  "pc_sel_demo_filters_debouncer_15": "demo_filters_debouncer cut 15: if(keep-true), line 104",
+  "pc_sel_demo_filters_debouncer_16": "demo_filters_debouncer cut 16: bitshrink, line 61",
+  "pc_sel_demo_filters_debouncer_17": "demo_filters_debouncer cut 17: bitshrink, line 69",
+  "pc_sel_demo_filters_debouncer_18": "demo_filters_debouncer cut 18: bitshrink, line 70",
+  "pc_sel_demo_filters_debouncer_19": "demo_filters_debouncer cut 19: case(prune-item), line 75",
+  "pc_sel_demo_filters_debouncer_20": "demo_filters_debouncer cut 20: case(prune-item), line 78",
+  "pc_sel_demo_filters_debouncer_21": "demo_filters_debouncer cut 21: binop(and,keep-left), line 26",
+  "pc_sel_demo_filters_debouncer_22": "demo_filters_debouncer cut 22: binop(and,keep-right), line 26",
+  "pc_sel_demo_filters_debouncer_23": "demo_filters_debouncer cut 23: binop(shl,keep-left), line 26",
+  "pc_sel_demo_filters_debouncer_24": "demo_filters_debouncer cut 24: binop(and,keep-left), line 39",
+  "pc_sel_demo_filters_debouncer_25": "demo_filters_debouncer cut 25: binop(and,keep-right), line 39",
+  "pc_sel_demo_filters_debouncer_26": "demo_filters_debouncer cut 26: binop(shl,keep-left), line 39",
+  "pc_sel_demo_filters_debouncer_27": "demo_filters_debouncer cut 27: binop(land,keep-left), line 55",
+  "pc_sel_demo_filters_debouncer_28": "demo_filters_debouncer cut 28: binop(land,keep-right), line 55",
+  "pc_sel_demo_filters_debouncer_29": "demo_filters_debouncer cut 29: binop(and,keep-left), line 67",
+  "pc_sel_demo_filters_debouncer_30": "demo_filters_debouncer cut 30: binop(and,keep-right), line 67",
+  "pc_sel_demo_filters_debouncer_31": "demo_filters_debouncer cut 31: binop(and,keep-left), line 68",
+  "pc_sel_demo_filters_debouncer_32": "demo_filters_debouncer cut 32: binop(and,keep-right), line 68",
+  "pc_sel_demo_filters_debouncer_33": "demo_filters_debouncer cut 33: binop(or,keep-left), line 91",
+  "pc_sel_demo_filters_debouncer_34": "demo_filters_debouncer cut 34: binop(or,keep-right), line 91",
+  "pc_sel_demo_filters_debouncer_35": "demo_filters_debouncer cut 35: binop(and,keep-left), line 94",
+  "pc_sel_demo_filters_debouncer_36": "demo_filters_debouncer cut 36: binop(and,keep-right), line 94",
+  "pc_sel_demo_filters_debouncer_37": "demo_filters_debouncer cut 37: force-const(0), line 65",
+  "pc_sel_demo_filters_debouncer_38": "demo_filters_debouncer cut 38: force-const(1), line 65",
+  "pc_sel_demo_filters_debouncer_39": "demo_filters_debouncer cut 39: force-const(0), line 66",
+  "pc_sel_demo_filters_debouncer_40": "demo_filters_debouncer cut 40: force-const(1), line 66",
+  "pc_sel_demo_filters_debouncer_41": "demo_filters_debouncer cut 41: force-const(0), line 71",
+  "pc_sel_demo_filters_debouncer_42": "demo_filters_debouncer cut 42: force-const(1), line 71",
+  "pc_sel_demo_filters_stretcher_0": "demo_filters_stretcher cut 0: ternary(keep-false), line 15",
+  "pc_sel_demo_filters_stretcher_1": "demo_filters_stretcher cut 1: ternary(keep-true), line 15",
+  "pc_sel_demo_filters_stretcher_2": "demo_filters_stretcher cut 2: ternary(keep-false), line 18",
+  "pc_sel_demo_filters_stretcher_3": "demo_filters_stretcher cut 3: ternary(keep-true), line 18",
+  "pc_sel_demo_filters_stretcher_4": "demo_filters_stretcher cut 4: if(keep-false), line 26",
+  "pc_sel_demo_filters_stretcher_5": "demo_filters_stretcher cut 5: if(keep-true), line 26",
+  "pc_sel_demo_filters_stretcher_6": "demo_filters_stretcher cut 6: if(keep-false), line 39",
+  "pc_sel_demo_filters_stretcher_7": "demo_filters_stretcher cut 7: if(keep-true), line 39",
+  "pc_sel_demo_filters_stretcher_8": "demo_filters_stretcher cut 8: if(keep-false), line 44",
+  "pc_sel_demo_filters_stretcher_9": "demo_filters_stretcher cut 9: if(keep-true), line 44",
+  "pc_sel_demo_filters_stretcher_10": "demo_filters_stretcher cut 10: if(keep-false), line 87",
+  "pc_sel_demo_filters_stretcher_11": "demo_filters_stretcher cut 11: if(keep-true), line 87",
+  "pc_sel_demo_filters_stretcher_12": "demo_filters_stretcher cut 12: if(keep-false), line 90",
+  "pc_sel_demo_filters_stretcher_13": "demo_filters_stretcher cut 13: if(keep-true), line 90",
+  "pc_sel_demo_filters_stretcher_14": "demo_filters_stretcher cut 14: if(keep-false), line 99",
+  "pc_sel_demo_filters_stretcher_15": "demo_filters_stretcher cut 15: if(keep-true), line 99",
+  "pc_sel_demo_filters_stretcher_16": "demo_filters_stretcher cut 16: bitshrink, line 65",
+  "pc_sel_demo_filters_stretcher_17": "demo_filters_stretcher cut 17: bitshrink, line 66",
+  "pc_sel_demo_filters_stretcher_18": "demo_filters_stretcher cut 18: case(prune-item), line 71",
+  "pc_sel_demo_filters_stretcher_19": "demo_filters_stretcher cut 19: case(prune-item), line 74",
+  "pc_sel_demo_filters_stretcher_20": "demo_filters_stretcher cut 20: binop(and,keep-left), line 26",
+  "pc_sel_demo_filters_stretcher_21": "demo_filters_stretcher cut 21: binop(and,keep-right), line 26",
+  "pc_sel_demo_filters_stretcher_22": "demo_filters_stretcher cut 22: binop(shl,keep-left), line 26",
+  "pc_sel_demo_filters_stretcher_23": "demo_filters_stretcher cut 23: binop(and,keep-left), line 39",
+  "pc_sel_demo_filters_stretcher_24": "demo_filters_stretcher cut 24: binop(and,keep-right), line 39",
+  "pc_sel_demo_filters_stretcher_25": "demo_filters_stretcher cut 25: binop(shl,keep-left), line 39",
+  "pc_sel_demo_filters_stretcher_26": "demo_filters_stretcher cut 26: binop(land,keep-left), line 55",
+  "pc_sel_demo_filters_stretcher_27": "demo_filters_stretcher cut 27: binop(land,keep-right), line 55",
+  "pc_sel_demo_filters_stretcher_28": "demo_filters_stretcher cut 28: binop(and,keep-left), line 63",
+  "pc_sel_demo_filters_stretcher_29": "demo_filters_stretcher cut 29: binop(and,keep-right), line 63",
+  "pc_sel_demo_filters_stretcher_30": "demo_filters_stretcher cut 30: binop(and,keep-left), line 64",
+  "pc_sel_demo_filters_stretcher_31": "demo_filters_stretcher cut 31: binop(and,keep-right), line 64",
+  "pc_sel_demo_filters_stretcher_32": "demo_filters_stretcher cut 32: binop(and,keep-left), line 87",
+  "pc_sel_demo_filters_stretcher_33": "demo_filters_stretcher cut 33: binop(and,keep-right), line 87",
+  "pc_sel_demo_filters_stretcher_34": "demo_filters_stretcher cut 34: binop(and,keep-left), line 90",
+  "pc_sel_demo_filters_stretcher_35": "demo_filters_stretcher cut 35: binop(and,keep-right), line 90",
+  "pc_sel_demo_filters_stretcher_36": "demo_filters_stretcher cut 36: binop(or,keep-left), line 90",
+  "pc_sel_demo_filters_stretcher_37": "demo_filters_stretcher cut 37: binop(or,keep-right), line 90",
+  "pc_sel_demo_filters_stretcher_38": "demo_filters_stretcher cut 38: force-const(0), line 61",
+  "pc_sel_demo_filters_stretcher_39": "demo_filters_stretcher cut 39: force-const(1), line 61",
+  "pc_sel_demo_filters_stretcher_40": "demo_filters_stretcher cut 40: force-const(0), line 62",
+  "pc_sel_demo_filters_stretcher_41": "demo_filters_stretcher cut 41: force-const(1), line 62",
+  "pc_sel_demo_filters_stretcher_42": "demo_filters_stretcher cut 42: force-const(0), line 67",
+  "pc_sel_demo_filters_stretcher_43": "demo_filters_stretcher cut 43: force-const(1), line 67"
+ },
+ "control_net": [],
+ "registers_dropped": [],
+ "nodes": 877,
+ "states": 22,
+ "inputs": 160,
+ "cegis_comb": {
+  "searched": 149,
+  "in_set": 45
+ },
+ "reset": "reset"
+}

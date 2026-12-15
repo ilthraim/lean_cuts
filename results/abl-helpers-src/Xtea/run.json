@@ -1,0 +1,113 @@
+{
+ "name": "Xtea",
+ "tag": "abl-helpers-src",
+ "problem_sha256": "e7e4fd8a03adb7b0d9edbb3b9b31eaa9020d7d36d0d463c6bd6d812fcdbe29f4",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": true,
+ "auto_memory": false,
+ "condition": {
+  "helpers": true,
+  "source": true,
+  "persist": false
+ },
+ "started_utc": "2026-12-14T05:01:58+00:00",
+ "wall_s": 3351.3,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 5.6921365999999995,
+ "turns": 58,
+ "duration_ms": 3345833,
+ "duration_api_ms": 825856,
+ "usage": {
+  "input_tokens": 68,
+  "cache_creation_input_tokens": 349574,
+  "cache_read_input_tokens": 4147463,
+  "output_tokens": 103289,
+  "output_tokens_details": {
+   "thinking_tokens": 33630
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 349574,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 68,
+   "outputTokens": 103289,
+   "cacheReadInputTokens": 4147463,
+   "cacheCreationInputTokens": 349574,
+   "webSearchRequests": 0,
+   "costUSD": 5.6921365999999995,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 33630,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 349574,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 8,
+  "Glob": 1,
+  "ToolSearch": 2,
+  "Edit": 22,
+  "mcp__lean-lsp__lean_diagnostic_messages": 22,
+  "mcp__lean-lsp__lean_multi_attempt": 1,
+  "mcp__lean-lsp__lean_verify": 1
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 118,
+ "proof_lines": 1507,
+ "witness": {
+  "pc_sel66": 1,
+  "pc_sel93": 1,
+  "pc_sel119": 1,
+  "pc_sel145": 1
+ },
+ "objective": {
+  "card": 4
+ },
+ "versions": {
+  "repo_commit": "e85d0ae7cec4905c8bdafffc892ee73bdfc7bbf0",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles with no errors and no `sorry`. The only diagnostic left is an unused-simp-argument linter warning. `max_cut_set` is proved as `\u27e8witness, witness_max\u27e9`.\n\n`lean_verify` lists extra axioms: one per `bv_decide` call, named like `z95._native.bv_decide.ax_1_10`. These are the axioms `bv_decide` produces when it checks its proof certificates, and the task hints recommend `bv_decide`. A checker that accepts only `propext`, `Classical.choice` and `Quot.sound` would flag them.\n\n**Maximal cut set (4 cuts): `pc_sel66`, `pc_sel93`, `pc_sel119`, `pc_sel145`.** Each is an \"and, keep-left\" cut in the `selectslice` update: `(v & 3)[1:0]` becomes `v[1:0]`, which is the same value. Their same-node partners (67, 94, 120, 146) are invalid, so the four can't be traded for anything.\n\n**Validity (`witness_valid`):** I used `Miter.valid_of_inv` with the invariant \"every golden register equals its muxed counterpart\". Each of the 12 register updates is discharged by `simp only [miter_unfold, witness, \u2026]` followed by `bv_decide`, and the check follows directly from the invariant.\n\n**Refuting the other 172 cuts:** there is one lemma per select, `zK : miter.Valid sel \u2192 sel.pc_selK = 0`. Each assumes the cut is on, runs a short concrete power-up trace with `Miter.checks_of_valid`, reduces it with `simp`, and finishes with `bv_decide`, leaving the other selects symbolic. The lemmas are proved in layers, each using the zeros already established (bundled as `Z1`\u2026`Z5`):\n1. **Output-mux pruning (33\u201349):** start in state k with a nonzero output register; one step.\n2. **State-machine and bitshrink cuts:** state-transition pruning (15\u201332), state bit 7 (9), workunit bit 31 (12, 13), the branch conditions at states 3 and 2 (0, 1, 6, 7, 10, 172, 173).\n3. **Round-function cuts at states 9 and 14:** one trace per `selectslice` value, 6 cycles to reach `data_out`.\n4. **Next layer:** `selectslice` bit 1 (8), sum bit 31 (11), and the selectslice-update cuts 94, 146, 147.\n5. **Round cuts at states 11 and 6:** 9-cycle traces.\n6. **Remaining:** 120, 67, 68, delta bit 31 (14), then the state-4 decision (2, 3, 174, 175; 11 cycles) and the sum initialisation (4, 5; a 14-cycle full round from state 1).\n\nFor the pairs (3,2), (175,174), (5,4), (67,68), (146,147) the lemmas are ordered: the cut that overrides its partner is refuted first. For the same-node pairs (93,94), (119,120), (66,67), (145,146), `admissible` rules out both being on. `bound` then shows `card sel \u2264 4` with `bv_omega`.\n\nOne fix was needed along the way: `z3` timed out because `simp` doesn't reduce `1#1 ||| x`. A small helper, `one_or1`, solved it, so no `maxHeartbeats` option remains in the file."
+}

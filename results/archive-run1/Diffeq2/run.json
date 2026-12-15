@@ -1,0 +1,16 @@
+{
+ "name": "Diffeq2",
+ "tag": "run1",
+ "model": "opus",
+ "status": "finished",
+ "wall_s": 99.3,
+ "cost_usd": 0.4299786000000001,
+ "turns": 18,
+ "accepted": true,
+ "reason": null,
+ "bv_decide_native": 5,
+ "proof_lines": 59,
+ "agent_summary": ".\n\n**Refuting larger sets:** if a valid assignment is given, the proof evaluates cycle 1 of five concrete runs. Each run starts from a shared power-up state and repeats one input every cycle:\n\n| Run | Start (x, y, u) | Input (aport, dxport, reset) | Forces |\n|---|---|---|---|\n| e1 | (5, 0, 0) | (0, 0, 0) | `sel1 = 0` (forcing reset to 1 zeroes `x` in `mod` only) |\n| e2 | (5, 0, 0) | (0, 0, 1) | `sel0 = 0` (ignoring reset leaves `x` at 5 instead of 0) |\n| e3 | (0, 0, 0) | (1, 1, 0) | `sel2 = 0` (forcing the update condition false blocks a real update) |\n| e4 | (0, 0, 0) | (0, 1, 0) | `sel3 = 0` (forcing the condition true adds an update that shouldn't happen) |\n| e5 | (0, 0, 0x80000000) | (1, 1, 0) | `sel4 = 0` (the bitshrink drops the top bit of `u*dx`, so `y` differs) |\n\nI unfold the five check results and then run `bv_decide` one select bit at a time, each time keeping only the one run it needs. That shows every bit is 0, so `card sel' = 0`, which closes the bound with `decide`.\n\n**One thing to be aware of:** `lean_verify` lists the expected Lean axioms plus five auto-generated `max_cut_set._native.bv_decide.ax_*` axioms. In this setup, `bv_decide` itself records its result as these axioms, rather than any code I wrote. The hints recommend `bv_decide`, so I've assumed they're acceptable. If your checker rejects them, the refutation step would need a different tactic.\n\nThere is also a leftover helper, `bv1_cases`, that nothing uses any more; it's harmless and can be deleted.",
+ "archive": true,
+ "note": "run before the repository split: older prompt (no witness), default effort, older Gen file header; witness, if present, read off solution.lean by hand"
+}

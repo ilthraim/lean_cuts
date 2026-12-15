@@ -1,0 +1,99 @@
+{
+ "name": "Diffeq1",
+ "tag": "eval-small",
+ "problem_sha256": "d49ef85a16f691ad54d46bf81c80243c556f30666e68296d5b6df794f47ed05c",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": false,
+ "started_utc": "2026-12-09T22:08:06+00:00",
+ "wall_s": 99.8,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 0.6140844,
+ "turns": 9,
+ "duration_ms": 92972,
+ "duration_api_ms": 83474,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 50646,
+  "cache_read_input_tokens": 104782,
+  "output_tokens": 9396,
+  "output_tokens_details": {
+   "thinking_tokens": 5113
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 50646,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 9396,
+   "cacheReadInputTokens": 104782,
+   "cacheCreationInputTokens": 50646,
+   "webSearchRequests": 0,
+   "costUSD": 0.6140844,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5113,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 50646,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 2,
+  "Edit": 3,
+  "ToolSearch": 1,
+  "mcp__lean-lsp__lean_diagnostic_messages": 2
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 2,
+ "proof_lines": 71,
+ "witness": {},
+ "objective": {
+  "card": 0
+ },
+ "versions": {
+  "repo_commit": "ecbe4ff5c63f6d4a73828ac8db78e440e48fd9f9",
+  "repo_dirty": false,
+  "claude_code": "2.1.330 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles with no errors and no warnings, and has no `sorry`.\n\n**Maximal cut set:** none. `witness` has all 12 select bits at 0, so `card witness = 0`. Every assignment with at least one cut on is invalid.\n\n**Invariant:** for the empty cut set, every orig register equals the matching mod register. With every select bit at 0, each \"papercuts\" signal is just the original signal, and the reset and loop conditions reduce to the originals. Most fields then match directly. `looping` needed one case split, on whether it is 0 or 1. The three outputs being equal gives the check.\n\n**Refutation (`refute`):** five concrete runs, each started from a state allowed by `init`, cover all cuts:\n1. **1 cycle, x \u2265 A, top bits of x/y/u set:** loop running, no reset. This catches cuts 1, 3, 5, 6, 7 and 8, and cut 10 when cut 2 is off.\n2. **1 cycle, reset = 1, x \u2265 A:** catches cut 0.\n3. **1 cycle, loop not running, x \u2265 A:** catches cuts 2 and 11.\n4. **1 cycle, x < A, outputs preloaded to 7:** catches cut 4.\n5. **2 cycles:** `u = 0x80000000` with DX = 1, then A = 0 so the loop ends. Cut 9 drops the top bit of `temp`, so the next Y output differs. This catches cut 9.\n\nThese five checks plus `admissible` are reduced with `simp`. `bv_decide` then shows they force all 12 select bits to 0, which covers every combination of cuts at once."
+}

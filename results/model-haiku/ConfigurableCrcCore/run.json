@@ -1,0 +1,107 @@
+{
+ "name": "ConfigurableCrcCore",
+ "tag": "model-haiku",
+ "problem_sha256": "e478da6f659fda2e05b105f7405744d027b716e1679dc7750bac974fbf9d725f",
+ "model_requested": "haiku",
+ "effort": "default",
+ "models_used": [
+  "claude-haiku-5-5"
+ ],
+ "budget_usd": 10.0,
+ "max_turns": 100,
+ "timeout_s": 1800,
+ "isolate_config": true,
+ "auto_memory": false,
+ "condition": {
+  "helpers": false,
+  "source": false,
+  "persist": false
+ },
+ "started_utc": "2026-12-14T21:08:59+00:00",
+ "wall_s": 163.8,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 0.03334419,
+ "turns": 15,
+ "duration_ms": 159909,
+ "duration_api_ms": 154243,
+ "usage": {
+  "input_tokens": 22,
+  "cache_creation_input_tokens": 60971,
+  "cache_read_input_tokens": 490779,
+  "output_tokens": 32480,
+  "output_tokens_details": {
+   "thinking_tokens": 24204
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 60971,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 22,
+   "outputTokens": 32480,
+   "cacheReadInputTokens": 490779,
+   "cacheCreationInputTokens": 60971,
+   "webSearchRequests": 0,
+   "costUSD": 0.03334419,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 24204,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 60971,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 2,
+  "Edit": 7,
+  "mcp__lean-lsp__lean_diagnostic_messages": 4,
+  "mcp__lean-lsp__lean_verify": 1
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 2,
+ "proof_lines": 71,
+ "witness": {},
+ "objective": {
+  "card": 0
+ },
+ "solution_scrubbed": false,
+ "versions": {
+  "repo_commit": "59aa2d0602fc16c18d6a31ab14a90aea72b49842",
+  "repo_dirty": true,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "The file compiles with no errors, no warnings, and no `sorry`. The maximal cut set is the empty one: every cut is invalid on its own, and no combination of cuts is valid either.\n\n**Why no cut can be on.** Power-up validity requires the muxed next-state to equal the golden next-state for every state and every released input. The check compares all 5 bits and the power-up states are free, so any mismatch in one step shows up on the next cycle. Working through the mux:\n- Cuts 0 and 1 (the reset-like condition at line 18) change the behaviour with `rst_syn` high or with `crc_en` low.\n- Cuts 2 and 3 (line 21) change the `crc_en` path.\n- Cuts 4, 5, 8 and 9 (line 24 and line 25) change bit 2 or force bits 4, 3, 1 away from the golden values.\n- Cuts 6, 7, 10 and 11 change bit 0, which is `lsb` in the golden design and `lsb_papercuts` in the muxed one.\n\n**Witness.** `witness` is all twelve select bits at 0. Its validity is proved with `Miter.valid_of_inv` using the invariant `g.dat_o = t.dat_o`. The step preservation is closed by `bv_decide`, and the check is closed by `simp`.\n\n**Maximality.** I proved `zero_of_valid`: any valid `sel` has all twelve bits at 0. It takes 24 concrete (state, input) points, each with `rst = 0`, at states 0, 1, 31 and 21 and all eight combinations of `crc_en`, `dat_i`, `rst_syn`. Each point comes from running `Valid` for two cycles with the second input's reset released, and the resulting next-state equalities are closed by `bv_decide`. The `card` bound then follows by `simp`.\n\nHelper declarations inserted before `max_cut_set`: `witness`, `next_eq_of_valid`, `zero_of_valid`, `witness_max`. The statement of `max_cut_set` is unchanged, and it is proved by `\u27e8witness, witness_max\u27e9`."
+}

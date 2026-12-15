@@ -1,0 +1,22 @@
+{
+ "ok": true,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 33,
+ "proof_lines": 536,
+ "objective": {
+  "card": 7
+ },
+ "witness": {
+  "pc_sel48": 1,
+  "pc_sel_sasc_top_rx_fifo_0": 1,
+  "pc_sel_sasc_top_rx_fifo_4": 1,
+  "pc_sel_sasc_top_rx_fifo_12": 1,
+  "pc_sel_sasc_top_tx_fifo_0": 1,
+  "pc_sel_sasc_top_tx_fifo_4": 1,
+  "pc_sel_sasc_top_tx_fifo_12": 1
+ }
+}

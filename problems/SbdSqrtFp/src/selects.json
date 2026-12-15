@@ -1,0 +1,1074 @@
+{
+ "pc_sel0": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel0",
+  "type": "if(keep-false)",
+  "line": 41,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel1": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel1",
+  "type": "if(keep-true)",
+  "line": 41,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel2": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel2",
+  "type": "if(keep-false)",
+  "line": 67,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel3": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel3",
+  "type": "if(keep-true)",
+  "line": 67,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel4": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel4",
+  "type": "if(keep-false)",
+  "line": 71,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel5": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel5",
+  "type": "if(keep-true)",
+  "line": 71,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel6": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel6",
+  "type": "if(keep-false)",
+  "line": 74,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel7": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel7",
+  "type": "if(keep-true)",
+  "line": 74,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel8": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel8",
+  "type": "if(keep-false)",
+  "line": 77,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel9": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel9",
+  "type": "if(keep-true)",
+  "line": 77,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel10": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel10",
+  "type": "if(keep-false)",
+  "line": 80,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel11": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel11",
+  "type": "if(keep-true)",
+  "line": 80,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel12": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel12",
+  "type": "if(keep-false)",
+  "line": 83,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel13": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel13",
+  "type": "if(keep-true)",
+  "line": 83,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel14": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel14",
+  "type": "bitshrink",
+  "line": 10,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel15": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel15",
+  "type": "bitshrink",
+  "line": 15,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel16": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel16",
+  "type": "bitshrink",
+  "line": 16,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel17": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel17",
+  "type": "bitshrink",
+  "line": 17,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel18": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel18",
+  "type": "bitshrink",
+  "line": 18,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel19": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel19",
+  "type": "bitshrink",
+  "line": 20,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel20": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel20",
+  "type": "bitshrink",
+  "line": 21,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel22": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel22",
+  "type": "binop(and,keep-left)",
+  "line": 39,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel23": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel23",
+  "type": "binop(and,keep-right)",
+  "line": 39,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel24": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel24",
+  "type": "binop(and,keep-left)",
+  "line": 57,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel25": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel25",
+  "type": "binop(and,keep-right)",
+  "line": 57,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel26": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel26",
+  "type": "binop(land,keep-left)",
+  "line": 80,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel27": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel27",
+  "type": "binop(land,keep-right)",
+  "line": 80,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel28": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel28",
+  "type": "force-const(0)",
+  "line": 11,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel29": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel29",
+  "type": "force-const(1)",
+  "line": 11,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel30": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel30",
+  "type": "force-const(0)",
+  "line": 12,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel31": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel31",
+  "type": "force-const(1)",
+  "line": 12,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel32": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel32",
+  "type": "force-const(0)",
+  "line": 13,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel33": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel33",
+  "type": "force-const(1)",
+  "line": 13,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel34": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel34",
+  "type": "force-const(0)",
+  "line": 14,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel35": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel35",
+  "type": "force-const(1)",
+  "line": 14,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel36": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel36",
+  "type": "force-const(0)",
+  "line": 19,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel37": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel37",
+  "type": "force-const(1)",
+  "line": 19,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel38": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel38",
+  "type": "force-const(0)",
+  "line": 57,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel39": {
+  "module": "sbd_sqrt_fp",
+  "muxed_select": "pc_sel39",
+  "type": "force-const(1)",
+  "line": 57,
+  "golden": "golden/sbd_sqrt_fp.sv",
+  "muxed": "muxed/sbd_sqrt_fp_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_exp_offset_adsu_0": {
+  "module": "sbd_sqrt_fp_single_exp_offset_adsu",
+  "muxed_select": "pc_sel0",
+  "type": "bitshrink",
+  "line": 10,
+  "golden": "golden/sbd_sqrt_fp_single_exp_offset_adsu.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_exp_offset_adsu_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_exp_offset_adsu_1": {
+  "module": "sbd_sqrt_fp_single_exp_offset_adsu",
+  "muxed_select": "pc_sel1",
+  "type": "bitshrink",
+  "line": 11,
+  "golden": "golden/sbd_sqrt_fp_single_exp_offset_adsu.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_exp_offset_adsu_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_exp_offset_adsu_2": {
+  "module": "sbd_sqrt_fp_single_exp_offset_adsu",
+  "muxed_select": "pc_sel2",
+  "type": "binop(xor,keep-left)",
+  "line": 12,
+  "golden": "golden/sbd_sqrt_fp_single_exp_offset_adsu.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_exp_offset_adsu_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_exp_offset_adsu_3": {
+  "module": "sbd_sqrt_fp_single_exp_offset_adsu",
+  "muxed_select": "pc_sel3",
+  "type": "binop(xor,keep-right)",
+  "line": 12,
+  "golden": "golden/sbd_sqrt_fp_single_exp_offset_adsu.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_exp_offset_adsu_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_exp_adjust_adsu_0": {
+  "module": "sbd_sqrt_fp_single_exp_adjust_adsu",
+  "muxed_select": "pc_sel0",
+  "type": "bitshrink",
+  "line": 10,
+  "golden": "golden/sbd_sqrt_fp_single_exp_adjust_adsu.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_exp_adjust_adsu_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_exp_adjust_adsu_1": {
+  "module": "sbd_sqrt_fp_single_exp_adjust_adsu",
+  "muxed_select": "pc_sel1",
+  "type": "bitshrink",
+  "line": 11,
+  "golden": "golden/sbd_sqrt_fp_single_exp_adjust_adsu.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_exp_adjust_adsu_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_exp_adjust_adsu_2": {
+  "module": "sbd_sqrt_fp_single_exp_adjust_adsu",
+  "muxed_select": "pc_sel2",
+  "type": "binop(xor,keep-left)",
+  "line": 12,
+  "golden": "golden/sbd_sqrt_fp_single_exp_adjust_adsu.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_exp_adjust_adsu_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_exp_adjust_adsu_3": {
+  "module": "sbd_sqrt_fp_single_exp_adjust_adsu",
+  "muxed_select": "pc_sel3",
+  "type": "binop(xor,keep-right)",
+  "line": 12,
+  "golden": "golden/sbd_sqrt_fp_single_exp_adjust_adsu.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_exp_adjust_adsu_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_0": {
+  "module": "sbd_sqrt_fp_single_mant_iterations",
+  "muxed_select": "pc_sel0",
+  "type": "bitshrink",
+  "line": 15,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_1": {
+  "module": "sbd_sqrt_fp_single_mant_iterations",
+  "muxed_select": "pc_sel1",
+  "type": "bitshrink",
+  "line": 16,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_2": {
+  "module": "sbd_sqrt_fp_single_mant_iterations",
+  "muxed_select": "pc_sel2",
+  "type": "bitshrink",
+  "line": 17,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_3": {
+  "module": "sbd_sqrt_fp_single_mant_iterations",
+  "muxed_select": "pc_sel3",
+  "type": "bitshrink",
+  "line": 18,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_4": {
+  "module": "sbd_sqrt_fp_single_mant_iterations",
+  "muxed_select": "pc_sel4",
+  "type": "force-const(0)",
+  "line": 9,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_5": {
+  "module": "sbd_sqrt_fp_single_mant_iterations",
+  "muxed_select": "pc_sel5",
+  "type": "force-const(1)",
+  "line": 9,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_6": {
+  "module": "sbd_sqrt_fp_single_mant_iterations",
+  "muxed_select": "pc_sel6",
+  "type": "force-const(0)",
+  "line": 10,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_7": {
+  "module": "sbd_sqrt_fp_single_mant_iterations",
+  "muxed_select": "pc_sel7",
+  "type": "force-const(1)",
+  "line": 10,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_8": {
+  "module": "sbd_sqrt_fp_single_mant_iterations",
+  "muxed_select": "pc_sel8",
+  "type": "force-const(0)",
+  "line": 11,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_9": {
+  "module": "sbd_sqrt_fp_single_mant_iterations",
+  "muxed_select": "pc_sel9",
+  "type": "force-const(1)",
+  "line": 11,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_10": {
+  "module": "sbd_sqrt_fp_single_mant_iterations",
+  "muxed_select": "pc_sel10",
+  "type": "force-const(0)",
+  "line": 12,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_11": {
+  "module": "sbd_sqrt_fp_single_mant_iterations",
+  "muxed_select": "pc_sel11",
+  "type": "force-const(1)",
+  "line": 12,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_12": {
+  "module": "sbd_sqrt_fp_single_mant_iterations",
+  "muxed_select": "pc_sel12",
+  "type": "force-const(0)",
+  "line": 13,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_13": {
+  "module": "sbd_sqrt_fp_single_mant_iterations",
+  "muxed_select": "pc_sel13",
+  "type": "force-const(1)",
+  "line": 13,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_14": {
+  "module": "sbd_sqrt_fp_single_mant_iterations",
+  "muxed_select": "pc_sel14",
+  "type": "force-const(0)",
+  "line": 14,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_15": {
+  "module": "sbd_sqrt_fp_single_mant_iterations",
+  "muxed_select": "pc_sel15",
+  "type": "force-const(1)",
+  "line": 14,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_0": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_shiftLeft1",
+  "muxed_select": "pc_sel0",
+  "type": "if(keep-false)",
+  "line": 17,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_shiftLeft1.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_shiftLeft1_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_1": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_shiftLeft1",
+  "muxed_select": "pc_sel1",
+  "type": "if(keep-true)",
+  "line": 17,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_shiftLeft1.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_shiftLeft1_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_2": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_shiftLeft1",
+  "muxed_select": "pc_sel2",
+  "type": "if(keep-false)",
+  "line": 20,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_shiftLeft1.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_shiftLeft1_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_3": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_shiftLeft1",
+  "muxed_select": "pc_sel3",
+  "type": "if(keep-true)",
+  "line": 20,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_shiftLeft1.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_shiftLeft1_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_4": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_shiftLeft1",
+  "muxed_select": "pc_sel4",
+  "type": "if(keep-false)",
+  "line": 25,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_shiftLeft1.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_shiftLeft1_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_5": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_shiftLeft1",
+  "muxed_select": "pc_sel5",
+  "type": "if(keep-true)",
+  "line": 25,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_shiftLeft1.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_shiftLeft1_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_7": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_shiftLeft1",
+  "muxed_select": "pc_sel7",
+  "type": "bitshrink",
+  "line": 13,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_shiftLeft1.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_shiftLeft1_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_8": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_shiftLeft1",
+  "muxed_select": "pc_sel8",
+  "type": "binop(or,keep-left)",
+  "line": 20,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_shiftLeft1.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_shiftLeft1_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_9": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_shiftLeft1",
+  "muxed_select": "pc_sel9",
+  "type": "binop(or,keep-right)",
+  "line": 20,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_shiftLeft1.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_shiftLeft1_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_adsu_inst_0": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_adsu_inst",
+  "muxed_select": "pc_sel0",
+  "type": "bitshrink",
+  "line": 10,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_adsu_inst.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_adsu_inst_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_adsu_inst_1": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_adsu_inst",
+  "muxed_select": "pc_sel1",
+  "type": "bitshrink",
+  "line": 11,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_adsu_inst.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_adsu_inst_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_adsu_inst_2": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_adsu_inst",
+  "muxed_select": "pc_sel2",
+  "type": "binop(xor,keep-left)",
+  "line": 12,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_adsu_inst.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_adsu_inst_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_adsu_inst_3": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_adsu_inst",
+  "muxed_select": "pc_sel3",
+  "type": "binop(xor,keep-right)",
+  "line": 12,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_adsu_inst.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_adsu_inst_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_0": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_shiftLeft2",
+  "muxed_select": "pc_sel0",
+  "type": "if(keep-false)",
+  "line": 17,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_shiftLeft2.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_shiftLeft2_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_1": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_shiftLeft2",
+  "muxed_select": "pc_sel1",
+  "type": "if(keep-true)",
+  "line": 17,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_shiftLeft2.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_shiftLeft2_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_2": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_shiftLeft2",
+  "muxed_select": "pc_sel2",
+  "type": "if(keep-false)",
+  "line": 20,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_shiftLeft2.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_shiftLeft2_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_3": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_shiftLeft2",
+  "muxed_select": "pc_sel3",
+  "type": "if(keep-true)",
+  "line": 20,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_shiftLeft2.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_shiftLeft2_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_4": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_shiftLeft2",
+  "muxed_select": "pc_sel4",
+  "type": "if(keep-false)",
+  "line": 25,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_shiftLeft2.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_shiftLeft2_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_5": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_shiftLeft2",
+  "muxed_select": "pc_sel5",
+  "type": "if(keep-true)",
+  "line": 25,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_shiftLeft2.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_shiftLeft2_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_7": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_shiftLeft2",
+  "muxed_select": "pc_sel7",
+  "type": "bitshrink",
+  "line": 13,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_shiftLeft2.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_shiftLeft2_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_8": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_shiftLeft2",
+  "muxed_select": "pc_sel8",
+  "type": "binop(or,keep-left)",
+  "line": 20,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_shiftLeft2.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_shiftLeft2_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_9": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_shiftLeft2",
+  "muxed_select": "pc_sel9",
+  "type": "binop(or,keep-right)",
+  "line": 20,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_shiftLeft2.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_shiftLeft2_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_0": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_shiftBI",
+  "muxed_select": "pc_sel0",
+  "type": "if(keep-false)",
+  "line": 18,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_shiftBI.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_shiftBI_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_1": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_shiftBI",
+  "muxed_select": "pc_sel1",
+  "type": "if(keep-true)",
+  "line": 18,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_shiftBI.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_shiftBI_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_2": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_shiftBI",
+  "muxed_select": "pc_sel2",
+  "type": "if(keep-false)",
+  "line": 21,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_shiftBI.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_shiftBI_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_3": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_shiftBI",
+  "muxed_select": "pc_sel3",
+  "type": "if(keep-true)",
+  "line": 21,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_shiftBI.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_shiftBI_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_5": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_shiftBI",
+  "muxed_select": "pc_sel5",
+  "type": "bitshrink",
+  "line": 14,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_shiftBI.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_shiftBI_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_6": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_shiftBI",
+  "muxed_select": "pc_sel6",
+  "type": "bitshrink",
+  "line": 15,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_shiftBI.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_shiftBI_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_7": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_shiftBI",
+  "muxed_select": "pc_sel7",
+  "type": "binop(or,keep-left)",
+  "line": 21,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_shiftBI.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_shiftBI_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_8": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_shiftBI",
+  "muxed_select": "pc_sel8",
+  "type": "binop(or,keep-right)",
+  "line": 21,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_shiftBI.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_shiftBI_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_0": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel0",
+  "type": "if(keep-false)",
+  "line": 39,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_1": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel1",
+  "type": "if(keep-true)",
+  "line": 39,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_2": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel2",
+  "type": "if(keep-false)",
+  "line": 42,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_3": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel3",
+  "type": "if(keep-true)",
+  "line": 42,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_4": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel4",
+  "type": "if(keep-false)",
+  "line": 50,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_5": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel5",
+  "type": "if(keep-true)",
+  "line": 50,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_7": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel7",
+  "type": "bitshrink",
+  "line": 16,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_9": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel9",
+  "type": "binop(and,keep-left)",
+  "line": 31,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_10": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel10",
+  "type": "binop(and,keep-right)",
+  "line": 31,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_11": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel11",
+  "type": "binop(or,keep-left)",
+  "line": 33,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_12": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel12",
+  "type": "binop(or,keep-right)",
+  "line": 33,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_13": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel13",
+  "type": "binop(and,keep-left)",
+  "line": 33,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_14": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel14",
+  "type": "binop(and,keep-right)",
+  "line": 33,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_15": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel15",
+  "type": "binop(or,keep-left)",
+  "line": 34,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_16": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel16",
+  "type": "binop(or,keep-right)",
+  "line": 34,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_17": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel17",
+  "type": "binop(and,keep-left)",
+  "line": 34,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_18": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel18",
+  "type": "binop(and,keep-right)",
+  "line": 34,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_19": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel19",
+  "type": "binop(or,keep-left)",
+  "line": 35,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_20": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel20",
+  "type": "binop(or,keep-right)",
+  "line": 35,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_21": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel21",
+  "type": "binop(and,keep-left)",
+  "line": 35,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_22": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel22",
+  "type": "binop(and,keep-right)",
+  "line": 35,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_23": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel23",
+  "type": "binop(and,keep-left)",
+  "line": 36,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_24": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel24",
+  "type": "binop(and,keep-right)",
+  "line": 36,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_25": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel25",
+  "type": "binop(or,keep-left)",
+  "line": 37,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_26": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel26",
+  "type": "binop(or,keep-right)",
+  "line": 37,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_27": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel27",
+  "type": "binop(and,keep-left)",
+  "line": 37,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_28": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel28",
+  "type": "binop(and,keep-right)",
+  "line": 37,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_29": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel29",
+  "type": "binop(land,keep-left)",
+  "line": 50,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_30": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel30",
+  "type": "binop(land,keep-right)",
+  "line": 50,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_31": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel31",
+  "type": "binop(and,keep-left)",
+  "line": 58,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_32": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel32",
+  "type": "binop(and,keep-right)",
+  "line": 58,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_33": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel33",
+  "type": "binop(and,keep-left)",
+  "line": 60,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_34": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel34",
+  "type": "binop(and,keep-right)",
+  "line": 60,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_35": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel35",
+  "type": "binop(or,keep-left)",
+  "line": 61,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_36": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel36",
+  "type": "binop(or,keep-right)",
+  "line": 61,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_37": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel37",
+  "type": "binop(and,keep-left)",
+  "line": 62,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_38": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel38",
+  "type": "binop(and,keep-right)",
+  "line": 62,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_39": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel39",
+  "type": "force-const(0)",
+  "line": 13,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_40": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel40",
+  "type": "force-const(1)",
+  "line": 13,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_45": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel45",
+  "type": "force-const(0)",
+  "line": 19,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ },
+ "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_46": {
+  "module": "sbd_sqrt_fp_single_mant_iterations_state_mach",
+  "muxed_select": "pc_sel46",
+  "type": "force-const(1)",
+  "line": 19,
+  "golden": "golden/sbd_sqrt_fp_single_mant_iterations_state_mach.sv",
+  "muxed": "muxed/sbd_sqrt_fp_single_mant_iterations_state_mach_muxed.sv"
+ }
+}

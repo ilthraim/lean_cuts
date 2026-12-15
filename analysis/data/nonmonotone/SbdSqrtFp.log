@@ -1,0 +1,94 @@
+SbdSqrtFp: 134 selects, 56 exclusive pairs, depth 6, built in 0 s
+  pc_sel0: undecided
+  pc_sel1: undecided
+  pc_sel10: excluded (0 iters, 6.4 s)
+  pc_sel11: excluded (0 iters, 0.0 s)
+  pc_sel12: excluded (0 iters, 0.0 s)
+  pc_sel13: excluded (0 iters, 0.0 s)
+  pc_sel14: excluded (0 iters, 0.1 s)
+  pc_sel15: excluded (0 iters, 0.0 s)
+  pc_sel16: excluded (0 iters, 0.1 s)
+  pc_sel17: excluded (0 iters, 0.1 s)
+  pc_sel18: excluded (0 iters, 0.0 s)
+  pc_sel19: undecided
+  pc_sel2: excluded (0 iters, 0.2 s)
+  pc_sel20: excluded (0 iters, 0.1 s)
+  pc_sel22: excluded (0 iters, 0.1 s)
+  pc_sel23: excluded (0 iters, 0.0 s)
+  pc_sel24: excluded (0 iters, 0.1 s)
+  pc_sel25: excluded (0 iters, 0.1 s)
+  pc_sel26: excluded (0 iters, 0.0 s)
+  pc_sel27: excluded (0 iters, 0.0 s)
+  pc_sel28: undecided
+  pc_sel29: valid alone
+  pc_sel3: excluded (0 iters, 0.1 s)
+  pc_sel30: excluded (0 iters, 0.0 s)
+  pc_sel31: excluded (0 iters, 0.0 s)
+  pc_sel32: excluded (0 iters, 0.1 s)
+  pc_sel33: excluded (0 iters, 0.0 s)
+  pc_sel34: excluded (0 iters, 0.0 s)
+  pc_sel35: excluded (0 iters, 0.0 s)
+  pc_sel36: excluded (0 iters, 0.1 s)
+  pc_sel37: excluded (0 iters, 0.1 s)
+  pc_sel38: excluded (0 iters, 0.0 s)
+  pc_sel39: excluded (0 iters, 0.1 s)
+  pc_sel4: excluded (0 iters, 0.1 s)
+  pc_sel5: excluded (0 iters, 0.0 s)
+  pc_sel6: excluded (0 iters, 0.0 s)
+  pc_sel7: excluded (0 iters, 0.1 s)
+  pc_sel8: excluded (0 iters, 0.0 s)
+  pc_sel9: excluded (0 iters, 0.0 s)
+  pc_sel_sbd_sqrt_fp_single_exp_adjust_adsu_0: excluded (0 iters, 0.1 s)
+  pc_sel_sbd_sqrt_fp_single_exp_adjust_adsu_1: valid alone
+  pc_sel_sbd_sqrt_fp_single_exp_adjust_adsu_2: valid alone
+  pc_sel_sbd_sqrt_fp_single_exp_adjust_adsu_3: excluded (0 iters, 0.1 s)
+  pc_sel_sbd_sqrt_fp_single_exp_offset_adsu_0: excluded (0 iters, 0.1 s)
+  pc_sel_sbd_sqrt_fp_single_exp_offset_adsu_1: valid alone
+  pc_sel_sbd_sqrt_fp_single_exp_offset_adsu_2: excluded (0 iters, 0.1 s)
+  pc_sel_sbd_sqrt_fp_single_exp_offset_adsu_3: excluded (0 iters, 0.1 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_0: excluded (5 iters, 1.5 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_1: excluded (0 iters, 0.2 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_10: valid alone
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_11: valid alone
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_12: excluded (0 iters, 0.3 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_13: excluded (0 iters, 0.1 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_14: excluded (0 iters, 0.1 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_15: excluded (0 iters, 0.1 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_2: excluded (0 iters, 0.3 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_3: excluded (0 iters, 0.2 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_4: excluded (0 iters, 0.1 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_5: excluded (0 iters, 0.1 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_6: excluded (0 iters, 0.3 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_7: excluded (0 iters, 0.3 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_8: rescued with ['pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_3', 'pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_34'] (0 iters, 2274.2 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_9: valid alone
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_adsu_inst_0: excluded (0 iters, 0.5 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_adsu_inst_1: valid alone
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_adsu_inst_2: excluded (0 iters, 0.7 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_adsu_inst_3: excluded (0 iters, 0.3 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_0: valid alone
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_1: excluded (0 iters, 0.2 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_2: excluded (0 iters, 0.1 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_3: excluded (0 iters, 0.1 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_5: excluded (0 iters, 0.5 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_6: excluded (0 iters, 0.2 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_7: excluded (0 iters, 0.1 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_8: excluded (0 iters, 0.1 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_0: valid alone
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_1: valid alone
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_2: valid alone
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_3: valid alone
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_4: valid alone
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_5: valid alone
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_7: excluded (0 iters, 2.4 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_8: valid alone
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_9: valid alone
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_0: excluded (0 iters, 0.9 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_1: excluded (0 iters, 0.2 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_2: excluded (0 iters, 0.1 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_3: valid alone
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_4: excluded (0 iters, 0.2 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_5: excluded (0 iters, 0.7 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_7: excluded (0 iters, 0.1 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_8: rescued with ['pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_3'] (0 iters, 1800.5 s)
+  pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_9: rescued with ['pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_3', 'pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_0', 'pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_29', 'pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_36'] (0 iters, 1999.5 s)

@@ -1,0 +1,67 @@
+QnrFv: 65 selects, 25 exclusive pairs, depth 6, built in 0 s
+  pc_sel0: excluded (0 iters, 0.0 s)
+  pc_sel1: excluded (0 iters, 0.0 s)
+  pc_sel10: excluded (0 iters, 0.1 s)
+  pc_sel11: excluded (0 iters, 0.0 s)
+  pc_sel12: valid alone
+  pc_sel13: valid alone
+  pc_sel14: excluded (0 iters, 0.0 s)
+  pc_sel15: valid alone
+  pc_sel16: excluded (0 iters, 0.0 s)
+  pc_sel2: excluded (0 iters, 0.0 s)
+  pc_sel3: excluded (0 iters, 0.0 s)
+  pc_sel4: excluded (0 iters, 0.0 s)
+  pc_sel5: excluded (0 iters, 0.0 s)
+  pc_sel6: excluded (0 iters, 0.0 s)
+  pc_sel7: excluded (0 iters, 0.0 s)
+  pc_sel8: excluded (0 iters, 0.0 s)
+  pc_sel9: excluded (0 iters, 0.0 s)
+  pc_sel_jpeg_qnr_divider_0: valid alone
+  pc_sel_jpeg_qnr_divider_1: valid alone
+  pc_sel_jpeg_qnr_divider_10: excluded (0 iters, 0.0 s)
+  pc_sel_jpeg_qnr_divider_11: excluded (0 iters, 0.0 s)
+  pc_sel_jpeg_qnr_divider_12: valid alone
+  pc_sel_jpeg_qnr_divider_13: valid alone
+  pc_sel_jpeg_qnr_divider_14: valid alone
+  pc_sel_jpeg_qnr_divider_15: valid alone
+  pc_sel_jpeg_qnr_divider_16: excluded (0 iters, 0.0 s)
+  pc_sel_jpeg_qnr_divider_17: excluded (0 iters, 0.0 s)
+  pc_sel_jpeg_qnr_divider_18: valid alone
+  pc_sel_jpeg_qnr_divider_19: valid alone
+  pc_sel_jpeg_qnr_divider_2: valid alone
+  pc_sel_jpeg_qnr_divider_20: valid alone
+  pc_sel_jpeg_qnr_divider_21: valid alone
+  pc_sel_jpeg_qnr_divider_22: valid alone
+  pc_sel_jpeg_qnr_divider_3: valid alone
+  pc_sel_jpeg_qnr_divider_4: valid alone
+  pc_sel_jpeg_qnr_divider_5: valid alone
+  pc_sel_jpeg_qnr_divider_6: excluded (0 iters, 0.0 s)
+  pc_sel_jpeg_qnr_divider_7: excluded (0 iters, 0.0 s)
+  pc_sel_jpeg_qnr_divider_8: excluded (0 iters, 0.0 s)
+  pc_sel_jpeg_qnr_divider_9: excluded (0 iters, 0.0 s)
+  pc_sel_jpeg_qnr_divider_divider_0: excluded (1 iters, 0.1 s)
+  pc_sel_jpeg_qnr_divider_divider_1: excluded (0 iters, 0.0 s)
+  pc_sel_jpeg_qnr_divider_divider_10: valid alone
+  pc_sel_jpeg_qnr_divider_divider_11: valid alone
+  pc_sel_jpeg_qnr_divider_divider_12: valid alone
+  pc_sel_jpeg_qnr_divider_divider_13: valid alone
+  pc_sel_jpeg_qnr_divider_divider_14: valid alone
+  pc_sel_jpeg_qnr_divider_divider_15: valid alone
+  pc_sel_jpeg_qnr_divider_divider_16: excluded (0 iters, 0.1 s)
+  pc_sel_jpeg_qnr_divider_divider_17: excluded (0 iters, 0.0 s)
+  pc_sel_jpeg_qnr_divider_divider_18: valid alone
+  pc_sel_jpeg_qnr_divider_divider_19: valid alone
+  pc_sel_jpeg_qnr_divider_divider_2: valid alone
+  pc_sel_jpeg_qnr_divider_divider_21: valid alone
+  pc_sel_jpeg_qnr_divider_divider_22: excluded (0 iters, 0.0 s)
+  pc_sel_jpeg_qnr_divider_divider_23: excluded (0 iters, 0.1 s)
+  pc_sel_jpeg_qnr_divider_divider_24: valid alone
+  pc_sel_jpeg_qnr_divider_divider_25: valid alone
+  pc_sel_jpeg_qnr_divider_divider_3: valid alone
+  pc_sel_jpeg_qnr_divider_divider_4: excluded (0 iters, 0.1 s)
+  pc_sel_jpeg_qnr_divider_divider_5: excluded (0 iters, 0.1 s)
+  pc_sel_jpeg_qnr_divider_divider_6: excluded (0 iters, 0.0 s)
+  pc_sel_jpeg_qnr_divider_divider_7: excluded (0 iters, 0.0 s)
+  pc_sel_jpeg_qnr_divider_divider_8: excluded (0 iters, 0.0 s)
+  pc_sel_jpeg_qnr_divider_divider_9: excluded (0 iters, 0.0 s)
+QnrFv: {'excluded': 34, 'valid alone': 31}; 35 traces; 14 s

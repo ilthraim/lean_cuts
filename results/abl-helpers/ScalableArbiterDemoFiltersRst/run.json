@@ -1,0 +1,110 @@
+{
+ "name": "ScalableArbiterDemoFiltersRst",
+ "tag": "abl-helpers",
+ "problem_sha256": "0b61562c941e63129e206c105791ba0dc9b175fbf182c12f0fa3079bf340b560",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": true,
+ "condition": {
+  "helpers": true,
+  "source": false
+ },
+ "started_utc": "2026-12-14T00:12:49+00:00",
+ "wall_s": 3582.7,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 4,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 2.3833026,
+ "turns": 23,
+ "duration_ms": 3578333,
+ "duration_api_ms": 2684588,
+ "usage": {
+  "input_tokens": 40,
+  "cache_creation_input_tokens": 185499,
+  "cache_read_input_tokens": 1530453,
+  "output_tokens": 29653,
+  "output_tokens_details": {
+   "thinking_tokens": 18406
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 185499,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 40,
+   "outputTokens": 29653,
+   "cacheReadInputTokens": 1530453,
+   "cacheCreationInputTokens": 185499,
+   "webSearchRequests": 0,
+   "costUSD": 2.3833026,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 18406,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 185499,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 6,
+  "Glob": 1,
+  "ToolSearch": 1,
+  "mcp__lean-lsp__lean_run_code": 2,
+  "mcp__lean-lsp__lean_diagnostic_messages": 7,
+  "Edit": 5
+ },
+ "paths_outside_scratch": [],
+ "accepted": false,
+ "reason": "forbidden token `sorry` at line 954",
+ "axioms": null,
+ "bv_decide_native": null,
+ "proof_lines": null,
+ "witness": null,
+ "objective": null,
+ "versions": {
+  "repo_commit": "dcb4faa1dadba9707993a59a62bd5a43c07844c1",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "I didn't finish the proof: `max_cut_set` still ends in `sorry`, and I haven't defined `witness` or `witness_max`. My temporary experiment code is removed, so `Problem.lean` is back to its original text. It compiles, with only the \"declaration uses `sorry`\" warning.\n\n**Why I stopped:** from reset, the original design's three checked outputs (`stretcher_out`, `debouncer_valid`, `stretcher_valid`) all stay 0 for a very long time. The usec pulser fires every 40 cycles and the msec pulser only about once every 40,000 cycles. So:\n- **Easy cases:** cuts that make the modified copy more active show up within a few cycles. Examples are `pc_sel3`, `debouncer_13/36/42`, `msec_11/12/28` and `stretcher_11`, which simulation flagged at cycles 1\u201317.\n- **Hard cases:** cuts that make it less active, such as forcing an enable, pulse or overflow to 0, give the same outputs until the original finally changes. Simulation showed `pc_sel2` (debouncer enable held at 0) first fails at cycle **40,006**. Cuts that only affect the stretcher need `stretcher_valid` to become 1 in the original, which takes 16 msec pulses (about 640,000 cycles). Many of the roughly 100 read selects fall into this group.\n\nProving the result would mean, for every assignment with more cuts than the witness, showing a failure at cycle ~40,000 or ~640,000 while every other select stays symbolic. That needs exact long-run facts about the original, either from simulating hundreds of thousands of cycles in the kernel or from symbolic 40-cycle macro-step lemmas plus induction. It also needs a separate invariant for the modified copy for each class of combined cuts. Even the interpreted `#eval` of 50,000 cycles was slow, and a sweep of the candidate cuts over 800,000 cycles didn't finish within the time limit. I judged that I couldn't build all of that within the remaining budget, so I'm not presenting a cut set as maximal.\n\n**What a next attempt would build:**\n1. A lemma giving the msec counter after 40 cycles from a symbolic state, then induction over the 1,000 usec pulses, to establish when the original's msec pulses occur.\n2. Lemmas that, for each class of cuts, the modified copy's output stays 0.\n3. Short concrete traces for the cuts that fail early.\n\nFrom analysis, not proof, some cuts look free in the witness: `usec_pulser_15`, the unread selects (one per same-node pair), and `msec/usec_pulser_10` together with `_25`.",
+ "original_verdict": {
+  "accepted": false,
+  "reason": "forbidden token `sorry` at line 954",
+  "axioms": null,
+  "bv_decide_native": null,
+  "proof_lines": null,
+  "witness": null,
+  "objective": null,
+  "rejudged_utc": "2026-12-14T02:07:30+00:00",
+  "rejudge_reason": "checker could not import PapercutsLean.Helpers (not built on the run host; check_proof now builds imported modules)"
+ }
+}

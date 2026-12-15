@@ -1,0 +1,121 @@
+{
+ "duration_api_ms": 25898,
+ "stop_reason": "end_turn",
+ "session_id": "7b864a10-f4b8-41e2-b589-0ead1336bd48",
+ "total_cost_usd": 0.1631732,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 11949,
+  "cache_read_input_tokens": 84026,
+  "output_tokens": 2536,
+  "output_tokens_details": {
+   "thinking_tokens": 414
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11949,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 479,
+    "cache_read_input_tokens": 15525,
+    "cache_creation_input_tokens": 758,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 758
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 2536,
+   "cacheReadInputTokens": 84026,
+   "cacheCreationInputTokens": 11949,
+   "webSearchRequests": 0,
+   "costUSD": 0.1631732,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 414,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 11949,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 9,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "`Problem.lean` now compiles with no errors and no `sorry`. The only changes are the replaced `sorry` and three helper theorems inserted just before `max_cut_set`.\n\n**Maximal cut set:** `pc_sel0 = 1`, `pc_sel1 = 0`, which is 1 cut. The design is a counter that starts at 0, counts up to 127 and then wraps back to 0. Bit 7 is never set, so the `pc_sel0` cut (which forces bit 7 to 0) never changes anything.\n\n**Invariant** (`valid_best`, proved with `Miter.valid_of_inv`): `m.q = g.q \u2227 g.q < 128#8`. It holds at power-up because both registers start at 0. It is preserved by each step and implies the check; `bv_decide` proves both after unfolding the step and check definitions.\n\n**Refuting larger sets** (`invalid_sel1`): any assignment with `pc_sel1 = 1` fails on cycle 0, from the all-zero power-up state with any input. There `done` is forced to 1, but the golden `done_orig` is 0 because `q = 0 \u2260 127`. So every valid assignment has `pc_sel1 = 0`. It follows that its `card` is `pc_sel0.toNat \u2264 1`, which `omega` closes.",
+ "ttft_ms": 1649,
+ "type": "result",
+ "duration_ms": 27650,
+ "uuid": "8e7c1fe9-8160-4cc7-b59b-c5733e747a5f",
+ "ttft_stream_ms": 1124,
+ "time_to_request_ms": 89,
+ "first_content_frame_ms": 1126,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-opus-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 2536,
+   "cacheReadInputTokens": 84026,
+   "cacheCreationInputTokens": 11949,
+   "webSearchRequests": 0,
+   "costUSD": 0.1631732,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 414,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 11949,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2026-12-07T08:27:35.798Z",
+ "written_at": "2026-12-03T22:01:50.163Z"
+}

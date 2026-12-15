@@ -1,0 +1,156 @@
+{
+ "name": "Ptc",
+ "depth": 10,
+ "counts": {
+  "excluded": 21
+ },
+ "cuts": [
+  {
+   "cut": "pc_sel101",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "ptc_top cut 101: binop(or,keep-left), line 122"
+  },
+  {
+   "cut": "pc_sel102",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "ptc_top cut 102: binop(or,keep-right), line 122"
+  },
+  {
+   "cut": "pc_sel135",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "ptc_top cut 135: force-const(0), line 37"
+  },
+  {
+   "cut": "pc_sel136",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "ptc_top cut 136: force-const(1), line 37"
+  },
+  {
+   "cut": "pc_sel24",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "ptc_top cut 24: if(keep-false), line 124"
+  },
+  {
+   "cut": "pc_sel25",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "ptc_top cut 25: if(keep-true), line 124"
+  },
+  {
+   "cut": "pc_sel26",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "ptc_top cut 26: if(keep-false), line 127"
+  },
+  {
+   "cut": "pc_sel27",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "ptc_top cut 27: if(keep-true), line 127"
+  },
+  {
+   "cut": "pc_sel34",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.4,
+   "desc": "ptc_top cut 34: case(prune-item), line 104"
+  },
+  {
+   "cut": "pc_sel35",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "ptc_top cut 35: case(prune-item), line 107"
+  },
+  {
+   "cut": "pc_sel36",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "ptc_top cut 36: case(prune-item), line 110"
+  },
+  {
+   "cut": "pc_sel37",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "ptc_top cut 37: binop(and,keep-left), line 41"
+  },
+  {
+   "cut": "pc_sel38",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "ptc_top cut 38: binop(and,keep-right), line 41"
+  },
+  {
+   "cut": "pc_sel39",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "ptc_top cut 39: binop(and,keep-left), line 41"
+  },
+  {
+   "cut": "pc_sel40",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "ptc_top cut 40: binop(and,keep-right), line 41"
+  },
+  {
+   "cut": "pc_sel41",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "ptc_top cut 41: binop(and,keep-left), line 42"
+  },
+  {
+   "cut": "pc_sel42",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "ptc_top cut 42: binop(and,keep-right), line 42"
+  },
+  {
+   "cut": "pc_sel43",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "ptc_top cut 43: binop(and,keep-left), line 42"
+  },
+  {
+   "cut": "pc_sel44",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "ptc_top cut 44: binop(and,keep-right), line 42"
+  },
+  {
+   "cut": "pc_sel45",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "ptc_top cut 45: binop(or,keep-left), line 42"
+  },
+  {
+   "cut": "pc_sel46",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "ptc_top cut 46: binop(or,keep-right), line 42"
+  }
+ ]
+}

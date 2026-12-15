@@ -1,0 +1,9 @@
+{"ts": 1794795194.3798568, "phase": "selfcheck", "module": "diffeq_f_systemC", "idx": null, "type": "self-check", "line": null, "valid": true, "verdict": "proven"}
+{"ts": 1794795194.3804424, "phase": "gate", "module": "diffeq_f_systemC", "idx": null, "type": "elab-gate", "line": null, "valid": true, "verdict": "proven"}
+{"ts": 1794795194.3816922, "phase": "cuts", "module": "diffeq_f_systemC", "idx": 0, "type": "if(keep-false)", "line": 13, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795194.3819714, "phase": "cuts", "module": "diffeq_f_systemC", "idx": 1, "type": "if(keep-true)", "line": 13, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795194.3822346, "phase": "cuts", "module": "diffeq_f_systemC", "idx": 2, "type": "if(keep-false)", "line": 18, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795194.3824828, "phase": "cuts", "module": "diffeq_f_systemC", "idx": 3, "type": "if(keep-true)", "line": 18, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795194.670863, "phase": "cuts", "module": "diffeq_f_systemC", "idx": 4, "type": "bitshrink", "line": 10, "valid": true, "verdict": "proven", "shrink_amount": 31, "elapsed": 0.288}
+{"ts": 1794795194.675265, "phase": "consolidate", "module": "diffeq_f_systemC", "idx": -1, "type": "consolidated", "line": null, "valid": true, "verdict": "proven", "applied": 1, "elapsed": 0.0}
+{"ts": 1794795194.676115, "phase": "consolidate", "method": "fv", "module": "diffeq_f_systemC", "idx": -1, "type": "joint", "line": null, "valid": true, "verdict": "proven", "applied": 1, "elapsed": 0.001}

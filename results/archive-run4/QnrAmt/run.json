@@ -1,0 +1,36 @@
+{
+ "name": "QnrAmt",
+ "tag": "run4",
+ "model": "opus",
+ "status": "finished",
+ "wall_s": 2117.5,
+ "cost_usd": 6.1939488,
+ "turns": 87,
+ "accepted": true,
+ "reason": null,
+ "bv_decide_native": 134,
+ "proof_lines": 708,
+ "agent_summary": "invariant is that the modified state equals the golden state field by field (`m = toM g`). Each field's next-state function and the output check were closed with `bv_decide` (`best_step`, `best_valid`).\n\n**Refuting larger sets:** I proved that every valid admissible `sel` has all the other cuts at 0 and `pc_sel13 \u2264 4`, `pc_sel15 \u2264 1`, `divider_divider_21 \u2264 1`. Counting then gives at most 14 cuts and at most 41 bits (`omega`). The refutations go from the outputs back towards the inputs, and each stage uses the facts already proved:\n- **Output logic** (`pc_sel0`\u2013`pc_sel16`, the `divider_q`/`spipe` cuts, and the last divider stages): short traces of 0 to 5 cycles from a power-up state with the pipeline already loaded. The other select bits stay symbolic and each group is closed with one `bv_decide` call (`groupA`, `groupB`, `groupC1`, `groupC2`).\n- **Divider input side** (`divider_0`\u2013`divider_5`, `divider_14`, `divider_15`, `pc_sel12`, and `pc_sel13 \u2265 5`): these need traces of 15 or 16 cycles to reach the outputs. A lemma `step_eq` shows that on the chosen trace the symbolic-select run equals the run of one concrete select vector; the inputs are picked so the still-unknown cuts have no effect. The failing check of that concrete run is then confirmed by `decide +kernel`.\n- **Order:** the iz-side cuts come first, using divisor 1, which none of the id-side cuts can change. The id-side cuts follow, using a nonzero dividend. For `pc_sel12`, one trace covers every amount from 1 to 31.",
+ "archive": true,
+ "note": "run before the repository split: older prompt (no witness), default effort, older Gen file header; witness, if present, read off solution.lean by hand",
+ "witness": {
+  "pc_sel13": 4,
+  "pc_sel15": 1,
+  "pc_sel_jpeg_qnr_divider_divider_21": 1,
+  "pc_sel_jpeg_qnr_divider_12": 1,
+  "pc_sel_jpeg_qnr_divider_18": 11,
+  "pc_sel_jpeg_qnr_divider_19": 1,
+  "pc_sel_jpeg_qnr_divider_21": 1,
+  "pc_sel_jpeg_qnr_divider_divider_2": 1,
+  "pc_sel_jpeg_qnr_divider_divider_10": 1,
+  "pc_sel_jpeg_qnr_divider_divider_12": 1,
+  "pc_sel_jpeg_qnr_divider_divider_14": 1,
+  "pc_sel_jpeg_qnr_divider_divider_18": 1,
+  "pc_sel_jpeg_qnr_divider_divider_24": 12,
+  "pc_sel_jpeg_qnr_divider_divider_25": 12
+ },
+ "objective": {
+  "cuts": 14,
+  "bits": 41
+ }
+}

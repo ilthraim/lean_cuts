@@ -1,0 +1,7 @@
+Diffeq2: 5 selects, 2 exclusive pairs, depth 10, built in 0 s
+  pc_sel0: excluded (0 iters, 14.9 s)
+  pc_sel1: excluded (0 iters, 0.2 s)
+  pc_sel2: excluded (0 iters, 0.7 s)
+  pc_sel3: excluded (0 iters, 1.2 s)
+  pc_sel4: excluded (0 iters, 13.8 s)
+Diffeq2: {'excluded': 5}; 5 traces; 31 s

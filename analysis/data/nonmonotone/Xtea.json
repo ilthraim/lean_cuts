@@ -1,0 +1,1096 @@
+{
+ "name": "Xtea",
+ "depth": 6,
+ "counts": {
+  "excluded": 103,
+  "valid alone": 73
+ },
+ "cuts": [
+  {
+   "cut": "pc_sel0",
+   "outcome": "excluded",
+   "iters": 2,
+   "s": 10.2,
+   "desc": "xtea cut 0: ternary(keep-false), line 37"
+  },
+  {
+   "cut": "pc_sel1",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.6,
+   "desc": "xtea cut 1: ternary(keep-true), line 37"
+  },
+  {
+   "cut": "pc_sel10",
+   "outcome": "excluded",
+   "iters": 2,
+   "s": 15.8,
+   "desc": "xtea cut 10: bitshrink, line 16"
+  },
+  {
+   "cut": "pc_sel100",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 6.2,
+   "desc": "xtea cut 100: binop(shr,keep-left), line 153"
+  },
+  {
+   "cut": "pc_sel101",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 20.8,
+   "desc": "xtea cut 101: binop(xor,keep-left), line 156"
+  },
+  {
+   "cut": "pc_sel102",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 12.9,
+   "desc": "xtea cut 102: binop(xor,keep-right), line 156"
+  },
+  {
+   "cut": "pc_sel103",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.4,
+   "desc": "xtea cut 103: binop(xor,keep-left), line 156"
+  },
+  {
+   "cut": "pc_sel104",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 12.9,
+   "desc": "xtea cut 104: binop(xor,keep-right), line 156"
+  },
+  {
+   "cut": "pc_sel105",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.8,
+   "desc": "xtea cut 105: binop(shl,keep-left), line 156"
+  },
+  {
+   "cut": "pc_sel106",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 6.1,
+   "desc": "xtea cut 106: binop(shr,keep-left), line 156"
+  },
+  {
+   "cut": "pc_sel107",
+   "outcome": "excluded",
+   "iters": 2,
+   "s": 20.2,
+   "desc": "xtea cut 107: binop(xor,keep-left), line 159"
+  },
+  {
+   "cut": "pc_sel108",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 7.1,
+   "desc": "xtea cut 108: binop(xor,keep-right), line 159"
+  },
+  {
+   "cut": "pc_sel109",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 11.3,
+   "desc": "xtea cut 109: binop(xor,keep-left), line 159"
+  },
+  {
+   "cut": "pc_sel11",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.5,
+   "desc": "xtea cut 11: bitshrink, line 17"
+  },
+  {
+   "cut": "pc_sel110",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 15.4,
+   "desc": "xtea cut 110: binop(xor,keep-right), line 159"
+  },
+  {
+   "cut": "pc_sel111",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 9.5,
+   "desc": "xtea cut 111: binop(shl,keep-left), line 159"
+  },
+  {
+   "cut": "pc_sel112",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.6,
+   "desc": "xtea cut 112: binop(shr,keep-left), line 159"
+  },
+  {
+   "cut": "pc_sel113",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 26.8,
+   "desc": "xtea cut 113: binop(xor,keep-left), line 162"
+  },
+  {
+   "cut": "pc_sel114",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 4.6,
+   "desc": "xtea cut 114: binop(xor,keep-right), line 162"
+  },
+  {
+   "cut": "pc_sel115",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.2,
+   "desc": "xtea cut 115: binop(xor,keep-left), line 162"
+  },
+  {
+   "cut": "pc_sel116",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 7.6,
+   "desc": "xtea cut 116: binop(xor,keep-right), line 162"
+  },
+  {
+   "cut": "pc_sel117",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 6.3,
+   "desc": "xtea cut 117: binop(shl,keep-left), line 162"
+  },
+  {
+   "cut": "pc_sel118",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.4,
+   "desc": "xtea cut 118: binop(shr,keep-left), line 162"
+  },
+  {
+   "cut": "pc_sel119",
+   "outcome": "valid alone",
+   "desc": "xtea cut 119: binop(and,keep-left), line 171"
+  },
+  {
+   "cut": "pc_sel12",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.0,
+   "desc": "xtea cut 12: bitshrink, line 18"
+  },
+  {
+   "cut": "pc_sel120",
+   "outcome": "valid alone",
+   "desc": "xtea cut 120: binop(and,keep-right), line 171"
+  },
+  {
+   "cut": "pc_sel121",
+   "outcome": "valid alone",
+   "desc": "xtea cut 121: binop(xor,keep-left), line 176"
+  },
+  {
+   "cut": "pc_sel122",
+   "outcome": "valid alone",
+   "desc": "xtea cut 122: binop(xor,keep-right), line 176"
+  },
+  {
+   "cut": "pc_sel123",
+   "outcome": "valid alone",
+   "desc": "xtea cut 123: binop(xor,keep-left), line 176"
+  },
+  {
+   "cut": "pc_sel124",
+   "outcome": "valid alone",
+   "desc": "xtea cut 124: binop(xor,keep-right), line 176"
+  },
+  {
+   "cut": "pc_sel125",
+   "outcome": "valid alone",
+   "desc": "xtea cut 125: binop(shl,keep-left), line 176"
+  },
+  {
+   "cut": "pc_sel126",
+   "outcome": "valid alone",
+   "desc": "xtea cut 126: binop(shr,keep-left), line 176"
+  },
+  {
+   "cut": "pc_sel127",
+   "outcome": "valid alone",
+   "desc": "xtea cut 127: binop(xor,keep-left), line 179"
+  },
+  {
+   "cut": "pc_sel128",
+   "outcome": "valid alone",
+   "desc": "xtea cut 128: binop(xor,keep-right), line 179"
+  },
+  {
+   "cut": "pc_sel129",
+   "outcome": "valid alone",
+   "desc": "xtea cut 129: binop(xor,keep-left), line 179"
+  },
+  {
+   "cut": "pc_sel13",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.9,
+   "desc": "xtea cut 13: bitshrink, line 19"
+  },
+  {
+   "cut": "pc_sel130",
+   "outcome": "valid alone",
+   "desc": "xtea cut 130: binop(xor,keep-right), line 179"
+  },
+  {
+   "cut": "pc_sel131",
+   "outcome": "valid alone",
+   "desc": "xtea cut 131: binop(shl,keep-left), line 179"
+  },
+  {
+   "cut": "pc_sel132",
+   "outcome": "valid alone",
+   "desc": "xtea cut 132: binop(shr,keep-left), line 179"
+  },
+  {
+   "cut": "pc_sel133",
+   "outcome": "valid alone",
+   "desc": "xtea cut 133: binop(xor,keep-left), line 182"
+  },
+  {
+   "cut": "pc_sel134",
+   "outcome": "valid alone",
+   "desc": "xtea cut 134: binop(xor,keep-right), line 182"
+  },
+  {
+   "cut": "pc_sel135",
+   "outcome": "valid alone",
+   "desc": "xtea cut 135: binop(xor,keep-left), line 182"
+  },
+  {
+   "cut": "pc_sel136",
+   "outcome": "valid alone",
+   "desc": "xtea cut 136: binop(xor,keep-right), line 182"
+  },
+  {
+   "cut": "pc_sel137",
+   "outcome": "valid alone",
+   "desc": "xtea cut 137: binop(shl,keep-left), line 182"
+  },
+  {
+   "cut": "pc_sel138",
+   "outcome": "valid alone",
+   "desc": "xtea cut 138: binop(shr,keep-left), line 182"
+  },
+  {
+   "cut": "pc_sel139",
+   "outcome": "valid alone",
+   "desc": "xtea cut 139: binop(xor,keep-left), line 185"
+  },
+  {
+   "cut": "pc_sel14",
+   "outcome": "valid alone",
+   "desc": "xtea cut 14: bitshrink, line 20"
+  },
+  {
+   "cut": "pc_sel140",
+   "outcome": "valid alone",
+   "desc": "xtea cut 140: binop(xor,keep-right), line 185"
+  },
+  {
+   "cut": "pc_sel141",
+   "outcome": "valid alone",
+   "desc": "xtea cut 141: binop(xor,keep-left), line 185"
+  },
+  {
+   "cut": "pc_sel142",
+   "outcome": "valid alone",
+   "desc": "xtea cut 142: binop(xor,keep-right), line 185"
+  },
+  {
+   "cut": "pc_sel143",
+   "outcome": "valid alone",
+   "desc": "xtea cut 143: binop(shl,keep-left), line 185"
+  },
+  {
+   "cut": "pc_sel144",
+   "outcome": "valid alone",
+   "desc": "xtea cut 144: binop(shr,keep-left), line 185"
+  },
+  {
+   "cut": "pc_sel145",
+   "outcome": "valid alone",
+   "desc": "xtea cut 145: binop(and,keep-left), line 196"
+  },
+  {
+   "cut": "pc_sel146",
+   "outcome": "valid alone",
+   "desc": "xtea cut 146: binop(and,keep-right), line 196"
+  },
+  {
+   "cut": "pc_sel147",
+   "outcome": "valid alone",
+   "desc": "xtea cut 147: binop(shr,keep-left), line 196"
+  },
+  {
+   "cut": "pc_sel148",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 7.9,
+   "desc": "xtea cut 148: binop(xor,keep-left), line 201"
+  },
+  {
+   "cut": "pc_sel149",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.8,
+   "desc": "xtea cut 149: binop(xor,keep-right), line 201"
+  },
+  {
+   "cut": "pc_sel15",
+   "outcome": "excluded",
+   "iters": 2,
+   "s": 8.4,
+   "desc": "xtea cut 15: case(prune-item), line 27"
+  },
+  {
+   "cut": "pc_sel150",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.2,
+   "desc": "xtea cut 150: binop(xor,keep-left), line 201"
+  },
+  {
+   "cut": "pc_sel151",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 5.1,
+   "desc": "xtea cut 151: binop(xor,keep-right), line 201"
+  },
+  {
+   "cut": "pc_sel152",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.2,
+   "desc": "xtea cut 152: binop(shl,keep-left), line 201"
+  },
+  {
+   "cut": "pc_sel153",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.5,
+   "desc": "xtea cut 153: binop(shr,keep-left), line 201"
+  },
+  {
+   "cut": "pc_sel154",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.7,
+   "desc": "xtea cut 154: binop(xor,keep-left), line 204"
+  },
+  {
+   "cut": "pc_sel155",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.9,
+   "desc": "xtea cut 155: binop(xor,keep-right), line 204"
+  },
+  {
+   "cut": "pc_sel156",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 6.0,
+   "desc": "xtea cut 156: binop(xor,keep-left), line 204"
+  },
+  {
+   "cut": "pc_sel157",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 7.3,
+   "desc": "xtea cut 157: binop(xor,keep-right), line 204"
+  },
+  {
+   "cut": "pc_sel158",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.7,
+   "desc": "xtea cut 158: binop(shl,keep-left), line 204"
+  },
+  {
+   "cut": "pc_sel159",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.3,
+   "desc": "xtea cut 159: binop(shr,keep-left), line 204"
+  },
+  {
+   "cut": "pc_sel16",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.4,
+   "desc": "xtea cut 16: case(prune-item), line 30"
+  },
+  {
+   "cut": "pc_sel160",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.9,
+   "desc": "xtea cut 160: binop(xor,keep-left), line 207"
+  },
+  {
+   "cut": "pc_sel161",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 5.7,
+   "desc": "xtea cut 161: binop(xor,keep-right), line 207"
+  },
+  {
+   "cut": "pc_sel162",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 5.0,
+   "desc": "xtea cut 162: binop(xor,keep-left), line 207"
+  },
+  {
+   "cut": "pc_sel163",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 11.3,
+   "desc": "xtea cut 163: binop(xor,keep-right), line 207"
+  },
+  {
+   "cut": "pc_sel164",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 6.7,
+   "desc": "xtea cut 164: binop(shl,keep-left), line 207"
+  },
+  {
+   "cut": "pc_sel165",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.7,
+   "desc": "xtea cut 165: binop(shr,keep-left), line 207"
+  },
+  {
+   "cut": "pc_sel166",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 10.2,
+   "desc": "xtea cut 166: binop(xor,keep-left), line 210"
+  },
+  {
+   "cut": "pc_sel167",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.1,
+   "desc": "xtea cut 167: binop(xor,keep-right), line 210"
+  },
+  {
+   "cut": "pc_sel168",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.5,
+   "desc": "xtea cut 168: binop(xor,keep-left), line 210"
+  },
+  {
+   "cut": "pc_sel169",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.4,
+   "desc": "xtea cut 169: binop(xor,keep-right), line 210"
+  },
+  {
+   "cut": "pc_sel17",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.8,
+   "desc": "xtea cut 17: case(prune-item), line 33"
+  },
+  {
+   "cut": "pc_sel170",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.4,
+   "desc": "xtea cut 170: binop(shl,keep-left), line 210"
+  },
+  {
+   "cut": "pc_sel171",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.2,
+   "desc": "xtea cut 171: binop(shr,keep-left), line 210"
+  },
+  {
+   "cut": "pc_sel172",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.3,
+   "desc": "xtea cut 172: force-const(0), line 12"
+  },
+  {
+   "cut": "pc_sel173",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "xtea cut 173: force-const(1), line 12"
+  },
+  {
+   "cut": "pc_sel174",
+   "outcome": "valid alone",
+   "desc": "xtea cut 174: force-const(0), line 13"
+  },
+  {
+   "cut": "pc_sel175",
+   "outcome": "valid alone",
+   "desc": "xtea cut 175: force-const(1), line 13"
+  },
+  {
+   "cut": "pc_sel18",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.6,
+   "desc": "xtea cut 18: case(prune-item), line 36"
+  },
+  {
+   "cut": "pc_sel19",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.4,
+   "desc": "xtea cut 19: case(prune-item), line 39"
+  },
+  {
+   "cut": "pc_sel2",
+   "outcome": "valid alone",
+   "desc": "xtea cut 2: ternary(keep-false), line 40"
+  },
+  {
+   "cut": "pc_sel20",
+   "outcome": "excluded",
+   "iters": 2,
+   "s": 11.4,
+   "desc": "xtea cut 20: case(prune-item), line 42"
+  },
+  {
+   "cut": "pc_sel21",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.0,
+   "desc": "xtea cut 21: case(prune-item), line 45"
+  },
+  {
+   "cut": "pc_sel22",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.7,
+   "desc": "xtea cut 22: case(prune-item), line 48"
+  },
+  {
+   "cut": "pc_sel23",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.1,
+   "desc": "xtea cut 23: case(prune-item), line 51"
+  },
+  {
+   "cut": "pc_sel24",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.1,
+   "desc": "xtea cut 24: case(prune-item), line 54"
+  },
+  {
+   "cut": "pc_sel25",
+   "outcome": "excluded",
+   "iters": 2,
+   "s": 10.7,
+   "desc": "xtea cut 25: case(prune-item), line 57"
+  },
+  {
+   "cut": "pc_sel26",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.8,
+   "desc": "xtea cut 26: case(prune-item), line 60"
+  },
+  {
+   "cut": "pc_sel27",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 4.0,
+   "desc": "xtea cut 27: case(prune-item), line 63"
+  },
+  {
+   "cut": "pc_sel28",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.3,
+   "desc": "xtea cut 28: case(prune-item), line 66"
+  },
+  {
+   "cut": "pc_sel29",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "xtea cut 29: case(prune-item), line 69"
+  },
+  {
+   "cut": "pc_sel3",
+   "outcome": "valid alone",
+   "desc": "xtea cut 3: ternary(keep-true), line 40"
+  },
+  {
+   "cut": "pc_sel30",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.9,
+   "desc": "xtea cut 30: case(prune-item), line 72"
+  },
+  {
+   "cut": "pc_sel31",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.1,
+   "desc": "xtea cut 31: case(prune-item), line 75"
+  },
+  {
+   "cut": "pc_sel32",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.0,
+   "desc": "xtea cut 32: case(prune-item), line 78"
+  },
+  {
+   "cut": "pc_sel33",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.4,
+   "desc": "xtea cut 33: case(prune-item), line 103"
+  },
+  {
+   "cut": "pc_sel34",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.9,
+   "desc": "xtea cut 34: case(prune-item), line 110"
+  },
+  {
+   "cut": "pc_sel35",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "xtea cut 35: case(prune-item), line 118"
+  },
+  {
+   "cut": "pc_sel36",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.7,
+   "desc": "xtea cut 36: case(prune-item), line 120"
+  },
+  {
+   "cut": "pc_sel37",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.5,
+   "desc": "xtea cut 37: case(prune-item), line 122"
+  },
+  {
+   "cut": "pc_sel38",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.7,
+   "desc": "xtea cut 38: case(prune-item), line 125"
+  },
+  {
+   "cut": "pc_sel39",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.8,
+   "desc": "xtea cut 39: case(prune-item), line 144"
+  },
+  {
+   "cut": "pc_sel4",
+   "outcome": "valid alone",
+   "desc": "xtea cut 4: ternary(keep-false), line 107"
+  },
+  {
+   "cut": "pc_sel40",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 5.7,
+   "desc": "xtea cut 40: case(prune-item), line 147"
+  },
+  {
+   "cut": "pc_sel41",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.8,
+   "desc": "xtea cut 41: case(prune-item), line 150"
+  },
+  {
+   "cut": "pc_sel42",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.0,
+   "desc": "xtea cut 42: case(prune-item), line 170"
+  },
+  {
+   "cut": "pc_sel43",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.7,
+   "desc": "xtea cut 43: case(prune-item), line 173"
+  },
+  {
+   "cut": "pc_sel44",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.3,
+   "desc": "xtea cut 44: case(prune-item), line 192"
+  },
+  {
+   "cut": "pc_sel45",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.9,
+   "desc": "xtea cut 45: case(prune-item), line 195"
+  },
+  {
+   "cut": "pc_sel46",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.7,
+   "desc": "xtea cut 46: case(prune-item), line 198"
+  },
+  {
+   "cut": "pc_sel47",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.6,
+   "desc": "xtea cut 47: case(prune-item), line 218"
+  },
+  {
+   "cut": "pc_sel48",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "xtea cut 48: case(prune-item), line 220"
+  },
+  {
+   "cut": "pc_sel49",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.7,
+   "desc": "xtea cut 49: case(prune-item), line 224"
+  },
+  {
+   "cut": "pc_sel5",
+   "outcome": "valid alone",
+   "desc": "xtea cut 5: ternary(keep-true), line 107"
+  },
+  {
+   "cut": "pc_sel50",
+   "outcome": "valid alone",
+   "desc": "xtea cut 50: case(prune-item), line 127"
+  },
+  {
+   "cut": "pc_sel51",
+   "outcome": "valid alone",
+   "desc": "xtea cut 51: case(prune-item), line 130"
+  },
+  {
+   "cut": "pc_sel52",
+   "outcome": "valid alone",
+   "desc": "xtea cut 52: case(prune-item), line 133"
+  },
+  {
+   "cut": "pc_sel53",
+   "outcome": "valid alone",
+   "desc": "xtea cut 53: case(prune-item), line 136"
+  },
+  {
+   "cut": "pc_sel54",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 10.4,
+   "desc": "xtea cut 54: case(prune-item), line 152"
+  },
+  {
+   "cut": "pc_sel55",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 12.0,
+   "desc": "xtea cut 55: case(prune-item), line 155"
+  },
+  {
+   "cut": "pc_sel56",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 4.7,
+   "desc": "xtea cut 56: case(prune-item), line 158"
+  },
+  {
+   "cut": "pc_sel57",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 5.7,
+   "desc": "xtea cut 57: case(prune-item), line 161"
+  },
+  {
+   "cut": "pc_sel58",
+   "outcome": "valid alone",
+   "desc": "xtea cut 58: case(prune-item), line 175"
+  },
+  {
+   "cut": "pc_sel59",
+   "outcome": "valid alone",
+   "desc": "xtea cut 59: case(prune-item), line 178"
+  },
+  {
+   "cut": "pc_sel6",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.8,
+   "desc": "xtea cut 6: if(keep-false), line 111"
+  },
+  {
+   "cut": "pc_sel60",
+   "outcome": "valid alone",
+   "desc": "xtea cut 60: case(prune-item), line 181"
+  },
+  {
+   "cut": "pc_sel61",
+   "outcome": "valid alone",
+   "desc": "xtea cut 61: case(prune-item), line 184"
+  },
+  {
+   "cut": "pc_sel62",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 5.7,
+   "desc": "xtea cut 62: case(prune-item), line 200"
+  },
+  {
+   "cut": "pc_sel63",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 9.9,
+   "desc": "xtea cut 63: case(prune-item), line 203"
+  },
+  {
+   "cut": "pc_sel64",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 5.2,
+   "desc": "xtea cut 64: case(prune-item), line 206"
+  },
+  {
+   "cut": "pc_sel65",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.6,
+   "desc": "xtea cut 65: case(prune-item), line 209"
+  },
+  {
+   "cut": "pc_sel66",
+   "outcome": "valid alone",
+   "desc": "xtea cut 66: binop(and,keep-left), line 123"
+  },
+  {
+   "cut": "pc_sel67",
+   "outcome": "valid alone",
+   "desc": "xtea cut 67: binop(and,keep-right), line 123"
+  },
+  {
+   "cut": "pc_sel68",
+   "outcome": "valid alone",
+   "desc": "xtea cut 68: binop(shr,keep-left), line 123"
+  },
+  {
+   "cut": "pc_sel69",
+   "outcome": "valid alone",
+   "desc": "xtea cut 69: binop(xor,keep-left), line 128"
+  },
+  {
+   "cut": "pc_sel7",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.5,
+   "desc": "xtea cut 7: if(keep-true), line 111"
+  },
+  {
+   "cut": "pc_sel70",
+   "outcome": "valid alone",
+   "desc": "xtea cut 70: binop(xor,keep-right), line 128"
+  },
+  {
+   "cut": "pc_sel71",
+   "outcome": "valid alone",
+   "desc": "xtea cut 71: binop(xor,keep-left), line 128"
+  },
+  {
+   "cut": "pc_sel72",
+   "outcome": "valid alone",
+   "desc": "xtea cut 72: binop(xor,keep-right), line 128"
+  },
+  {
+   "cut": "pc_sel73",
+   "outcome": "valid alone",
+   "desc": "xtea cut 73: binop(shl,keep-left), line 128"
+  },
+  {
+   "cut": "pc_sel74",
+   "outcome": "valid alone",
+   "desc": "xtea cut 74: binop(shr,keep-left), line 128"
+  },
+  {
+   "cut": "pc_sel75",
+   "outcome": "valid alone",
+   "desc": "xtea cut 75: binop(xor,keep-left), line 131"
+  },
+  {
+   "cut": "pc_sel76",
+   "outcome": "valid alone",
+   "desc": "xtea cut 76: binop(xor,keep-right), line 131"
+  },
+  {
+   "cut": "pc_sel77",
+   "outcome": "valid alone",
+   "desc": "xtea cut 77: binop(xor,keep-left), line 131"
+  },
+  {
+   "cut": "pc_sel78",
+   "outcome": "valid alone",
+   "desc": "xtea cut 78: binop(xor,keep-right), line 131"
+  },
+  {
+   "cut": "pc_sel79",
+   "outcome": "valid alone",
+   "desc": "xtea cut 79: binop(shl,keep-left), line 131"
+  },
+  {
+   "cut": "pc_sel8",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 4.1,
+   "desc": "xtea cut 8: bitshrink, line 14"
+  },
+  {
+   "cut": "pc_sel80",
+   "outcome": "valid alone",
+   "desc": "xtea cut 80: binop(shr,keep-left), line 131"
+  },
+  {
+   "cut": "pc_sel81",
+   "outcome": "valid alone",
+   "desc": "xtea cut 81: binop(xor,keep-left), line 134"
+  },
+  {
+   "cut": "pc_sel82",
+   "outcome": "valid alone",
+   "desc": "xtea cut 82: binop(xor,keep-right), line 134"
+  },
+  {
+   "cut": "pc_sel83",
+   "outcome": "valid alone",
+   "desc": "xtea cut 83: binop(xor,keep-left), line 134"
+  },
+  {
+   "cut": "pc_sel84",
+   "outcome": "valid alone",
+   "desc": "xtea cut 84: binop(xor,keep-right), line 134"
+  },
+  {
+   "cut": "pc_sel85",
+   "outcome": "valid alone",
+   "desc": "xtea cut 85: binop(shl,keep-left), line 134"
+  },
+  {
+   "cut": "pc_sel86",
+   "outcome": "valid alone",
+   "desc": "xtea cut 86: binop(shr,keep-left), line 134"
+  },
+  {
+   "cut": "pc_sel87",
+   "outcome": "valid alone",
+   "desc": "xtea cut 87: binop(xor,keep-left), line 137"
+  },
+  {
+   "cut": "pc_sel88",
+   "outcome": "valid alone",
+   "desc": "xtea cut 88: binop(xor,keep-right), line 137"
+  },
+  {
+   "cut": "pc_sel89",
+   "outcome": "valid alone",
+   "desc": "xtea cut 89: binop(xor,keep-left), line 137"
+  },
+  {
+   "cut": "pc_sel9",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.1,
+   "desc": "xtea cut 9: bitshrink, line 15"
+  },
+  {
+   "cut": "pc_sel90",
+   "outcome": "valid alone",
+   "desc": "xtea cut 90: binop(xor,keep-right), line 137"
+  },
+  {
+   "cut": "pc_sel91",
+   "outcome": "valid alone",
+   "desc": "xtea cut 91: binop(shl,keep-left), line 137"
+  },
+  {
+   "cut": "pc_sel92",
+   "outcome": "valid alone",
+   "desc": "xtea cut 92: binop(shr,keep-left), line 137"
+  },
+  {
+   "cut": "pc_sel93",
+   "outcome": "valid alone",
+   "desc": "xtea cut 93: binop(and,keep-left), line 148"
+  },
+  {
+   "cut": "pc_sel94",
+   "outcome": "valid alone",
+   "desc": "xtea cut 94: binop(and,keep-right), line 148"
+  },
+  {
+   "cut": "pc_sel95",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 5.3,
+   "desc": "xtea cut 95: binop(xor,keep-left), line 153"
+  },
+  {
+   "cut": "pc_sel96",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.0,
+   "desc": "xtea cut 96: binop(xor,keep-right), line 153"
+  },
+  {
+   "cut": "pc_sel97",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.2,
+   "desc": "xtea cut 97: binop(xor,keep-left), line 153"
+  },
+  {
+   "cut": "pc_sel98",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.7,
+   "desc": "xtea cut 98: binop(xor,keep-right), line 153"
+  },
+  {
+   "cut": "pc_sel99",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 6.0,
+   "desc": "xtea cut 99: binop(shl,keep-left), line 153"
+  }
+ ]
+}

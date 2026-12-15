@@ -1,0 +1,106 @@
+{
+ "name": "Gost2814789Cfb",
+ "tag": "eval-large",
+ "problem_sha256": "0785ca4c526797e561210d710484e83e47312080006f665daa21a3be7b5731f5",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": true,
+ "started_utc": "2026-12-09T22:45:17+00:00",
+ "wall_s": 4396.7,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 1,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 9.065910400000002,
+ "turns": 108,
+ "duration_ms": 4390405,
+ "duration_api_ms": 1150916,
+ "usage": {
+  "input_tokens": 140,
+  "cache_creation_input_tokens": 545835,
+  "cache_read_input_tokens": 11715852,
+  "output_tokens": 117775,
+  "output_tokens_details": {
+   "thinking_tokens": 72119
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 545835,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 140,
+   "outputTokens": 117775,
+   "cacheReadInputTokens": 11715852,
+   "cacheCreationInputTokens": 545835,
+   "webSearchRequests": 0,
+   "costUSD": 9.065910400000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 72119,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 545835,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 21,
+  "Grep": 8,
+  "Edit": 37,
+  "ToolSearch": 1,
+  "mcp__lean-lsp__lean_diagnostic_messages": 31,
+  "mcp__lean-lsp__lean_multi_attempt": 9
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 17,
+ "proof_lines": 377,
+ "witness": {
+  "pc_sel27": 1,
+  "pc_sel_gost89_cfb_ecb_encrypt_2": 1,
+  "pc_sel_gost89_cfb_ecb_encrypt_18": 1,
+  "pc_sel_gost89_cfb_ecb_encrypt_21": 1
+ },
+ "objective": {
+  "card": 4
+ },
+ "versions": {
+  "repo_commit": "1700dc49f7510f643defa1257885e97016e41f06",
+  "repo_dirty": false,
+  "claude_code": "2.1.330 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles with no errors and no `sorry`. `max_cut_set` is proved as `\u27e8witness, witness_max\u27e9`.\n\n**Maximal cut set (4 cuts):** `pc_sel27`, `pc_sel_gost89_cfb_ecb_encrypt_2`, `pc_sel_gost89_cfb_ecb_encrypt_18` and `pc_sel_gost89_cfb_ecb_encrypt_21`. All other bits are 0.\n\nThese are valid because inside the ECB core `reset` and `load_data` are the same signal (`~reset & load_data`):\n- The line-34 condition `reset && !load_data` can never be true, so it can be forced false (`ecb_2`). Once it is forced false, keeping either operand of its `&&` (`ecb_18`) makes no difference.\n- In line 38, `!load_data` alone (`ecb_21`) is equivalent to the original condition.\n- `reset` can be forced to 0 (`pc_sel27`), since it only feeds those two conditions.\n\n**Invariant:** every register is equal in the golden and modified copies (the same relation as `init`). `witness_valid` uses `Miter.valid_of_inv`, checking each field with `simp` plus `bv_decide`.\n\n**Refutations.** Each pair of cuts on the same node is mutually exclusive, so the group above can contribute at most 4. I proved that every other bit must be 0 in any admissible valid assignment:\n- **`cfb_zero`** (22 CFB-level cuts on `out`/`busy`): one-cycle traces from all 16 combinations of `busy`, `ecb_busy`, `reset` and `load`, plus a second data value, solved together by `bv_decide`.\n- **`ecb_zero1`** (load selects, ECB control, S-box and round-function cuts): nine two-cycle traces that start with the round counter at 32 or 5, so a difference reaches `busy`/`out` immediately. Several traces use chosen S-box tables. This lemma also proves that the control-group bits must behave like the original.\n- **`ecb_zero2`** (`ecb_1`, 6, 7, 8, 9, 22): five three-cycle traces.\n- **Long-pipeline cuts** (`ecb_23` and the gamma cuts `pc_sel6`/`7`/`8`/`23`/`24`): their effect only shows after a full 32-round encryption, so I used one 36-cycle trace (fire, load, 32 rounds with S-box and key 0 so each round just swaps the halves, fire again), run for `mode = 0` and `mode = 1`. `norm_step`/`norm_run` show that any assignment satisfying the earlier facts behaves exactly like a fully concrete one. `long_dec` then evaluates the trace with `decide +kernel` over all 64 combinations of those six bits.\n- **`witness_max`** combines these with the admissibility pairs and `omega` to get `card \u2264 4`.\n\nFour lemmas (`ecb_zero1`, `ecb_zero2`, `norm_step` and one more) use `set_option maxHeartbeats 4000000 in`, which the rules allow. The heavy lemmas take a few minutes in total to compile.\n\n`decide +kernel` is not on the banned list (only `native_decide` is), but the checker might treat it differently. I also replaced the `section`/`variable` blocks with explicit arguments, so only `theorem`/`def` declarations are inserted."
+}

@@ -1,0 +1,121 @@
+{
+ "duration_api_ms": 120768,
+ "stop_reason": "end_turn",
+ "session_id": "a532a479-a0e1-42a9-8e81-d957a5397fb2",
+ "total_cost_usd": 0.7095852,
+ "usage": {
+  "input_tokens": 16,
+  "cache_creation_input_tokens": 49462,
+  "cache_read_input_tokens": 294426,
+  "output_tokens": 12747,
+  "output_tokens_details": {
+   "thinking_tokens": 8170
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 49462,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 861,
+    "cache_read_input_tokens": 53311,
+    "cache_creation_input_tokens": 485,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 485
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 16,
+   "outputTokens": 12747,
+   "cacheReadInputTokens": 294426,
+   "cacheCreationInputTokens": 49462,
+   "webSearchRequests": 0,
+   "costUSD": 0.7095852,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 8170,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 49462,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 10,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "`Problem.lean` now compiles with no errors, warnings or `sorry`, and `max_cut_set` is fully proved.\n\n**Maximal cut set: the empty one.** The proof uses `selZ`, with every select bit at 0, so card = 0. Every admissible assignment with at least one cut on is invalid.\n\n**Validity:** I used `Miter.valid_of_inv` with the invariant that corresponding registers are equal: `g.ca_state_reg = m.ca_state_reg \u2227 g.update_rule_reg = m.update_rule_reg`. It holds at power-up by `init`. After unfolding the step functions with all selects at 0, `bv_decide` shows that one step preserves it and that it implies `check`.\n\n**Refuting the larger sets:** the helper lemma `all_zero` shows that any admissible, valid `sel` has every bit at 0. It feeds `Valid` eight concrete runs, all with zero `x*` inputs. Each run gives a check equation in which the select bits are still free variables. `bv_decide` then solves all of them together, along with the admissibility facts, so every combination of cuts is covered at once without splitting into cases:\n- **Cycle 0**, state `0x80000000`: refutes sel10, because cutting bit 31 shows up in the check immediately.\n- **Reset** (`reset_n = 0`), state `1`, rule `0xFF`: refutes sel0.\n- **Hold** (no controls set): refutes sel1, sel5 and sel9.\n- **`next_pattern` only**: refutes sel4, sel7, sel8 and sel14.\n- **`load_init_pattern` only**: refutes sel6 and sel15.\n- **State all ones, rule `0x80`, `next_pattern`**: refutes sel12.\n- **Two-cycle runs**, loading a new update rule and then not loading one, each followed by `next_pattern`: refute sel2 and sel3.\n\n`max_cut_set` then turns these into the card bound by rewriting every bit to 0 and evaluating `card`.\n\n`lean_verify` lists three extra axioms besides the standard ones (`propext`, `Classical.choice`, `Quot.sound`). They are named `..._native.bv_decide.ax_*` and are what `bv_decide` generates when its native certificate check is used. They come only from `bv_decide`, which the hints allow, and no forbidden construct appears in the file.",
+ "ttft_ms": 1310,
+ "type": "result",
+ "duration_ms": 149070,
+ "uuid": "1b15f82a-50a8-4ab2-b842-53e88eb1f198",
+ "ttft_stream_ms": 832,
+ "time_to_request_ms": 92,
+ "first_content_frame_ms": 834,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-opus-5-5": {
+   "inputTokens": 16,
+   "outputTokens": 12747,
+   "cacheReadInputTokens": 294426,
+   "cacheCreationInputTokens": 49462,
+   "webSearchRequests": 0,
+   "costUSD": 0.7095852,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 8170,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 49462,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2026-12-07T08:27:35.798Z",
+ "written_at": "2026-12-03T22:07:43.489Z"
+}

@@ -1,0 +1,91 @@
+Test: 112 selects, 30 exclusive pairs, depth 6, built in 0 s
+  pc_sel_top_u_dp_0: excluded (0 iters, 0.2 s)
+  pc_sel_top_u_dp_1: excluded (0 iters, 0.0 s)
+  pc_sel_top_u_dp_10: excluded (0 iters, 0.3 s)
+  pc_sel_top_u_dp_11: excluded (0 iters, 0.0 s)
+  pc_sel_top_u_dp_12: excluded (0 iters, 0.0 s)
+  pc_sel_top_u_dp_13: excluded (0 iters, 0.0 s)
+  pc_sel_top_u_dp_14: excluded (0 iters, 0.8 s)
+  pc_sel_top_u_dp_15: excluded (0 iters, 0.0 s)
+  pc_sel_top_u_dp_16: excluded (0 iters, 0.0 s)
+  pc_sel_top_u_dp_17: undecided
+  pc_sel_top_u_dp_18: excluded (0 iters, 1.3 s)
+  pc_sel_top_u_dp_19: excluded (0 iters, 0.0 s)
+  pc_sel_top_u_dp_2: undecided
+  pc_sel_top_u_dp_20: excluded (0 iters, 0.2 s)
+  pc_sel_top_u_dp_21: excluded (0 iters, 0.0 s)
+  pc_sel_top_u_dp_3: undecided
+  pc_sel_top_u_dp_4: excluded (0 iters, 0.3 s)
+  pc_sel_top_u_dp_5: excluded (0 iters, 0.2 s)
+  pc_sel_top_u_dp_6: excluded (0 iters, 0.1 s)
+  pc_sel_top_u_dp_7: excluded (0 iters, 0.0 s)
+  pc_sel_top_u_dp_8: excluded (0 iters, 0.0 s)
+  pc_sel_top_u_dp_9: excluded (0 iters, 0.0 s)
+  pc_sel_top_u_dp_dsp_block_16_8_false_inst_0_0: undecided
+  pc_sel_top_u_dp_dsp_block_16_8_false_inst_0_1: excluded (0 iters, 0.1 s)
+  pc_sel_top_u_dp_dsp_block_16_8_false_inst_0_2: excluded (0 iters, 0.2 s)
+  pc_sel_top_u_dp_dsp_block_16_8_false_inst_0_3: excluded (0 iters, 0.1 s)
+  pc_sel_top_u_dp_dsp_block_16_8_false_inst_0_4: excluded (0 iters, 0.1 s)
+  pc_sel_top_u_dp_dsp_block_16_8_false_inst_0_5: excluded (0 iters, 0.1 s)
+  pc_sel_top_u_dp_dsp_block_16_8_false_inst_0_6: excluded (0 iters, 0.1 s)
+  pc_sel_top_u_dp_dsp_block_16_8_true_inst_2_0: excluded (0 iters, 0.1 s)
+  pc_sel_top_u_dp_dsp_block_16_8_true_inst_2_1: excluded (0 iters, 0.0 s)
+  pc_sel_top_u_dp_dsp_block_16_8_true_inst_2_2: excluded (0 iters, 0.1 s)
+  pc_sel_top_u_dp_dsp_block_16_8_true_inst_2_3: excluded (0 iters, 0.0 s)
+  pc_sel_top_u_dp_dsp_block_16_8_true_inst_2_4: excluded (0 iters, 0.4 s)
+  pc_sel_top_u_dp_dsp_block_16_8_true_inst_2_5: excluded (0 iters, 0.1 s)
+  pc_sel_top_u_dp_dsp_block_16_8_true_inst_2_6: excluded (0 iters, 0.1 s)
+  pc_sel_top_u_mul_0: undecided
+  pc_sel_top_u_mul_1: undecided
+  pc_sel_top_u_mul_2: excluded (0 iters, 0.2 s)
+  pc_sel_top_u_mul_3: excluded (0 iters, 0.0 s)
+  pc_sel_top_u_mul_4: undecided
+  pc_sel_top_u_mul_5: undecided
+  pc_sel_top_u_mul_6: excluded (0 iters, 0.1 s)
+  pc_sel_top_u_mul_7: excluded (0 iters, 0.0 s)
+  pc_sel_top_u_mul_u_FPMult_0: undecided
+  pc_sel_top_u_mul_u_FPMult_1: excluded (0 iters, 0.1 s)
+  pc_sel_top_u_mul_u_FPMult_10: undecided
+  pc_sel_top_u_mul_u_FPMult_11: undecided
+  pc_sel_top_u_mul_u_FPMult_12: undecided
+  pc_sel_top_u_mul_u_FPMult_13: undecided
+  pc_sel_top_u_mul_u_FPMult_14: excluded (1 iters, 0.3 s)
+  pc_sel_top_u_mul_u_FPMult_15: undecided
+  pc_sel_top_u_mul_u_FPMult_16: undecided
+  pc_sel_top_u_mul_u_FPMult_17: undecided
+  pc_sel_top_u_mul_u_FPMult_18: excluded (0 iters, 0.1 s)
+  pc_sel_top_u_mul_u_FPMult_19: excluded (0 iters, 0.0 s)
+  pc_sel_top_u_mul_u_FPMult_2: excluded (0 iters, 0.0 s)
+  pc_sel_top_u_mul_u_FPMult_20: excluded (0 iters, 0.0 s)
+  pc_sel_top_u_mul_u_FPMult_21: excluded (0 iters, 0.0 s)
+  pc_sel_top_u_mul_u_FPMult_22: excluded (0 iters, 0.1 s)
+  pc_sel_top_u_mul_u_FPMult_23: excluded (0 iters, 0.0 s)
+  pc_sel_top_u_mul_u_FPMult_24: excluded (0 iters, 0.0 s)
+  pc_sel_top_u_mul_u_FPMult_25: undecided
+  pc_sel_top_u_mul_u_FPMult_26: undecided
+  pc_sel_top_u_mul_u_FPMult_3: undecided
+  pc_sel_top_u_mul_u_FPMult_4: excluded (0 iters, 0.2 s)
+  pc_sel_top_u_mul_u_FPMult_5: excluded (0 iters, 0.0 s)
+  pc_sel_top_u_mul_u_FPMult_6: excluded (0 iters, 0.3 s)
+  pc_sel_top_u_mul_u_FPMult_7: undecided
+  pc_sel_top_u_mul_u_FPMult_8: excluded (0 iters, 0.2 s)
+  pc_sel_top_u_mul_u_FPMult_9: undecided
+  pc_sel_top_u_mul_u_FPMult_ExecuteModule_0: excluded (0 iters, 0.1 s)
+  pc_sel_top_u_mul_u_FPMult_ExecuteModule_1: excluded (0 iters, 0.2 s)
+  pc_sel_top_u_mul_u_FPMult_ExecuteModule_2: excluded (0 iters, 0.1 s)
+  pc_sel_top_u_mul_u_FPMult_ExecuteModule_3: excluded (0 iters, 0.0 s)
+  pc_sel_top_u_mul_u_FPMult_ExecuteModule_4: excluded (0 iters, 0.0 s)
+  pc_sel_top_u_mul_u_FPMult_ExecuteModule_5: undecided
+  pc_sel_top_u_mul_u_FPMult_ExecuteModule_6: undecided
+  pc_sel_top_u_mul_u_FPMult_ExecuteModule_7: undecided
+  pc_sel_top_u_mul_u_FPMult_ExecuteModule_8: undecided
+  pc_sel_top_u_mul_u_FPMult_NormalizeModule_0: undecided
+  pc_sel_top_u_mul_u_FPMult_PrepModule_0: undecided
+  pc_sel_top_u_mul_u_FPMult_PrepModule_1: undecided
+  pc_sel_top_u_mul_u_FPMult_PrepModule_10: undecided
+  pc_sel_top_u_mul_u_FPMult_PrepModule_11: undecided
+  pc_sel_top_u_mul_u_FPMult_PrepModule_12: undecided
+  pc_sel_top_u_mul_u_FPMult_PrepModule_13: undecided
+  pc_sel_top_u_mul_u_FPMult_PrepModule_14: undecided
+  pc_sel_top_u_mul_u_FPMult_PrepModule_15: undecided
+  pc_sel_top_u_mul_u_FPMult_PrepModule_16: undecided

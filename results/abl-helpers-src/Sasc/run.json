@@ -1,0 +1,116 @@
+{
+ "name": "Sasc",
+ "tag": "abl-helpers-src",
+ "problem_sha256": "2b4e0cfa4bcebcb01777be4d4b0ac499a07cacfdeadfc070353d343e330e57e4",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": true,
+ "auto_memory": false,
+ "condition": {
+  "helpers": true,
+  "source": true,
+  "persist": false
+ },
+ "started_utc": "2026-12-14T04:50:51+00:00",
+ "wall_s": 1872.7,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 7.1801786,
+ "turns": 72,
+ "duration_ms": 1868602,
+ "duration_api_ms": 1000776,
+ "usage": {
+  "input_tokens": 84,
+  "cache_creation_input_tokens": 450893,
+  "cache_read_input_tokens": 6411693,
+  "output_tokens": 114518,
+  "output_tokens_details": {
+   "thinking_tokens": 71055
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 450893,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 84,
+   "outputTokens": 114518,
+   "cacheReadInputTokens": 6411693,
+   "cacheCreationInputTokens": 450893,
+   "webSearchRequests": 0,
+   "costUSD": 7.1801786,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 71055,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 450893,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 13,
+  "Grep": 2,
+  "Glob": 1,
+  "Edit": 26,
+  "ToolSearch": 2,
+  "mcp__lean-lsp__lean_diagnostic_messages": 26,
+  "mcp__lean-lsp__lean_verify": 1
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 33,
+ "proof_lines": 536,
+ "witness": {
+  "pc_sel48": 1,
+  "pc_sel_sasc_top_rx_fifo_0": 1,
+  "pc_sel_sasc_top_rx_fifo_4": 1,
+  "pc_sel_sasc_top_rx_fifo_12": 1,
+  "pc_sel_sasc_top_tx_fifo_0": 1,
+  "pc_sel_sasc_top_tx_fifo_4": 1,
+  "pc_sel_sasc_top_tx_fifo_12": 1
+ },
+ "objective": {
+  "card": 7
+ },
+ "versions": {
+  "repo_commit": "e85d0ae7cec4905c8bdafffc892ee73bdfc7bbf0",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles with no errors and no `sorry`. `max_cut_set` is proved as `\u27e8witness, witness_max\u27e9`.\n\n`lean_verify` lists, besides the standard axioms, a set of auxiliary `\u2026_native.bv_decide.ax_*` axioms. In this Lean version that is how `bv_decide` records its SAT certificates; the hints recommend `bv_decide`, so I expect the checker to accept them, but it is the one thing to watch.\n\n**Maximal cut set (card = 7):** `pc_sel48`, `pc_sel_sasc_top_rx_fifo_0`, `pc_sel_sasc_top_rx_fifo_4`, `pc_sel_sasc_top_rx_fifo_12`, `pc_sel_sasc_top_tx_fifo_0`, `pc_sel_sasc_top_tx_fifo_4`, `pc_sel_sasc_top_tx_fifo_12`.\n- These are selects the model never reads.\n- `pc_sel49` is also never read, but `admissible` pairs it with `pc_sel48` (same node), so only one of the two can count. That is why the answer is 7, not 8.\n- Every other select must be 0 in any valid assignment.\n\n**Invariant:** for the witness, the muxed state always equals the golden state copied field by field (`m = tm g`). It holds at power-up by `init`, each step keeps it (each field checked with `bv_decide`), and it implies the output check.\n\n**Refuting the larger sets:** for each non-witness select I proved `Valid sel \u2192 sel.x = 0`, whatever the other selects are. The method:\n- Each refutation picks a concrete power-up state, starts both copies there via `init_tm`, and runs a few inputs through `Miter.checks_of_valid`.\n- `simp only [miter_unfold, \u2026]` evaluates the trace with all other selects left symbolic, and `bv_decide` derives the zero facts. Its counterexamples showed where an extra trace was needed.\n- Lemmas build in order, L1 to L12: outputs at cycle 0; `txd_o`; the rx FIFO and its write enable; the tx FIFO and `load_e`; `load`, `shift_en_r` and `hold_reg`; `txf_empty_r`; `tx_bit_cnt` and the tx memory; `rx_bit_cnt` and start; `rxr`, `rx_sio_ce` and the dpll; dpll transitions; the `change` logic; the 8- and 9-shift `hold_reg` cases (`pc_sel50`, `pc_sel51`).\n- Each lemma uses the earlier zero facts to simplify, so later and longer traces (up to 11 cycles) stay cheap.\n- `pc_sel34` (change ignores reset) was the hardest. Reset also forces `rx_bit_cnt` to 10, so the effect only shows after a start bit and 9 receive pulses. Once every other select is known, `valid_congr` reduces it to one concrete assignment, and a 42-cycle trace is checked with `decide +kernel` (kernel evaluation, not `native_decide`).\n\n**Final bound:** with all those selects at 0, plus `\u00ac(sel48 = 1 \u2227 sel49 = 1)` from `admissible`, `bv_omega` shows `card sel \u2264 7 = card witness`."
+}

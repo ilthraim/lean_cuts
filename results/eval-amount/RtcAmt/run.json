@@ -1,0 +1,115 @@
+{
+ "name": "RtcAmt",
+ "tag": "eval-amount",
+ "problem_sha256": "1339a6225660ce8f883ab90a1841f9c7fbf68f5e6811e404dcbcbe3020adf6da",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": true,
+ "condition": {
+  "helpers": false,
+  "source": false
+ },
+ "started_utc": "2026-12-13T20:33:15+00:00",
+ "wall_s": 1374.0,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 2.3558378000000006,
+ "turns": 35,
+ "duration_ms": 1370316,
+ "duration_api_ms": 224226,
+ "usage": {
+  "input_tokens": 52,
+  "cache_creation_input_tokens": 182550,
+  "cache_read_input_tokens": 1962049,
+  "output_tokens": 25141,
+  "output_tokens_details": {
+   "thinking_tokens": 9909
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 182550,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 52,
+   "outputTokens": 25141,
+   "cacheReadInputTokens": 1962049,
+   "cacheCreationInputTokens": 182550,
+   "webSearchRequests": 0,
+   "costUSD": 2.3558378000000006,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 9909,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 182550,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 7,
+  "Glob": 1,
+  "Grep": 1,
+  "Edit": 8,
+  "ToolSearch": 2,
+  "mcp__lean-lsp__lean_diagnostic_messages": 9,
+  "Write": 1,
+  "mcp__lean-lsp__lean_goal": 2,
+  "mcp__lean-lsp__lean_multi_attempt": 2,
+  "mcp__lean-lsp__lean_verify": 1
+ },
+ "paths_outside_scratch": [
+  "Write:<tmp>/dummy_unused.txt"
+ ],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 21,
+ "proof_lines": 152,
+ "witness": {
+  "pc_sel135": 5,
+  "pc_sel136": 5
+ },
+ "objective": {
+  "cuts": 2,
+  "bits": 10
+ },
+ "versions": {
+  "repo_commit": "2dc00466cd05a537f1de3bb4b4f2c2b278e081a3",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles with no errors and no `sorry`. It defines `witness`, proves `witness_max : miter.IsMaxLex admissible cuts bits witness`, and proves `max_cut_set` by `exact \u27e8witness, witness_max\u27e9`.\n\n**Maximal assignment:** `pc_sel135 = 5` and `pc_sel136 = 5`, with every 1-bit cut off. That is 2 cuts and 10 bits removed. These two cuts remove top bits of the time and date read-back words, and the top 5 bits of both words are always 0.\n\n**Invariant:** the mod state equals the golden state copied field by field (`m = toM g`). There is one lemma per register showing that `mod.f.next S (toM g) i = orig.f.next g i`, each proved with `bv_decide`. Together they give `mod.step S (toM g) i = toM (orig.step g i)`. A separate `bv_decide` lemma shows `check witness g (toM g) i` always holds, and `Miter.valid_of_inv` turns these into validity.\n\n`rrtc_ctrl` needed extra handling. In the mod copy each mux uses the previous mux twice, so expanding the `let`s blew up exponentially. I first simplified the dead `(0#1) = 1#1` muxes with zeta off (`simp -zeta only [z01, ite_false]`), then used `unfold` and `bv_decide`. That lemma also uses `set_option maxHeartbeats 4000000`, which the rules allow.\n\n**Refuting larger sets:** any valid `sel` gives a check that holds at cycle 0 from any shared power-up state, via `check_of_valid`. The lemma `valid_bounds` takes 15 concrete state/input instances and lets one `bv_decide` call show:\n- every 1-bit cut is 0;\n- `pc_sel135 \u2264 5` and `pc_sel136 \u2264 5`.\n\nThe instances cover:\n- **Error/acknowledge cuts (141\u2013150):** seven input combinations varying `cyc`, `stb`, `sel` and the full-decode address bit.\n- **Interrupt cuts (289, 290):** `rrtc_ctrl` set to `0x40000000` and to `0x20000000`.\n- **Read-mux case prunes (137\u2013140):** one nonzero time, date, time-alarm or date-alarm register read at its own address.\n- **Shrink amounts:** `time_dow = 4` and `date_tc = 8`, which set bit 26 of the read-back word, so cutting 6 or more bits changes the output.\n\nFrom these, `cuts sel \u2264 2` and `bits sel \u2264 10`, which is what the lexicographic ranking needs.\n\n`lean_verify` reports only the standard axioms plus the proof-certificate axioms that `bv_decide` itself generates. No `native_decide` or user axioms are used."
+}

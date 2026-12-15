@@ -1,0 +1,47 @@
+{
+ "ok": true,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 15,
+ "proof_lines": 371,
+ "objective": {
+  "card": 32
+ },
+ "witness": {
+  "pc_sel_top_u_dp_2": 1,
+  "pc_sel_top_u_dp_3": 1,
+  "pc_sel_top_u_dp_17": 1,
+  "pc_sel_top_u_dp_dsp_block_16_8_false_inst_0_0": 1,
+  "pc_sel_top_u_mul_u_FPMult_0": 1,
+  "pc_sel_top_u_mul_u_FPMult_3": 1,
+  "pc_sel_top_u_mul_u_FPMult_7": 1,
+  "pc_sel_top_u_mul_u_FPMult_9": 1,
+  "pc_sel_top_u_mul_u_FPMult_10": 1,
+  "pc_sel_top_u_mul_u_FPMult_11": 1,
+  "pc_sel_top_u_mul_u_FPMult_12": 1,
+  "pc_sel_top_u_mul_u_FPMult_13": 1,
+  "pc_sel_top_u_mul_u_FPMult_15": 1,
+  "pc_sel_top_u_mul_u_FPMult_16": 1,
+  "pc_sel_top_u_mul_u_FPMult_17": 1,
+  "pc_sel_top_u_mul_u_FPMult_25": 1,
+  "pc_sel_top_u_mul_u_FPMult_ExecuteModule_5": 1,
+  "pc_sel_top_u_mul_u_FPMult_ExecuteModule_7": 1,
+  "pc_sel_top_u_mul_u_FPMult_NormalizeModule_0": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_0": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_2": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_4": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_6": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_8": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_10": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_12": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_14": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_16": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_18": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_20": 1,
+  "pc_sel_top_u_mul_u_FPMult_RoundModule_6": 1,
+  "pc_sel_top_u_mul_u_FPMult_RoundModule_7": 1
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "name": "TestRst",
+ "tag": "abl-helpers-src",
+ "problem_sha256": "83113e2d55803bca13ec13bbdebf4cfc5142dfbee0cb9fc5167fe33792254509",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": true,
+ "auto_memory": false,
+ "condition": {
+  "helpers": true,
+  "source": true,
+  "persist": false
+ },
+ "started_utc": "2026-12-14T05:25:22+00:00",
+ "wall_s": 943.2,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 5.3267278000000005,
+ "turns": 40,
+ "duration_ms": 939532,
+ "duration_api_ms": 630871,
+ "usage": {
+  "input_tokens": 46,
+  "cache_creation_input_tokens": 416015,
+  "cache_read_input_tokens": 2512619,
+  "output_tokens": 74795,
+  "output_tokens_details": {
+   "thinking_tokens": 46602
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 416015,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 46,
+   "outputTokens": 74795,
+   "cacheReadInputTokens": 2512619,
+   "cacheCreationInputTokens": 416015,
+   "webSearchRequests": 0,
+   "costUSD": 5.3267278000000005,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 46602,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 416015,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 4,
+  "Glob": 1,
+  "ToolSearch": 1,
+  "Edit": 17,
+  "mcp__lean-lsp__lean_diagnostic_messages": 14,
+  "mcp__lean-lsp__lean_goal": 2
+ },
+ "paths_outside_scratch": [
+  "Glob:<scratch-root>/abl-helpers-src"
+ ],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 19,
+ "proof_lines": 410,
+ "witness": {
+  "pc_sel_top_u_dp_2": 1,
+  "pc_sel_top_u_dp_3": 1,
+  "pc_sel_top_u_dp_17": 1,
+  "pc_sel_top_u_dp_dsp_block_16_8_false_inst_0_0": 1,
+  "pc_sel_top_u_mul_u_FPMult_0": 1,
+  "pc_sel_top_u_mul_u_FPMult_3": 1,
+  "pc_sel_top_u_mul_u_FPMult_7": 1,
+  "pc_sel_top_u_mul_u_FPMult_9": 1,
+  "pc_sel_top_u_mul_u_FPMult_10": 1,
+  "pc_sel_top_u_mul_u_FPMult_11": 1,
+  "pc_sel_top_u_mul_u_FPMult_12": 1,
+  "pc_sel_top_u_mul_u_FPMult_13": 1,
+  "pc_sel_top_u_mul_u_FPMult_15": 1,
+  "pc_sel_top_u_mul_u_FPMult_16": 1,
+  "pc_sel_top_u_mul_u_FPMult_17": 1,
+  "pc_sel_top_u_mul_u_FPMult_25": 1,
+  "pc_sel_top_u_mul_u_FPMult_ExecuteModule_5": 1,
+  "pc_sel_top_u_mul_u_FPMult_ExecuteModule_7": 1,
+  "pc_sel_top_u_mul_u_FPMult_NormalizeModule_0": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_0": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_2": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_4": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_6": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_8": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_10": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_12": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_14": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_16": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_18": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_20": 1,
+  "pc_sel_top_u_mul_u_FPMult_RoundModule_6": 1,
+  "pc_sel_top_u_mul_u_FPMult_RoundModule_7": 1
+ },
+ "objective": {
+  "card": 32
+ },
+ "versions": {
+  "repo_commit": "e85d0ae7cec4905c8bdafffc892ee73bdfc7bbf0",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles with no errors and no `sorry`. The only remaining diagnostics are unused-simp-argument linter warnings. `max_cut_set` is proved as `\u27e8witness, witness_max\u27e9`.\n\n**Maximal cut set: 32 cuts.**\n- **11 selects the model never reads:** dp_2, dp_3, dp_17, false_inst_0_0, FPMult_0, 10, 12 and 15, NormalizeModule_0, RoundModule_6 and 7.\n- **7 cuts on bits that never reach an output:** FPMult_3, 7, 9, 11, 13, 16 and 17. These touch the NaN/Inf flag path (pipe_1[0..4] \u2192 \u2026 \u2192 pipe_4[0..4], which the output never reads), the exponent's 9th bit, and pipe_3 bits 24, 33 and 40.\n- **One cut from each pair on the rounding-select bit (GRS):** FPMult_25, ExecuteModule_5 and ExecuteModule_7. The design writes the same value into the two rounding candidates (`RoundM` and `RoundMP`), so which one GRS picks never matters.\n- **One cut from each of the 11 PrepModule pairs:** the even-numbered ones, all on the flag logic.\n\n**Invariant (`Inv`).**\n- These registers are equal between the two copies: all datapath registers, the mul output register, the `a`/`b` input registers, and pipe_0.\n- These register slices are equal: pipe_1[5..55], pipe_2[0..14] and [16], pipe_3[0..23], [25..32] and [34], and pipe_4[5..20].\n- In the original copy, pipe_3[0..7] = pipe_3[8..15].\n\n`step_inv` proves that one step preserves `Inv` (by `bv_decide`), given either that structural fact or equal GRS bits. That covers the first reset step, where the power-up state is shared, and every later step. `witness_valid` assembles this with `validR_of_inv` and `AfterReset.induct'`.\n\n**Refuting larger sets.** The other 66 cuts are proved off in dependency order. I start with the cuts nearest the outputs, and each later lemma takes the earlier \"this cut is off\" facts as hypotheses. Each lemma runs one to four concrete traces: one reset cycle from a chosen power-up state, then released inputs. `simp` evaluates the trace with the other selects left symbolic, and `bv_decide` then derives that each cut is 0, using the admissibility pairs where needed.\n- **Mul side:** load pipe_4, pipe_3, pipe_1 or pipe_0 directly, or the input registers or the reset input, so each difference reaches the output in 0\u20137 cycles. Some cuts could cancel each other out (two sign forcings, or two exponent top-bit cuts). I chose separate traces so that every combination of them is still caught.\n- **Datapath side:** cycle-0 traces with `r_pipeline_1` set to 0 or 1 cover the clear-signal cuts. Injected features and weights of 0x8000 and 0x80 cover the top-bit, chain and output-bit cuts. A preloaded state plus data on the reset input covers dp_0 and dp_18.\n\nThe final bound, `card \u2264 32`, uses `omega` with per-pair \u2264 1 facts. My first attempt with `bv_omega` hit the heartbeat limit, so `witness_max` carries `set_option maxHeartbeats 4000000`, the maximum the rules allow."
+}

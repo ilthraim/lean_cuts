@@ -1,0 +1,19 @@
+{
+ "ok": true,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 13,
+ "proof_lines": 559,
+ "objective": {
+  "card": 4
+ },
+ "witness": {
+  "pc_sel27": 1,
+  "pc_sel_gost89_cfb_ecb_encrypt_2": 1,
+  "pc_sel_gost89_cfb_ecb_encrypt_18": 1,
+  "pc_sel_gost89_cfb_ecb_encrypt_21": 1
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "name": "ConfigurableCrcCoreRst",
+ "tag": "eval-reset",
+ "problem_sha256": "6fe0f99c683b25844675be8e0bf9af4259c25f3c74942c48f6c3efa77597a5d5",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": false,
+ "started_utc": "2026-12-11T20:56:13+00:00",
+ "wall_s": 122.0,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 0.7053883999999999,
+ "turns": 10,
+ "duration_ms": 117607,
+ "duration_api_ms": 105521,
+ "usage": {
+  "input_tokens": 16,
+  "cache_creation_input_tokens": 52066,
+  "cache_read_input_tokens": 192682,
+  "output_tokens": 12513,
+  "output_tokens_details": {
+   "thinking_tokens": 4715
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 52066,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 16,
+   "outputTokens": 12513,
+   "cacheReadInputTokens": 192682,
+   "cacheCreationInputTokens": 52066,
+   "webSearchRequests": 0,
+   "costUSD": 0.7053883999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4715,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 52066,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 2,
+  "Glob": 1,
+  "ToolSearch": 1,
+  "mcp__lean-lsp__lean_run_code": 2,
+  "mcp__lean-lsp__lean_diagnostic_messages": 2,
+  "Edit": 1
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 2,
+ "proof_lines": 67,
+ "witness": {},
+ "objective": {
+  "card": 0
+ },
+ "versions": {
+  "repo_commit": "d161616e30d8bf7dafae204cfbfced422511f294",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles with no errors, no warnings and no `sorry`.\n\n**Maximal cut set:** none. No cut can be applied, so `witness` sets all 12 selects to 0 and has card 0.\n\n**Validity:** I used `Miter.validR_of_inv` with the invariant `g.dat_o = m.dat_o`.\n- **After reset:** both registers are 0. This is proved with `AfterReset.induct'`.\n- **Step:** with every cut off, the two next-state functions are the same, which `bv_decide` proves.\n- **Check:** follows directly from the two registers being equal.\n\n**Refuting larger sets:** I first checked by simulation that, out of all 4096 assignments, only the all-zero one passes four short traces. Each trace starts from the state one reset cycle leaves (both registers 0) and then keeps reset released:\n1. CRC enabled, data 1 then 0, 0, 0 (4 cycles): this pushes a 1 into bit 4, which catches the cuts on the xor at line 12.\n2. CRC enabled with data 1, then a synchronous reset: catches ignoring `rst_syn`.\n3. CRC disabled, data 1: catches forcing CRC on.\n4. CRC enabled, data 1 three times: catches the cuts at lines 21 and 25.\n\nIn `refute`, any `sel` that is valid from reset gets the check at 10 points on these traces. After splitting `sel` into its 12 bits and unfolding the steps, a single `bv_decide` shows every bit must be 0, so `card sel = 0`. This covers all assignments, not just admissible ones. `witness_max` combines this with the validity proof, and `max_cut_set` is `\u27e8witness, witness_max\u27e9`."
+}

@@ -1,0 +1,110 @@
+{
+ "name": "SbdSqrtFp",
+ "tag": "abl-helpers",
+ "problem_sha256": "688b9997ba2d927f6ba659678fe4f3041914b2221d785636fb46812658851e80",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": true,
+ "condition": {
+  "helpers": true,
+  "source": false
+ },
+ "started_utc": "2026-12-13T23:35:33+00:00",
+ "wall_s": 2309.1,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 6.571706999999998,
+ "turns": 57,
+ "duration_ms": 2303936,
+ "duration_api_ms": 722863,
+ "usage": {
+  "input_tokens": 104,
+  "cache_creation_input_tokens": 476301,
+  "cache_read_input_tokens": 6049215,
+  "output_tokens": 77552,
+  "output_tokens_details": {
+   "thinking_tokens": 51769
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 476301,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 104,
+   "outputTokens": 77552,
+   "cacheReadInputTokens": 6049215,
+   "cacheCreationInputTokens": 476301,
+   "webSearchRequests": 0,
+   "costUSD": 6.571706999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 51769,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 476301,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 6,
+  "Glob": 1,
+  "Edit": 25,
+  "ToolSearch": 1,
+  "mcp__lean-lsp__lean_diagnostic_messages": 22,
+  "Grep": 1
+ },
+ "paths_outside_scratch": [],
+ "accepted": false,
+ "reason": "forbidden token `sorry` at line 890",
+ "axioms": null,
+ "bv_decide_native": null,
+ "proof_lines": null,
+ "witness": null,
+ "objective": null,
+ "versions": {
+  "repo_commit": "dcb4faa1dadba9707993a59a62bd5a43c07844c1",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "I didn't finish this. `max_cut_set` still ends in `sorry`, there is no `witness` or `witness_max`, and the attempt would fail the checker. I stopped with about $3.50 of the $10 budget left because the remaining work clearly needs more than that. The file currently compiles; its only problem is the `sorry`.\n\n**What I found (from random simulation, not yet proved):**\n- **Likely largest valid set, 13 cuts:**\n  - the six unread selects (`pc_sel19`, `exp_adjust_adsu_1`, `exp_offset_adsu_1`, `adsu_inst_1`, `shiftBI_0`, `shiftLeft1_0`);\n  - `exp_adjust_adsu_2` and `state_mach_9`, which are true no-ops;\n  - `mant_iterations_9` and `shiftLeft2_3`, which force the shiftLeft2 enable;\n  - `state_mach_17`, `_21` and `_23`.\n- **`state_mach_27` looks valid in short tests but isn't.** A targeted test broke it at cycle 179: the extra count step leaves the two count registers different, which later changes the state machine after a restart.\n- **Short refutations:** traces of 2\u20135 cycles from chosen power-up states refute 92 of the other 121 cuts singly.\n- **Long refutations still missing:** the other 28 cuts and `state_mach_27` need traces of 20\u2013180 cycles. Examples are forcing `beg_in_reg`, the begin-pulse and `active` cuts, `state_mach_7`, and most cuts on the shiftLeft1 path.\n\n**Invariant designed for the 13-cut set (not yet checked in Lean):** the control registers, `D_OUT`, and currentState bits 0, 4, 5 and 6 are equal in both copies. On top of that, one of four cases holds:\n1. Everything is equal.\n2. currentState bits 0\u20135 are 0 and only shiftLeft2 differs.\n3. The valid-state register is 0, and either `mant_out_reg` is 0 or shiftBI is equal.\n4. The init bit is 1, the count is 0 and `mant_out_reg` is 0.\n\n**Where it got stuck:** I tried one `bv_decide` lemma that uses all 21 short traces at once, with every select left free. It failed. The solver found a combination where `state_mach_0` passes all 21 traces because several long cuts (such as `pc_sel28`) are also on. So the short refutations depend on first ruling out the long cuts, and those need 20+ cycle traces with every other select left free. One 30-cycle trace did go through when only the 13 kept selects were free, but these proofs and the invariant step proof are what remain.\n\n**What's in the file now:** the original text, plus these helpers inserted before `max_cut_set`:\n- `mkSel` and `mkIn`, which build selects and inputs;\n- `tm`, `init_tm` and `chk`, which set up refutations from power-up;\n- the random-simulation search code;\n- `refA`, a placeholder with a vacuous `True \u2228 \u2026` statement. It holds the 21 short traces and serves only as a starting point for the lemma that rules out those 92 cuts.\n\nThe simulation code and `refA` aren't needed for a final answer and can be deleted.",
+ "original_verdict": {
+  "accepted": false,
+  "reason": "forbidden token `sorry` at line 890",
+  "axioms": null,
+  "bv_decide_native": null,
+  "proof_lines": null,
+  "witness": null,
+  "objective": null,
+  "rejudged_utc": "2026-12-14T02:07:07+00:00",
+  "rejudge_reason": "checker could not import PapercutsLean.Helpers (not built on the run host; check_proof now builds imported modules)"
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "name": "Diffeq1",
+ "tag": "model-haiku",
+ "problem_sha256": "d49ef85a16f691ad54d46bf81c80243c556f30666e68296d5b6df794f47ed05c",
+ "model_requested": "haiku",
+ "effort": "default",
+ "models_used": [
+  "claude-haiku-5-5"
+ ],
+ "budget_usd": 10.0,
+ "max_turns": 100,
+ "timeout_s": 1800,
+ "isolate_config": true,
+ "auto_memory": false,
+ "condition": {
+  "helpers": false,
+  "source": false,
+  "persist": false
+ },
+ "started_utc": "2026-12-14T21:08:59+00:00",
+ "wall_s": 540.2,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 0.2976228900000001,
+ "turns": 35,
+ "duration_ms": 536260,
+ "duration_api_ms": 395730,
+ "usage": {
+  "input_tokens": 54,
+  "cache_creation_input_tokens": 138169,
+  "cache_read_input_tokens": 2967299,
+  "output_tokens": 90545,
+  "output_tokens_details": {
+   "thinking_tokens": 76367
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 138169,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 54,
+   "outputTokens": 90545,
+   "cacheReadInputTokens": 2967299,
+   "cacheCreationInputTokens": 138169,
+   "webSearchRequests": 0,
+   "costUSD": 0.2976228900000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 76367,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 138169,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 2,
+  "Edit": 13,
+  "mcp__lean-lsp__lean_diagnostic_messages": 5,
+  "mcp__lean-lsp__lean_local_search": 3,
+  "mcp__lean-lsp__lean_run_code": 7,
+  "mcp__lean-lsp__lean_verify": 3,
+  "Grep": 1
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 0,
+ "proof_lines": 140,
+ "witness": {},
+ "objective": {
+  "card": 0
+ },
+ "solution_scrubbed": false,
+ "versions": {
+  "repo_commit": "59aa2d0602fc16c18d6a31ab14a90aea72b49842",
+  "repo_dirty": true,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles with no errors and no `sorry`. `max_cut_set` depends only on `propext`, `Classical.choice` and `Quot.sound`. I did not use `bv_decide`, because it adds a non-standard axiom.\n\n**Answer: the empty cut set.** `witness` has every select bit at 0, so `card witness = 0`. Power-up validity means that no nonempty admissible cut set is valid, so the empty set is the maximum.\n\n**Why the bits are forced to 0.** From a power-up state where the two copies agree, the next-cycle output check decides whether each copy loads `x`, `y`, `u` into its output registers. That decision has to match the golden one for every combination of reset, `looping` and `x < Aport`. Working through it:\n- `pc0` and `pc1` change the reset branch, so they must be 0.\n- `pc2`\u2013`pc5`, `pc10` and `pc11` change the `looping` or comparison branches. Matching the golden load decision rules out every setting of them, so they must be 0.\n- `pc6`, `pc7`, `pc8` (bit-shrinks on `x`, `y`, `u`) change a loaded output value whenever that register's top bit is set. A power-up state with that bit set refutes them.\n- `pc9` (bit-shrink on `temp = u * DX`) changes `y` on one step, and the change reaches `Yout` on the next load. That is a two-step refutation.\n\n**Invariant for `witness` (valid from power-up).** The seven state fields of the two copies are equal. One step with all cuts off keeps them equal, and the check then holds trivially. This is proved with `Miter.valid_of_inv`.\n\n**Refutation.** `good` is a conjunction of nine concrete traces: eight one-step traces and one two-step trace for `pc9`. Each is a `cond` check on the cut bits. `good_zero` shows by `decide` that `good` forces the OR of the 12 bits to 0. Peeling that OR gives each bit 0.\n\n**Helpers.** `shrink0_id` is the bit-shrink identity on `x`. `and1`, `bit1` and `or_zero_all` are small `decide` lemmas. The names the checker looks for are `witness` (the def), `witness_max : miter.IsMax admissible card witness`, and `max_cut_set`, which is `exact \u27e8witness, witness_max\u27e9`."
+}

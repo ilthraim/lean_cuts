@@ -1,0 +1,103 @@
+{
+ "name": "SbdSqrtFp",
+ "tag": "persist",
+ "problem_sha256": "881d70bfcf99ab7e54da548016c0f923bb7e85dcb1d8a87979b1fb3f92df5373",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": true,
+ "auto_memory": false,
+ "condition": {
+  "helpers": false,
+  "source": false,
+  "persist": true
+ },
+ "started_utc": "2026-12-14T04:52:51+00:00",
+ "wall_s": 4366.6,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 7.873824999999999,
+ "turns": 64,
+ "duration_ms": 4359986,
+ "duration_api_ms": 1023447,
+ "usage": {
+  "input_tokens": 72,
+  "cache_creation_input_tokens": 588244,
+  "cache_read_input_tokens": 4567625,
+  "output_tokens": 112703,
+  "output_tokens_details": {
+   "thinking_tokens": 81140
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 588244,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 72,
+   "outputTokens": 112703,
+   "cacheReadInputTokens": 4567625,
+   "cacheCreationInputTokens": 588244,
+   "webSearchRequests": 0,
+   "costUSD": 7.873824999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 81140,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 588244,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 3,
+  "Glob": 1,
+  "Grep": 3,
+  "ToolSearch": 1,
+  "mcp__lean-lsp__lean_run_code": 2,
+  "mcp__lean-lsp__lean_diagnostic_messages": 22,
+  "Edit": 30,
+  "mcp__lean-lsp__lean_goal": 1
+ },
+ "paths_outside_scratch": [],
+ "accepted": false,
+ "reason": "theorem max_cut_set appears 0 times (need exactly 1)",
+ "axioms": null,
+ "bv_decide_native": null,
+ "proof_lines": null,
+ "witness": null,
+ "objective": null,
+ "versions": {
+  "repo_commit": "e85d0ae7cec4905c8bdafffc892ee73bdfc7bbf0",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "The proof isn't finished, so `Problem.lean` would not be accepted. `max_cut_set` still contains `sorry`, `phC2` ends in `sorry`, and there is experimental simulation code after `max_cut_set`. That code has to be deleted before submitting, because the rules only allow helper declarations before the theorem. About $2.2 of budget is left, which isn't enough to finish the remaining parts.\n\n**Candidate maximal set (13 cuts).** I found it by randomly simulating each cut on its own, so it is not proven valid:\n- **Six cuts that never appear in the mod code:** `pc_sel19`, `exp_adjust_adsu_1`, `exp_offset_adsu_1`, `adsu_inst_1`, `shiftBI_0`, `shiftLeft1_0`.\n- **`exp_adjust_adsu_2` and `state_mach_9`:** these change nothing in the logic.\n- **`mant_iterations_9` and `shiftLeft2_3`:** these force the shiftLeft2 enable on. That only differs from the original when enr, lsr and init are all off, and then the register is never read before init clears it.\n- **`state_mach_17`, `_21`, `_23`:** these only affect state bits 1\u20133 on the termination cycle. Those bits drive only the datapath, which init overwrites before it is next read.\n\n`state_mach_27` looks the same but is invalid. A counterexample needs a trace of about 150 cycles.\n\n**Proven so far (compiling, no `sorry`):**\n- **`phB`:** eight one-step traces refute 40 cuts. These are the output and handshake cuts, all the exponent-datapath cuts, and `state_mach_4/5/30/38`.\n- **Control abstraction:** the lemmas `projM_step`, `projO_step`, `projM_run`, `projO_run`, `ctr` and `ctrQ` reduce validity to the d_rdy output of a small 16-bit controller model, so control traces stay cheap.\n- **`phC`:** short controller traces refute `state_mach_1/2/3/25/26/28/31`.\n\n**Not done:**\n1. **Remaining control cuts.** These are `sel24/28/29` and `state_mach_0/7/10\u201314/29/32\u201337/39/40/45/46`. A 28-cycle trace from the ready state catches 14 of them in simulation. But bv_decide could not refute any of them while the other control cuts are left free, because some combinations seem to cancel each other out.\n2. **`state_mach_27`**, which needs the ~150-cycle trace.\n3. **About 50 datapath cuts** (shiftBI, shiftLeft1/2, the subtractor, `sel0\u20133`, state bits 1\u20133). None of these are refuted yet.\n4. **Validity of the 13-cut witness.** This needs an invariant allowing shiftLeft2 to differ while enr, lsr and init are all off. It also has to allow state bits 1\u20133 to differ for one cycle after termination.\n5. **The final count bound** and `witness` / `witness_max`."
+}

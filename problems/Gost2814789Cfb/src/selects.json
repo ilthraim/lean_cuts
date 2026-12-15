@@ -1,0 +1,506 @@
+{
+ "pc_sel0": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel0",
+  "type": "if(keep-false)",
+  "line": 31,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel1": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel1",
+  "type": "if(keep-true)",
+  "line": 31,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel2": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel2",
+  "type": "if(keep-false)",
+  "line": 35,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel3": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel3",
+  "type": "if(keep-true)",
+  "line": 35,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel4": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel4",
+  "type": "if(keep-false)",
+  "line": 39,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel5": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel5",
+  "type": "if(keep-true)",
+  "line": 39,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel6": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel6",
+  "type": "if(keep-false)",
+  "line": 40,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel7": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel7",
+  "type": "if(keep-true)",
+  "line": 40,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel8": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel8",
+  "type": "bitshrink",
+  "line": 12,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel9": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel9",
+  "type": "bitshrink",
+  "line": 13,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel10": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel10",
+  "type": "bitshrink",
+  "line": 14,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel11": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel11",
+  "type": "binop(land,keep-left)",
+  "line": 18,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel12": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel12",
+  "type": "binop(land,keep-right)",
+  "line": 18,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel13": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel13",
+  "type": "binop(land,keep-left)",
+  "line": 31,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel14": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel14",
+  "type": "binop(land,keep-right)",
+  "line": 31,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel15": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel15",
+  "type": "binop(and,keep-left)",
+  "line": 35,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel16": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel16",
+  "type": "binop(and,keep-right)",
+  "line": 35,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel17": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel17",
+  "type": "binop(land,keep-left)",
+  "line": 39,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel18": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel18",
+  "type": "binop(land,keep-right)",
+  "line": 39,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel19": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel19",
+  "type": "binop(land,keep-left)",
+  "line": 39,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel20": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel20",
+  "type": "binop(land,keep-right)",
+  "line": 39,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel21": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel21",
+  "type": "binop(land,keep-left)",
+  "line": 39,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel22": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel22",
+  "type": "binop(land,keep-right)",
+  "line": 39,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel23": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel23",
+  "type": "binop(xor,keep-left)",
+  "line": 44,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel24": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel24",
+  "type": "binop(xor,keep-right)",
+  "line": 44,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel25": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel25",
+  "type": "binop(xor,keep-left)",
+  "line": 46,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel26": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel26",
+  "type": "binop(xor,keep-right)",
+  "line": 46,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel27": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel27",
+  "type": "force-const(0)",
+  "line": 15,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel28": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel28",
+  "type": "force-const(1)",
+  "line": 15,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel29": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel29",
+  "type": "force-const(0)",
+  "line": 16,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel30": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel30",
+  "type": "force-const(1)",
+  "line": 16,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel31": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel31",
+  "type": "force-const(0)",
+  "line": 17,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel32": {
+  "module": "gost89_cfb",
+  "muxed_select": "pc_sel32",
+  "type": "force-const(1)",
+  "line": 17,
+  "golden": "golden/gost89_cfb.sv",
+  "muxed": "muxed/gost89_cfb_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_0": {
+  "module": "gost89_cfb_ecb_encrypt",
+  "muxed_select": "pc_sel0",
+  "type": "if(keep-false)",
+  "line": 28,
+  "golden": "golden/gost89_cfb_ecb_encrypt.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_1": {
+  "module": "gost89_cfb_ecb_encrypt",
+  "muxed_select": "pc_sel1",
+  "type": "if(keep-true)",
+  "line": 28,
+  "golden": "golden/gost89_cfb_ecb_encrypt.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_2": {
+  "module": "gost89_cfb_ecb_encrypt",
+  "muxed_select": "pc_sel2",
+  "type": "if(keep-false)",
+  "line": 34,
+  "golden": "golden/gost89_cfb_ecb_encrypt.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_3": {
+  "module": "gost89_cfb_ecb_encrypt",
+  "muxed_select": "pc_sel3",
+  "type": "if(keep-true)",
+  "line": 34,
+  "golden": "golden/gost89_cfb_ecb_encrypt.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_4": {
+  "module": "gost89_cfb_ecb_encrypt",
+  "muxed_select": "pc_sel4",
+  "type": "if(keep-false)",
+  "line": 38,
+  "golden": "golden/gost89_cfb_ecb_encrypt.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_5": {
+  "module": "gost89_cfb_ecb_encrypt",
+  "muxed_select": "pc_sel5",
+  "type": "if(keep-true)",
+  "line": 38,
+  "golden": "golden/gost89_cfb_ecb_encrypt.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_6": {
+  "module": "gost89_cfb_ecb_encrypt",
+  "muxed_select": "pc_sel6",
+  "type": "if(keep-false)",
+  "line": 39,
+  "golden": "golden/gost89_cfb_ecb_encrypt.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_7": {
+  "module": "gost89_cfb_ecb_encrypt",
+  "muxed_select": "pc_sel7",
+  "type": "if(keep-true)",
+  "line": 39,
+  "golden": "golden/gost89_cfb_ecb_encrypt.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_8": {
+  "module": "gost89_cfb_ecb_encrypt",
+  "muxed_select": "pc_sel8",
+  "type": "if(keep-false)",
+  "line": 42,
+  "golden": "golden/gost89_cfb_ecb_encrypt.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_9": {
+  "module": "gost89_cfb_ecb_encrypt",
+  "muxed_select": "pc_sel9",
+  "type": "if(keep-true)",
+  "line": 42,
+  "golden": "golden/gost89_cfb_ecb_encrypt.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_10": {
+  "module": "gost89_cfb_ecb_encrypt",
+  "muxed_select": "pc_sel10",
+  "type": "if(keep-false)",
+  "line": 46,
+  "golden": "golden/gost89_cfb_ecb_encrypt.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_11": {
+  "module": "gost89_cfb_ecb_encrypt",
+  "muxed_select": "pc_sel11",
+  "type": "if(keep-true)",
+  "line": 46,
+  "golden": "golden/gost89_cfb_ecb_encrypt.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_12": {
+  "module": "gost89_cfb_ecb_encrypt",
+  "muxed_select": "pc_sel12",
+  "type": "bitshrink",
+  "line": 12,
+  "golden": "golden/gost89_cfb_ecb_encrypt.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_13": {
+  "module": "gost89_cfb_ecb_encrypt",
+  "muxed_select": "pc_sel13",
+  "type": "bitshrink",
+  "line": 13,
+  "golden": "golden/gost89_cfb_ecb_encrypt.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_14": {
+  "module": "gost89_cfb_ecb_encrypt",
+  "muxed_select": "pc_sel14",
+  "type": "bitshrink",
+  "line": 14,
+  "golden": "golden/gost89_cfb_ecb_encrypt.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_15": {
+  "module": "gost89_cfb_ecb_encrypt",
+  "muxed_select": "pc_sel15",
+  "type": "bitshrink",
+  "line": 15,
+  "golden": "golden/gost89_cfb_ecb_encrypt.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_16": {
+  "module": "gost89_cfb_ecb_encrypt",
+  "muxed_select": "pc_sel16",
+  "type": "bitshrink",
+  "line": 16,
+  "golden": "golden/gost89_cfb_ecb_encrypt.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_17": {
+  "module": "gost89_cfb_ecb_encrypt",
+  "muxed_select": "pc_sel17",
+  "type": "bitshrink",
+  "line": 17,
+  "golden": "golden/gost89_cfb_ecb_encrypt.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_18": {
+  "module": "gost89_cfb_ecb_encrypt",
+  "muxed_select": "pc_sel18",
+  "type": "binop(land,keep-left)",
+  "line": 34,
+  "golden": "golden/gost89_cfb_ecb_encrypt.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_19": {
+  "module": "gost89_cfb_ecb_encrypt",
+  "muxed_select": "pc_sel19",
+  "type": "binop(land,keep-right)",
+  "line": 34,
+  "golden": "golden/gost89_cfb_ecb_encrypt.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_20": {
+  "module": "gost89_cfb_ecb_encrypt",
+  "muxed_select": "pc_sel20",
+  "type": "binop(land,keep-left)",
+  "line": 38,
+  "golden": "golden/gost89_cfb_ecb_encrypt.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_21": {
+  "module": "gost89_cfb_ecb_encrypt",
+  "muxed_select": "pc_sel21",
+  "type": "binop(land,keep-right)",
+  "line": 38,
+  "golden": "golden/gost89_cfb_ecb_encrypt.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_22": {
+  "module": "gost89_cfb_ecb_encrypt",
+  "muxed_select": "pc_sel22",
+  "type": "binop(land,keep-left)",
+  "line": 42,
+  "golden": "golden/gost89_cfb_ecb_encrypt.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_23": {
+  "module": "gost89_cfb_ecb_encrypt",
+  "muxed_select": "pc_sel23",
+  "type": "binop(land,keep-right)",
+  "line": 42,
+  "golden": "golden/gost89_cfb_ecb_encrypt.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_rnd_0": {
+  "module": "gost89_cfb_ecb_encrypt_rnd",
+  "muxed_select": "pc_sel0",
+  "type": "bitshrink",
+  "line": 11,
+  "golden": "golden/gost89_cfb_ecb_encrypt_rnd.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_rnd_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_rnd_1": {
+  "module": "gost89_cfb_ecb_encrypt_rnd",
+  "muxed_select": "pc_sel1",
+  "type": "bitshrink",
+  "line": 12,
+  "golden": "golden/gost89_cfb_ecb_encrypt_rnd.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_rnd_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_rnd_2": {
+  "module": "gost89_cfb_ecb_encrypt_rnd",
+  "muxed_select": "pc_sel2",
+  "type": "binop(xor,keep-left)",
+  "line": 54,
+  "golden": "golden/gost89_cfb_ecb_encrypt_rnd.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_rnd_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_rnd_3": {
+  "module": "gost89_cfb_ecb_encrypt_rnd",
+  "muxed_select": "pc_sel3",
+  "type": "binop(xor,keep-right)",
+  "line": 54,
+  "golden": "golden/gost89_cfb_ecb_encrypt_rnd.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_rnd_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_rnd_4": {
+  "module": "gost89_cfb_ecb_encrypt_rnd",
+  "muxed_select": "pc_sel4",
+  "type": "binop(xor,keep-left)",
+  "line": 55,
+  "golden": "golden/gost89_cfb_ecb_encrypt_rnd.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_rnd_muxed.sv"
+ },
+ "pc_sel_gost89_cfb_ecb_encrypt_rnd_5": {
+  "module": "gost89_cfb_ecb_encrypt_rnd",
+  "muxed_select": "pc_sel5",
+  "type": "binop(xor,keep-right)",
+  "line": 55,
+  "golden": "golden/gost89_cfb_ecb_encrypt_rnd.sv",
+  "muxed": "muxed/gost89_cfb_ecb_encrypt_rnd_muxed.sv"
+ }
+}

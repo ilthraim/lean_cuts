@@ -1,0 +1,16 @@
+{
+ "name": "SeqEnc",
+ "tag": "run1",
+ "model": "opus",
+ "status": "finished",
+ "wall_s": 23.1,
+ "cost_usd": 0.12514260000000002,
+ "turns": 6,
+ "accepted": true,
+ "reason": null,
+ "bv_decide_native": 0,
+ "proof_lines": 24,
+ "agent_summary": "I replaced the `sorry` with a complete proof, and `Problem.lean` now compiles with no errors or warnings. I didn't run `lean_verify` as a separate axiom check, but the proof uses no `sorry` and none of the banned tactics or commands.\n\n- **Maximal cut set:** `pc_sel4 = 1`, so the single cut is on. It replaces the next value of register `r` with `0`.\n- **Why the cut is safe:** in `check`, `r` only appears as `r + ~~~r + 1`. Any 8-bit value plus its bitwise complement is `0xFF`, and adding 1 wraps to `0`. So `r` never affects the output, and the check only compares the `qi` registers.\n- **Invariant:** `g.qi = m.qi`. It holds at power-up because both start at `0`. It is preserved by one step because the two `qi` update functions are identical. It implies the check: I substitute the equality and `bv_decide` proves `r + ~~~r + 1 = 0` for both copies. This is done in the helper `max_cut_set_valid` with `Miter.valid_of_inv`.\n- **Larger cut sets:** there is only one select bit, so no assignment can have more than one cut. No counterexample input sequence was needed. `card sel' = sel'.pc_sel4.toNat`, which is less than 2 because of `BitVec.isLt`, so `omega` closes `card sel' \u2264 1`.",
+ "archive": true,
+ "note": "run before the repository split: older prompt (no witness), default effort, older Gen file header; witness, if present, read off solution.lean by hand"
+}

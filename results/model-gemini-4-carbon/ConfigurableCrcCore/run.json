@@ -1,0 +1,109 @@
+{
+ "name": "ConfigurableCrcCore",
+ "tag": "model-gemini-4-carbon",
+ "problem_sha256": "e478da6f659fda2e05b105f7405744d027b716e1679dc7750bac974fbf9d725f",
+ "model_requested": "gemini-4-carbon",
+ "effort": "default",
+ "models_used": [
+  "gemini-4-carbon"
+ ],
+ "budget_usd": 10.0,
+ "max_turns": 100,
+ "timeout_s": 1800,
+ "isolate_config": true,
+ "auto_memory": false,
+ "condition": {
+  "helpers": false,
+  "source": false,
+  "persist": false
+ },
+ "started_utc": "2026-12-14T23:20:20+00:00",
+ "wall_s": 387.0,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 1,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 0.9125516000000001,
+ "turns": 19,
+ "duration_ms": 382949,
+ "duration_api_ms": 373747,
+ "usage": {
+  "input_tokens": 383965,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 287816,
+  "output_tokens": 11584,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "gemini-4-carbon": {
+   "inputTokens": 383965,
+   "outputTokens": 11584,
+   "cacheReadInputTokens": 287816,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.9125516000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 32000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "gemini-4-carbon",
+   "provider": "firstParty",
+   "costBasis": "unknown"
+  }
+ },
+ "tool_calls": {
+  "Read": 3,
+  "ToolSearch": 2,
+  "mcp__lean-lsp__lean_run_code": 5,
+  "mcp__lean-lsp__lean_diagnostic_messages": 3,
+  "Edit": 2,
+  "mcp__lean-lsp__lean_verify": 3
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 2,
+ "proof_lines": 52,
+ "witness": {},
+ "objective": {
+  "card": 0
+ },
+ "solution_scrubbed": false,
+ "versions": {
+  "repo_commit": "59aa2d0602fc16c18d6a31ab14a90aea72b49842",
+  "repo_dirty": true,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "The theorem `max_cut_set` in `Problem.lean` is proved with no errors or `sorry`s.\n\n### Summary\n- **Maximal valid cut set (`witness`)**: All 12 select bits off (`pc_sel0 = ... = pc_sel11 = 0#1`, `card witness = 0`). None of the candidate cuts preserve sequential equivalence across all inputs and shared initial states.\n- **Invariant (`witness_valid`)**: State equality `fun g m => g.dat_o = m.dat_o` via `Miter.valid_of_inv`, discharged on one step with `bv_decide`.\n- **Refutation of larger sets (`next_eq_of_valid`, `eq_witness_of_valid`)**: Because `init` allows any shared 5-bit `dat_o` value `v` and `check` compares `orig` and `mod` `dat_o` directly whenever `rst = 0#1`, any valid assignment `S` must satisfy `orig.dat_o.next \u27e8v\u27e9 i = mod.dat_o.next S \u27e8v\u27e9 i` for all `v` and `i` (checked at cycle `n = 1` with `ins 0 = i` and `(ins 1).rst = 0#1`). Specializing this equation to four `(v, i)` pairs\u2014`(0x02#5, \u27e81,1,0,0\u27e9)`, `(0x10#5, \u27e81,1,0,0\u27e9)`, `(0x00#5, \u27e80,1,0,0\u27e9)`, and `(0x00#5, \u27e81,1,0,1\u27e9)`\u2014uniquely forces `S = witness` via `bv_decide`."
+}

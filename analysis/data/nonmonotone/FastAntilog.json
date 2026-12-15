@@ -1,0 +1,37 @@
+{
+ "name": "FastAntilog",
+ "depth": 10,
+ "counts": {
+  "excluded": 4
+ },
+ "cuts": [
+  {
+   "cut": "pc_sel0",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "AntiLog2 cut 0: bitshrink, line 6"
+  },
+  {
+   "cut": "pc_sel1",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "AntiLog2 cut 1: bitshrink, line 7"
+  },
+  {
+   "cut": "pc_sel2",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "AntiLog2 cut 2: bitshrink, line 8"
+  },
+  {
+   "cut": "pc_sel3",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "AntiLog2 cut 3: binop(shl,keep-left), line 8"
+  }
+ ]
+}

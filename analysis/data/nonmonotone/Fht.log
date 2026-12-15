@@ -1,0 +1,16 @@
+Fht: 14 selects, 2 exclusive pairs, depth 10, built in 0 s
+  pc_sel0: excluded (0 iters, 0.0 s)
+  pc_sel1: valid alone
+  pc_sel11: excluded (0 iters, 0.0 s)
+  pc_sel12: excluded (0 iters, 0.0 s)
+  pc_sel13: excluded (0 iters, 0.0 s)
+  pc_sel14: excluded (0 iters, 0.0 s)
+  pc_sel2: excluded (0 iters, 0.0 s)
+  pc_sel3: excluded (0 iters, 0.0 s)
+  pc_sel4: excluded (0 iters, 0.0 s)
+  pc_sel5: excluded (0 iters, 0.0 s)
+  pc_sel6: valid alone
+  pc_sel7: valid alone
+  pc_sel8: excluded (0 iters, 0.0 s)
+  pc_sel9: valid alone
+Fht: {'excluded': 10, 'valid alone': 4}; 10 traces; 1 s

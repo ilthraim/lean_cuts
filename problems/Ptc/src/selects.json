@@ -1,0 +1,170 @@
+{
+ "pc_sel24": {
+  "module": "ptc_top",
+  "muxed_select": "pc_sel24",
+  "type": "if(keep-false)",
+  "line": 124,
+  "golden": "golden/ptc_top.sv",
+  "muxed": "muxed/ptc_top_muxed.sv"
+ },
+ "pc_sel25": {
+  "module": "ptc_top",
+  "muxed_select": "pc_sel25",
+  "type": "if(keep-true)",
+  "line": 124,
+  "golden": "golden/ptc_top.sv",
+  "muxed": "muxed/ptc_top_muxed.sv"
+ },
+ "pc_sel26": {
+  "module": "ptc_top",
+  "muxed_select": "pc_sel26",
+  "type": "if(keep-false)",
+  "line": 127,
+  "golden": "golden/ptc_top.sv",
+  "muxed": "muxed/ptc_top_muxed.sv"
+ },
+ "pc_sel27": {
+  "module": "ptc_top",
+  "muxed_select": "pc_sel27",
+  "type": "if(keep-true)",
+  "line": 127,
+  "golden": "golden/ptc_top.sv",
+  "muxed": "muxed/ptc_top_muxed.sv"
+ },
+ "pc_sel34": {
+  "module": "ptc_top",
+  "muxed_select": "pc_sel34",
+  "type": "case(prune-item)",
+  "line": 104,
+  "golden": "golden/ptc_top.sv",
+  "muxed": "muxed/ptc_top_muxed.sv"
+ },
+ "pc_sel35": {
+  "module": "ptc_top",
+  "muxed_select": "pc_sel35",
+  "type": "case(prune-item)",
+  "line": 107,
+  "golden": "golden/ptc_top.sv",
+  "muxed": "muxed/ptc_top_muxed.sv"
+ },
+ "pc_sel36": {
+  "module": "ptc_top",
+  "muxed_select": "pc_sel36",
+  "type": "case(prune-item)",
+  "line": 110,
+  "golden": "golden/ptc_top.sv",
+  "muxed": "muxed/ptc_top_muxed.sv"
+ },
+ "pc_sel37": {
+  "module": "ptc_top",
+  "muxed_select": "pc_sel37",
+  "type": "binop(and,keep-left)",
+  "line": 41,
+  "golden": "golden/ptc_top.sv",
+  "muxed": "muxed/ptc_top_muxed.sv"
+ },
+ "pc_sel38": {
+  "module": "ptc_top",
+  "muxed_select": "pc_sel38",
+  "type": "binop(and,keep-right)",
+  "line": 41,
+  "golden": "golden/ptc_top.sv",
+  "muxed": "muxed/ptc_top_muxed.sv"
+ },
+ "pc_sel39": {
+  "module": "ptc_top",
+  "muxed_select": "pc_sel39",
+  "type": "binop(and,keep-left)",
+  "line": 41,
+  "golden": "golden/ptc_top.sv",
+  "muxed": "muxed/ptc_top_muxed.sv"
+ },
+ "pc_sel40": {
+  "module": "ptc_top",
+  "muxed_select": "pc_sel40",
+  "type": "binop(and,keep-right)",
+  "line": 41,
+  "golden": "golden/ptc_top.sv",
+  "muxed": "muxed/ptc_top_muxed.sv"
+ },
+ "pc_sel41": {
+  "module": "ptc_top",
+  "muxed_select": "pc_sel41",
+  "type": "binop(and,keep-left)",
+  "line": 42,
+  "golden": "golden/ptc_top.sv",
+  "muxed": "muxed/ptc_top_muxed.sv"
+ },
+ "pc_sel42": {
+  "module": "ptc_top",
+  "muxed_select": "pc_sel42",
+  "type": "binop(and,keep-right)",
+  "line": 42,
+  "golden": "golden/ptc_top.sv",
+  "muxed": "muxed/ptc_top_muxed.sv"
+ },
+ "pc_sel43": {
+  "module": "ptc_top",
+  "muxed_select": "pc_sel43",
+  "type": "binop(and,keep-left)",
+  "line": 42,
+  "golden": "golden/ptc_top.sv",
+  "muxed": "muxed/ptc_top_muxed.sv"
+ },
+ "pc_sel44": {
+  "module": "ptc_top",
+  "muxed_select": "pc_sel44",
+  "type": "binop(and,keep-right)",
+  "line": 42,
+  "golden": "golden/ptc_top.sv",
+  "muxed": "muxed/ptc_top_muxed.sv"
+ },
+ "pc_sel45": {
+  "module": "ptc_top",
+  "muxed_select": "pc_sel45",
+  "type": "binop(or,keep-left)",
+  "line": 42,
+  "golden": "golden/ptc_top.sv",
+  "muxed": "muxed/ptc_top_muxed.sv"
+ },
+ "pc_sel46": {
+  "module": "ptc_top",
+  "muxed_select": "pc_sel46",
+  "type": "binop(or,keep-right)",
+  "line": 42,
+  "golden": "golden/ptc_top.sv",
+  "muxed": "muxed/ptc_top_muxed.sv"
+ },
+ "pc_sel101": {
+  "module": "ptc_top",
+  "muxed_select": "pc_sel101",
+  "type": "binop(or,keep-left)",
+  "line": 122,
+  "golden": "golden/ptc_top.sv",
+  "muxed": "muxed/ptc_top_muxed.sv"
+ },
+ "pc_sel102": {
+  "module": "ptc_top",
+  "muxed_select": "pc_sel102",
+  "type": "binop(or,keep-right)",
+  "line": 122,
+  "golden": "golden/ptc_top.sv",
+  "muxed": "muxed/ptc_top_muxed.sv"
+ },
+ "pc_sel135": {
+  "module": "ptc_top",
+  "muxed_select": "pc_sel135",
+  "type": "force-const(0)",
+  "line": 37,
+  "golden": "golden/ptc_top.sv",
+  "muxed": "muxed/ptc_top_muxed.sv"
+ },
+ "pc_sel136": {
+  "module": "ptc_top",
+  "muxed_select": "pc_sel136",
+  "type": "force-const(1)",
+  "line": 37,
+  "golden": "golden/ptc_top.sv",
+  "muxed": "muxed/ptc_top_muxed.sv"
+ }
+}

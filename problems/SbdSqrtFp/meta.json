@@ -1,0 +1,534 @@
+{
+ "design": "opencores__sbd_sqrt_fp",
+ "btor": "miter.btor",
+ "info": "miter.info",
+ "pin_zero": [
+  "pc_sel21",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_6",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_6",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_4",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_6",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_8",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_41",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_42",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_43",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_44"
+ ],
+ "exclusive": [
+  [
+   "pc_sel0",
+   "pc_sel1"
+  ],
+  [
+   "pc_sel2",
+   "pc_sel3"
+  ],
+  [
+   "pc_sel4",
+   "pc_sel5"
+  ],
+  [
+   "pc_sel6",
+   "pc_sel7"
+  ],
+  [
+   "pc_sel8",
+   "pc_sel9"
+  ],
+  [
+   "pc_sel10",
+   "pc_sel11"
+  ],
+  [
+   "pc_sel12",
+   "pc_sel13"
+  ],
+  [
+   "pc_sel22",
+   "pc_sel23"
+  ],
+  [
+   "pc_sel24",
+   "pc_sel25"
+  ],
+  [
+   "pc_sel26",
+   "pc_sel27"
+  ],
+  [
+   "pc_sel28",
+   "pc_sel29"
+  ],
+  [
+   "pc_sel30",
+   "pc_sel31"
+  ],
+  [
+   "pc_sel32",
+   "pc_sel33"
+  ],
+  [
+   "pc_sel34",
+   "pc_sel35"
+  ],
+  [
+   "pc_sel36",
+   "pc_sel37"
+  ],
+  [
+   "pc_sel38",
+   "pc_sel39"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_exp_offset_adsu_2",
+   "pc_sel_sbd_sqrt_fp_single_exp_offset_adsu_3"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_exp_adjust_adsu_2",
+   "pc_sel_sbd_sqrt_fp_single_exp_adjust_adsu_3"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_4",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_5"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_6",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_7"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_8",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_9"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_10",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_11"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_12",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_13"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_14",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_15"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_0",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_1"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_2",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_3"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_4",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_5"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_8",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_9"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_adsu_inst_2",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_adsu_inst_3"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_0",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_1"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_2",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_3"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_4",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_5"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_8",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_9"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_0",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_1"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_2",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_3"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_7",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_8"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_0",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_1"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_2",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_3"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_4",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_5"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_9",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_10"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_11",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_12"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_13",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_14"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_15",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_16"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_17",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_18"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_19",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_20"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_21",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_22"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_23",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_24"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_25",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_26"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_27",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_28"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_29",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_30"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_31",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_32"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_33",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_34"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_35",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_36"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_37",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_38"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_39",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_40"
+  ],
+  [
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_45",
+   "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_46"
+  ]
+ ],
+ "selects": [
+  "pc_sel0",
+  "pc_sel1",
+  "pc_sel2",
+  "pc_sel3",
+  "pc_sel4",
+  "pc_sel5",
+  "pc_sel6",
+  "pc_sel7",
+  "pc_sel8",
+  "pc_sel9",
+  "pc_sel10",
+  "pc_sel11",
+  "pc_sel12",
+  "pc_sel13",
+  "pc_sel14",
+  "pc_sel15",
+  "pc_sel16",
+  "pc_sel17",
+  "pc_sel18",
+  "pc_sel19",
+  "pc_sel20",
+  "pc_sel22",
+  "pc_sel23",
+  "pc_sel24",
+  "pc_sel25",
+  "pc_sel26",
+  "pc_sel27",
+  "pc_sel28",
+  "pc_sel29",
+  "pc_sel30",
+  "pc_sel31",
+  "pc_sel32",
+  "pc_sel33",
+  "pc_sel34",
+  "pc_sel35",
+  "pc_sel36",
+  "pc_sel37",
+  "pc_sel38",
+  "pc_sel39",
+  "pc_sel_sbd_sqrt_fp_single_exp_offset_adsu_0",
+  "pc_sel_sbd_sqrt_fp_single_exp_offset_adsu_1",
+  "pc_sel_sbd_sqrt_fp_single_exp_offset_adsu_2",
+  "pc_sel_sbd_sqrt_fp_single_exp_offset_adsu_3",
+  "pc_sel_sbd_sqrt_fp_single_exp_adjust_adsu_0",
+  "pc_sel_sbd_sqrt_fp_single_exp_adjust_adsu_1",
+  "pc_sel_sbd_sqrt_fp_single_exp_adjust_adsu_2",
+  "pc_sel_sbd_sqrt_fp_single_exp_adjust_adsu_3",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_0",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_1",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_2",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_3",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_4",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_5",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_6",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_7",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_8",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_9",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_10",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_11",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_12",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_13",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_14",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_15",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_0",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_1",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_2",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_3",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_4",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_5",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_7",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_8",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_9",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_adsu_inst_0",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_adsu_inst_1",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_adsu_inst_2",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_adsu_inst_3",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_0",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_1",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_2",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_3",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_4",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_5",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_7",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_8",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_9",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_0",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_1",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_2",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_3",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_5",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_6",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_7",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_8",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_0",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_1",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_2",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_3",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_4",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_5",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_7",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_9",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_10",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_11",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_12",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_13",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_14",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_15",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_16",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_17",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_18",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_19",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_20",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_21",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_22",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_23",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_24",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_25",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_26",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_27",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_28",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_29",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_30",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_31",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_32",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_33",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_34",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_35",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_36",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_37",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_38",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_39",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_40",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_45",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_46"
+ ],
+ "cuts": {
+  "pc_sel0": "sbd_sqrt_fp cut 0: if(keep-false), line 41",
+  "pc_sel1": "sbd_sqrt_fp cut 1: if(keep-true), line 41",
+  "pc_sel2": "sbd_sqrt_fp cut 2: if(keep-false), line 67",
+  "pc_sel3": "sbd_sqrt_fp cut 3: if(keep-true), line 67",
+  "pc_sel4": "sbd_sqrt_fp cut 4: if(keep-false), line 71",
+  "pc_sel5": "sbd_sqrt_fp cut 5: if(keep-true), line 71",
+  "pc_sel6": "sbd_sqrt_fp cut 6: if(keep-false), line 74",
+  "pc_sel7": "sbd_sqrt_fp cut 7: if(keep-true), line 74",
+  "pc_sel8": "sbd_sqrt_fp cut 8: if(keep-false), line 77",
+  "pc_sel9": "sbd_sqrt_fp cut 9: if(keep-true), line 77",
+  "pc_sel10": "sbd_sqrt_fp cut 10: if(keep-false), line 80",
+  "pc_sel11": "sbd_sqrt_fp cut 11: if(keep-true), line 80",
+  "pc_sel12": "sbd_sqrt_fp cut 12: if(keep-false), line 83",
+  "pc_sel13": "sbd_sqrt_fp cut 13: if(keep-true), line 83",
+  "pc_sel14": "sbd_sqrt_fp cut 14: bitshrink, line 10",
+  "pc_sel15": "sbd_sqrt_fp cut 15: bitshrink, line 15",
+  "pc_sel16": "sbd_sqrt_fp cut 16: bitshrink, line 16",
+  "pc_sel17": "sbd_sqrt_fp cut 17: bitshrink, line 17",
+  "pc_sel18": "sbd_sqrt_fp cut 18: bitshrink, line 18",
+  "pc_sel19": "sbd_sqrt_fp cut 19: bitshrink, line 20",
+  "pc_sel20": "sbd_sqrt_fp cut 20: bitshrink, line 21",
+  "pc_sel21": "sbd_sqrt_fp cut 21: bitshrink, line 22",
+  "pc_sel22": "sbd_sqrt_fp cut 22: binop(and,keep-left), line 39",
+  "pc_sel23": "sbd_sqrt_fp cut 23: binop(and,keep-right), line 39",
+  "pc_sel24": "sbd_sqrt_fp cut 24: binop(and,keep-left), line 57",
+  "pc_sel25": "sbd_sqrt_fp cut 25: binop(and,keep-right), line 57",
+  "pc_sel26": "sbd_sqrt_fp cut 26: binop(land,keep-left), line 80",
+  "pc_sel27": "sbd_sqrt_fp cut 27: binop(land,keep-right), line 80",
+  "pc_sel28": "sbd_sqrt_fp cut 28: force-const(0), line 11",
+  "pc_sel29": "sbd_sqrt_fp cut 29: force-const(1), line 11",
+  "pc_sel30": "sbd_sqrt_fp cut 30: force-const(0), line 12",
+  "pc_sel31": "sbd_sqrt_fp cut 31: force-const(1), line 12",
+  "pc_sel32": "sbd_sqrt_fp cut 32: force-const(0), line 13",
+  "pc_sel33": "sbd_sqrt_fp cut 33: force-const(1), line 13",
+  "pc_sel34": "sbd_sqrt_fp cut 34: force-const(0), line 14",
+  "pc_sel35": "sbd_sqrt_fp cut 35: force-const(1), line 14",
+  "pc_sel36": "sbd_sqrt_fp cut 36: force-const(0), line 19",
+  "pc_sel37": "sbd_sqrt_fp cut 37: force-const(1), line 19",
+  "pc_sel38": "sbd_sqrt_fp cut 38: force-const(0), line 57",
+  "pc_sel39": "sbd_sqrt_fp cut 39: force-const(1), line 57",
+  "pc_sel_sbd_sqrt_fp_single_exp_offset_adsu_0": "sbd_sqrt_fp_single_exp_offset_adsu cut 0: bitshrink, line 10",
+  "pc_sel_sbd_sqrt_fp_single_exp_offset_adsu_1": "sbd_sqrt_fp_single_exp_offset_adsu cut 1: bitshrink, line 11",
+  "pc_sel_sbd_sqrt_fp_single_exp_offset_adsu_2": "sbd_sqrt_fp_single_exp_offset_adsu cut 2: binop(xor,keep-left), line 12",
+  "pc_sel_sbd_sqrt_fp_single_exp_offset_adsu_3": "sbd_sqrt_fp_single_exp_offset_adsu cut 3: binop(xor,keep-right), line 12",
+  "pc_sel_sbd_sqrt_fp_single_exp_adjust_adsu_0": "sbd_sqrt_fp_single_exp_adjust_adsu cut 0: bitshrink, line 10",
+  "pc_sel_sbd_sqrt_fp_single_exp_adjust_adsu_1": "sbd_sqrt_fp_single_exp_adjust_adsu cut 1: bitshrink, line 11",
+  "pc_sel_sbd_sqrt_fp_single_exp_adjust_adsu_2": "sbd_sqrt_fp_single_exp_adjust_adsu cut 2: binop(xor,keep-left), line 12",
+  "pc_sel_sbd_sqrt_fp_single_exp_adjust_adsu_3": "sbd_sqrt_fp_single_exp_adjust_adsu cut 3: binop(xor,keep-right), line 12",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_0": "sbd_sqrt_fp_single_mant_iterations cut 0: bitshrink, line 15",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_1": "sbd_sqrt_fp_single_mant_iterations cut 1: bitshrink, line 16",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_2": "sbd_sqrt_fp_single_mant_iterations cut 2: bitshrink, line 17",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_3": "sbd_sqrt_fp_single_mant_iterations cut 3: bitshrink, line 18",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_4": "sbd_sqrt_fp_single_mant_iterations cut 4: force-const(0), line 9",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_5": "sbd_sqrt_fp_single_mant_iterations cut 5: force-const(1), line 9",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_6": "sbd_sqrt_fp_single_mant_iterations cut 6: force-const(0), line 10",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_7": "sbd_sqrt_fp_single_mant_iterations cut 7: force-const(1), line 10",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_8": "sbd_sqrt_fp_single_mant_iterations cut 8: force-const(0), line 11",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_9": "sbd_sqrt_fp_single_mant_iterations cut 9: force-const(1), line 11",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_10": "sbd_sqrt_fp_single_mant_iterations cut 10: force-const(0), line 12",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_11": "sbd_sqrt_fp_single_mant_iterations cut 11: force-const(1), line 12",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_12": "sbd_sqrt_fp_single_mant_iterations cut 12: force-const(0), line 13",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_13": "sbd_sqrt_fp_single_mant_iterations cut 13: force-const(1), line 13",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_14": "sbd_sqrt_fp_single_mant_iterations cut 14: force-const(0), line 14",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_15": "sbd_sqrt_fp_single_mant_iterations cut 15: force-const(1), line 14",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_0": "sbd_sqrt_fp_single_mant_iterations_shiftLeft1 cut 0: if(keep-false), line 17",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_1": "sbd_sqrt_fp_single_mant_iterations_shiftLeft1 cut 1: if(keep-true), line 17",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_2": "sbd_sqrt_fp_single_mant_iterations_shiftLeft1 cut 2: if(keep-false), line 20",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_3": "sbd_sqrt_fp_single_mant_iterations_shiftLeft1 cut 3: if(keep-true), line 20",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_4": "sbd_sqrt_fp_single_mant_iterations_shiftLeft1 cut 4: if(keep-false), line 25",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_5": "sbd_sqrt_fp_single_mant_iterations_shiftLeft1 cut 5: if(keep-true), line 25",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_6": "sbd_sqrt_fp_single_mant_iterations_shiftLeft1 cut 6: bitshrink, line 12",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_7": "sbd_sqrt_fp_single_mant_iterations_shiftLeft1 cut 7: bitshrink, line 13",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_8": "sbd_sqrt_fp_single_mant_iterations_shiftLeft1 cut 8: binop(or,keep-left), line 20",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft1_9": "sbd_sqrt_fp_single_mant_iterations_shiftLeft1 cut 9: binop(or,keep-right), line 20",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_adsu_inst_0": "sbd_sqrt_fp_single_mant_iterations_adsu_inst cut 0: bitshrink, line 10",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_adsu_inst_1": "sbd_sqrt_fp_single_mant_iterations_adsu_inst cut 1: bitshrink, line 11",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_adsu_inst_2": "sbd_sqrt_fp_single_mant_iterations_adsu_inst cut 2: binop(xor,keep-left), line 12",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_adsu_inst_3": "sbd_sqrt_fp_single_mant_iterations_adsu_inst cut 3: binop(xor,keep-right), line 12",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_0": "sbd_sqrt_fp_single_mant_iterations_shiftLeft2 cut 0: if(keep-false), line 17",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_1": "sbd_sqrt_fp_single_mant_iterations_shiftLeft2 cut 1: if(keep-true), line 17",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_2": "sbd_sqrt_fp_single_mant_iterations_shiftLeft2 cut 2: if(keep-false), line 20",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_3": "sbd_sqrt_fp_single_mant_iterations_shiftLeft2 cut 3: if(keep-true), line 20",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_4": "sbd_sqrt_fp_single_mant_iterations_shiftLeft2 cut 4: if(keep-false), line 25",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_5": "sbd_sqrt_fp_single_mant_iterations_shiftLeft2 cut 5: if(keep-true), line 25",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_6": "sbd_sqrt_fp_single_mant_iterations_shiftLeft2 cut 6: bitshrink, line 12",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_7": "sbd_sqrt_fp_single_mant_iterations_shiftLeft2 cut 7: bitshrink, line 13",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_8": "sbd_sqrt_fp_single_mant_iterations_shiftLeft2 cut 8: binop(or,keep-left), line 20",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftLeft2_9": "sbd_sqrt_fp_single_mant_iterations_shiftLeft2 cut 9: binop(or,keep-right), line 20",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_0": "sbd_sqrt_fp_single_mant_iterations_shiftBI cut 0: if(keep-false), line 18",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_1": "sbd_sqrt_fp_single_mant_iterations_shiftBI cut 1: if(keep-true), line 18",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_2": "sbd_sqrt_fp_single_mant_iterations_shiftBI cut 2: if(keep-false), line 21",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_3": "sbd_sqrt_fp_single_mant_iterations_shiftBI cut 3: if(keep-true), line 21",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_4": "sbd_sqrt_fp_single_mant_iterations_shiftBI cut 4: bitshrink, line 13",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_5": "sbd_sqrt_fp_single_mant_iterations_shiftBI cut 5: bitshrink, line 14",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_6": "sbd_sqrt_fp_single_mant_iterations_shiftBI cut 6: bitshrink, line 15",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_7": "sbd_sqrt_fp_single_mant_iterations_shiftBI cut 7: binop(or,keep-left), line 21",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_shiftBI_8": "sbd_sqrt_fp_single_mant_iterations_shiftBI cut 8: binop(or,keep-right), line 21",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_0": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 0: if(keep-false), line 39",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_1": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 1: if(keep-true), line 39",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_2": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 2: if(keep-false), line 42",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_3": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 3: if(keep-true), line 42",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_4": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 4: if(keep-false), line 50",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_5": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 5: if(keep-true), line 50",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_6": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 6: bitshrink, line 15",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_7": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 7: bitshrink, line 16",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_8": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 8: bitshrink, line 17",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_9": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 9: binop(and,keep-left), line 31",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_10": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 10: binop(and,keep-right), line 31",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_11": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 11: binop(or,keep-left), line 33",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_12": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 12: binop(or,keep-right), line 33",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_13": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 13: binop(and,keep-left), line 33",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_14": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 14: binop(and,keep-right), line 33",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_15": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 15: binop(or,keep-left), line 34",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_16": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 16: binop(or,keep-right), line 34",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_17": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 17: binop(and,keep-left), line 34",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_18": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 18: binop(and,keep-right), line 34",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_19": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 19: binop(or,keep-left), line 35",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_20": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 20: binop(or,keep-right), line 35",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_21": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 21: binop(and,keep-left), line 35",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_22": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 22: binop(and,keep-right), line 35",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_23": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 23: binop(and,keep-left), line 36",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_24": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 24: binop(and,keep-right), line 36",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_25": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 25: binop(or,keep-left), line 37",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_26": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 26: binop(or,keep-right), line 37",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_27": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 27: binop(and,keep-left), line 37",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_28": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 28: binop(and,keep-right), line 37",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_29": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 29: binop(land,keep-left), line 50",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_30": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 30: binop(land,keep-right), line 50",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_31": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 31: binop(and,keep-left), line 58",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_32": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 32: binop(and,keep-right), line 58",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_33": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 33: binop(and,keep-left), line 60",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_34": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 34: binop(and,keep-right), line 60",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_35": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 35: binop(or,keep-left), line 61",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_36": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 36: binop(or,keep-right), line 61",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_37": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 37: binop(and,keep-left), line 62",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_38": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 38: binop(and,keep-right), line 62",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_39": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 39: force-const(0), line 13",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_40": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 40: force-const(1), line 13",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_41": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 41: force-const(0), line 14",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_42": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 42: force-const(1), line 14",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_43": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 43: force-const(0), line 18",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_44": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 44: force-const(1), line 18",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_45": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 45: force-const(0), line 19",
+  "pc_sel_sbd_sqrt_fp_single_mant_iterations_state_mach_46": "sbd_sqrt_fp_single_mant_iterations_state_mach cut 46: force-const(1), line 19"
+ },
+ "control_net": [],
+ "registers_dropped": [],
+ "nodes": 1425,
+ "states": 24,
+ "inputs": 200,
+ "cegis_comb": {
+  "searched": 134,
+  "in_set": 8
+ }
+}

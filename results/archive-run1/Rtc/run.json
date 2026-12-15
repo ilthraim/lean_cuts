@@ -1,0 +1,16 @@
+{
+ "name": "Rtc",
+ "tag": "run1",
+ "model": "opus",
+ "status": "finished",
+ "wall_s": 138.0,
+ "cost_usd": 0.8366661999999999,
+ "turns": 14,
+ "accepted": true,
+ "reason": null,
+ "bv_decide_native": 12,
+ "proof_lines": 88,
+ "agent_summary": "s. Cuts 135 and 136 don't appear in `check` either, so turning them on changes nothing. The other 16 cuts each only change an output in `check`.\n\n**Invariant:** the modified state equals a field-by-field copy of the golden state (`m = cp g`).\n- **Power-up:** the allowed start states already have every field equal.\n- **One step:** `step_cp` proves `mod.step S (cp g) i = cp (orig.step g i)` for any `S`, with one `bv_decide` call for each of the 21 registers.\n- **Outputs:** with the copied state and `bestSel`, `check` reduces to a tautology that `bv_decide` closes.\n\n**Refuting larger sets:** `valid_check` applies `Valid` at cycle 0 with the copied start state, so the check must hold for any state and any input. `bits_zero` plugs in 12 concrete state/input pairs:\n- **Five read tests (cuts 137\u2013140, 289, 290):** most use a state with `rrtc_ctrl = 0x40000001` and everything else 0, reading addresses 0, 4, 8 and 12. Removing a case in the read mux makes it return `rrtc_ctrl` instead of 0, and bit 30 = 1 with bit 29 = 0 breaks `wb_inta_o` under cut 289. The fifth test uses `rrtc_ctrl = 0x20000000` to break `wb_inta_o` under cut 290.\n- **Seven bus tests (cuts 141\u2013150):** different combinations of `wb_cyc_i`, `wb_stb_i`, address decoding and `wb_sel_i` break `wb_ack_o` or `wb_err_o`.\n\nOne `bv_decide` call over all 12 facts shows that all 16 of those select bits must be 0. Cuts 135 and 136 can add at most 1 each, so any valid assignment has at most 2 cuts on, which is what `bestSel` has.",
+ "archive": true,
+ "note": "run before the repository split: older prompt (no witness), default effort, older Gen file header; witness, if present, read off solution.lean by hand"
+}

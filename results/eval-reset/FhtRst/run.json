@@ -1,0 +1,105 @@
+{
+ "name": "FhtRst",
+ "tag": "eval-reset",
+ "problem_sha256": "0ec9d427dd7cb2a05777ebc2b732afcd7df256a244afeecc0ccfe4ee75796919",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": false,
+ "started_utc": "2026-12-11T20:43:31+00:00",
+ "wall_s": 239.8,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 1.026855,
+ "turns": 25,
+ "duration_ms": 235121,
+ "duration_api_ms": 156875,
+ "usage": {
+  "input_tokens": 30,
+  "cache_creation_input_tokens": 70524,
+  "cache_read_input_tokens": 559815,
+  "output_tokens": 17529,
+  "output_tokens_details": {
+   "thinking_tokens": 8702
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 70524,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 30,
+   "outputTokens": 17529,
+   "cacheReadInputTokens": 559815,
+   "cacheCreationInputTokens": 70524,
+   "webSearchRequests": 0,
+   "costUSD": 1.026855,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 8702,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 70524,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 3,
+  "ToolSearch": 1,
+  "mcp__lean-lsp__lean_run_code": 2,
+  "mcp__lean-lsp__lean_diagnostic_messages": 9,
+  "Edit": 9
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 2,
+ "proof_lines": 83,
+ "witness": {
+  "pc_sel1": 1,
+  "pc_sel6": 1,
+  "pc_sel7": 1,
+  "pc_sel9": 1
+ },
+ "objective": {
+  "card": 4
+ },
+ "versions": {
+  "repo_commit": "d161616e30d8bf7dafae204cfbfced422511f294",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles with no errors and no warnings. It has no `sorry`, and the temporary `#eval` code I used for exploring has been removed.\n\n**Maximal cut set:** `witness` turns on sel1, sel6, sel7 and sel9, so card = 4. All other bits are off.\n- **sel1** (counter condition forced true): the 2-bit counter wraps from 3 to 0 anyway, so nothing changes.\n- **sel6 and sel7**: these selects are never read by the design.\n- **sel9** (top bit of `temp_d` read as 0): `temp_d` is only read when `cnt = 3`. At that point its value only reaches `temp_d` and `comp_d`, and both are overwritten before anyone reads them again.\n\n**Invariant** (used with `validR_of_inv`): the two copies agree on `cnt`, `data_o` and `data_d`, and whenever `cnt \u2260 0` they also agree on `comp_d` and `temp_d`.\n- Reset (active low) sets every register to 0 in both copies, so the invariant holds after any reset cycle (`inv_reset`, used for both cases of `AfterReset.induct'`).\n- `inv_step` shows a released step keeps it, using `bv_decide`.\n- The check follows directly from `data_o` being equal.\n\n**Refuting larger sets:** I first simulated all 16384 assignments with `#eval`. Only subsets of {1, 6, 7, 9} survived, and one trace rules out every other admissible assignment. The trace is: one reset cycle from the all-zero power-up pair, then reset released, with input 128 on cycle 3 and 0 on every other cycle, checked over cycles 1\u20137. Lemma `bad_zero` proves this for an arbitrary `Sel` by unfolding the trace and running `bv_decide`. It shows that any admissible assignment passing the check on that trace has sel0, 2, 3, 4, 5, 8, 11, 12, 13 and 14 all at 0. So any valid admissible assignment has card \u2264 4, which `omega` closes in `witness_max`."
+}

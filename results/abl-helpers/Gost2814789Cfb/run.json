@@ -1,0 +1,122 @@
+{
+ "name": "Gost2814789Cfb",
+ "tag": "abl-helpers",
+ "problem_sha256": "057faa4af48d1d368c828aa36ac7f125d14de0404c8740dc574920d0ff2e6ed8",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": true,
+ "condition": {
+  "helpers": true,
+  "source": false
+ },
+ "started_utc": "2026-12-13T23:35:33+00:00",
+ "wall_s": 3954.6,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 8.5641676,
+ "turns": 79,
+ "duration_ms": 3949526,
+ "duration_api_ms": 1324071,
+ "usage": {
+  "input_tokens": 84,
+  "cache_creation_input_tokens": 531448,
+  "cache_read_input_tokens": 6505538,
+  "output_tokens": 150557,
+  "output_tokens_details": {
+   "thinking_tokens": 107322
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 531448,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 84,
+   "outputTokens": 150557,
+   "cacheReadInputTokens": 6505538,
+   "cacheCreationInputTokens": 531448,
+   "webSearchRequests": 0,
+   "costUSD": 8.5641676,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 107322,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 531448,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 15,
+  "ToolSearch": 1,
+  "Grep": 4,
+  "Glob": 2,
+  "Edit": 35,
+  "mcp__lean-lsp__lean_diagnostic_messages": 20,
+  "mcp__lean-lsp__lean_multi_attempt": 1
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 13,
+ "proof_lines": 559,
+ "witness": {
+  "pc_sel27": 1,
+  "pc_sel_gost89_cfb_ecb_encrypt_2": 1,
+  "pc_sel_gost89_cfb_ecb_encrypt_18": 1,
+  "pc_sel_gost89_cfb_ecb_encrypt_21": 1
+ },
+ "objective": {
+  "card": 4
+ },
+ "versions": {
+  "repo_commit": "dcb4faa1dadba9707993a59a62bd5a43c07844c1",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles with no errors, no warnings and no `sorry`. It defines `witness`, proves `witness_max : miter.IsMax admissible card witness`, and proves `max_cut_set` as `\u27e8witness, witness_max\u27e9`. The only options used are `maxHeartbeats 4000000` and `maxRecDepth 100000`, set per declaration.\n\n**Maximal cut set (4 cuts):** `pc_sel_gost89_cfb_ecb_encrypt_2`, `pc_sel_gost89_cfb_ecb_encrypt_18`, `pc_sel_gost89_cfb_ecb_encrypt_21` and `pc_sel27`. In the original design the ECB \"reset\" signal is the same as its load signal L. That makes the line-34 condition `reset && !load` always false, and the line-38 condition `!reset && !load` equal to `!L`. So:\n- ecb_2 forces the always-false condition false.\n- ecb_18 sits inside that condition, which ecb_2 now bypasses.\n- ecb_21 keeps `!L`, which is the same value.\n- sel27 forces the reset signal to 0, and nothing reads it any more.\n\n**Validity:** `step_norm` shows the muxed step depends on these control selects only through two conditions (`c34`, `c38`). If those equal 0 and `~~~L`, you can zero the group. So the witness has the same step as the all-zero assignment. For that one the invariant is plain equality of corresponding registers (`t = toM s`); `zero_step` proves it is preserved, field by field, with `dsimp` and `bv_decide`.\n\n**Refuting larger sets:**\n- **Short traces (`short_facts`):** 16 traces of 2\u20134 cycles, run with `sel` left symbolic and closed by one `bv_decide`. They force 47 selects to 0 and pin down `c34`/`c38`. I added traces whenever `bv_decide` returned a counterexample; for example, sel9 together with sel10 hid each other until I used values where only one of `in_value`/`ecb_out` had its top bit set.\n- **Long traces:** sel6, sel7, sel8, sel23, sel24, ecb_7 and ecb_23 can only be seen after a full 32-round encryption, and ecb_9/ecb_22 only once ecb_7 is gone. Evaluating 37 cycles with `simp` timed out, so these use one-step lemmas instead. Each lemma says what one step does to the observed fields, with the data left symbolic. The steps are chained through `SafeFrom.step`, with a loop lemma for the 31 rounds. With sbox = 0 each round just swaps n1 and n2.\n  - `e7_zero`: from round number 63, ecb_7 makes the round counter wrap around to 32, so the cut copy finishes and drops `busy` while the original stays busy.\n  - `e9_e22`: once ecb_7 is 0, a short trace refutes ecb_9 and ecb_22.\n  - `e23_zero`: the extra round at round number 0 leaves the halves swapped the other way.\n  - `gam`/`gam_zero`: one trace (finish with a given mode, load, encrypt, finish) shows the outputs agree only if the two gamma values agree. Two instances of it rule out sel6, sel7, sel8, sel23 and sel24.\n- **Bound:** with all of these at 0, the same-node pairs (ecb_18/19, ecb_20/21, sel27/28) plus ecb_2 cap `card` at 4 (`bv_omega`).",
+ "original_verdict": {
+  "accepted": false,
+  "reason": "does not compile",
+  "axioms": null,
+  "bv_decide_native": null,
+  "proof_lines": null,
+  "witness": null,
+  "objective": null,
+  "rejudged_utc": "2026-12-14T02:03:48+00:00",
+  "rejudge_reason": "checker could not import PapercutsLean.Helpers (not built on the run host; check_proof now builds imported modules)"
+ }
+}

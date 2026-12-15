@@ -1,0 +1,154 @@
+{
+ "name": "TestRst",
+ "tag": "abl-helpers",
+ "problem_sha256": "83113e2d55803bca13ec13bbdebf4cfc5142dfbee0cb9fc5167fe33792254509",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": true,
+ "condition": {
+  "helpers": true,
+  "source": false
+ },
+ "started_utc": "2026-12-14T00:14:11+00:00",
+ "wall_s": 769.4,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 5.2881588,
+ "turns": 65,
+ "duration_ms": 764858,
+ "duration_api_ms": 599054,
+ "usage": {
+  "input_tokens": 72,
+  "cache_creation_input_tokens": 366520,
+  "cache_read_input_tokens": 4649454,
+  "output_tokens": 71291,
+  "output_tokens_details": {
+   "thinking_tokens": 44091
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 366520,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 72,
+   "outputTokens": 71291,
+   "cacheReadInputTokens": 4649454,
+   "cacheCreationInputTokens": 366520,
+   "webSearchRequests": 0,
+   "costUSD": 5.2881588,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 44091,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 366520,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 7,
+  "Glob": 1,
+  "ToolSearch": 1,
+  "Edit": 28,
+  "mcp__lean-lsp__lean_diagnostic_messages": 22,
+  "mcp__lean-lsp__lean_goal": 3,
+  "mcp__lean-lsp__lean_multi_attempt": 1,
+  "Grep": 1
+ },
+ "paths_outside_scratch": [
+  "Grep:<scratch-root>/abl-helpers/.claude-config/projects/<path-slug>-lean-cuts-scratch-abl-helpers-TestRst/bff9873c-6ad4-4129-b970-cc6cb3899786/tool-results/toolu_01GyhHhR522YfWXHzrvTbcut.txt",
+  "Read:<scratch-root>/abl-helpers/.claude-config/projects/<path-slug>-lean-cuts-scratch-abl-helpers-TestRst/memory/MEMORY.md"
+ ],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 23,
+ "proof_lines": 306,
+ "witness": {
+  "pc_sel_top_u_dp_2": 1,
+  "pc_sel_top_u_dp_3": 1,
+  "pc_sel_top_u_dp_17": 1,
+  "pc_sel_top_u_dp_dsp_block_16_8_false_inst_0_0": 1,
+  "pc_sel_top_u_mul_u_FPMult_0": 1,
+  "pc_sel_top_u_mul_u_FPMult_3": 1,
+  "pc_sel_top_u_mul_u_FPMult_7": 1,
+  "pc_sel_top_u_mul_u_FPMult_9": 1,
+  "pc_sel_top_u_mul_u_FPMult_10": 1,
+  "pc_sel_top_u_mul_u_FPMult_11": 1,
+  "pc_sel_top_u_mul_u_FPMult_12": 1,
+  "pc_sel_top_u_mul_u_FPMult_13": 1,
+  "pc_sel_top_u_mul_u_FPMult_15": 1,
+  "pc_sel_top_u_mul_u_FPMult_16": 1,
+  "pc_sel_top_u_mul_u_FPMult_17": 1,
+  "pc_sel_top_u_mul_u_FPMult_25": 1,
+  "pc_sel_top_u_mul_u_FPMult_ExecuteModule_5": 1,
+  "pc_sel_top_u_mul_u_FPMult_ExecuteModule_7": 1,
+  "pc_sel_top_u_mul_u_FPMult_NormalizeModule_0": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_0": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_2": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_4": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_6": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_8": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_10": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_12": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_14": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_16": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_18": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_20": 1,
+  "pc_sel_top_u_mul_u_FPMult_RoundModule_6": 1,
+  "pc_sel_top_u_mul_u_FPMult_RoundModule_7": 1
+ },
+ "objective": {
+  "card": 32
+ },
+ "versions": {
+  "repo_commit": "dcb4faa1dadba9707993a59a62bd5a43c07844c1",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles with no errors and no `sorry`. The only warnings are linter notes about unused simp arguments. `witness`, `witness_max` and `max_cut_set` (`exact \u27e8witness, witness_max\u27e9`) are in place, and I didn't add any `set_option`.\n\n**Maximal cut set (32 cuts):**\n- **Never read by the model (11):** `dp_2`, `dp_3`, `dp_17`, `dsp_false_inst_0_0`, `FPMult_0`, `FPMult_10`, `FPMult_12`, `FPMult_15`, `NormalizeModule_0`, `RoundModule_6`, `RoundModule_7`.\n- **Exception-flag bits that never reach the output (18):** `PrepModule_{0,2,\u2026,20}` (one from each of the 11 pairs), `FPMult_7`, `FPMult_16`, `FPMult_3`, `FPMult_17`. These are bits 0\u20134 of `pipe_1`, `pipe_2`, `pipe_3` and `pipe_4`, while `mul_out` only takes bits 5\u201320 of `pipe_4`.\n- **Exponent bit 8 (3):** `FPMult_9`, `FPMult_11`, `FPMult_13`. Only the low 8 bits of the result exponent `NormE \u2212 127` reach the output, so bit 8 never matters.\n- **Rounding bit GRS (3):** `ExecuteModule_5`, `ExecuteModule_7`, `FPMult_25`. Any `pipe_3` value written by its own next-state logic has its two 8-bit mantissa fields equal, so GRS chooses between two identical values.\n\n**Invariant (`Irel`), proved with `Miter.validR_of_inv` and `AfterReset.induct'`:**\n- Every register is equal between the two copies, except:\n  - `pipe_1` and `pipe_4` agree only from bit 5 up;\n  - `pipe_2` agrees on mask `0x17FFF`;\n  - `pipe_3` agrees on mask `0x5FEFFFFFF`.\n- The muxed `pipe_3` has `bits[0..8) = bits[8..16)`.\n\nAfter one step from any power-up pair the invariant already holds (`irel_init`), and every step keeps it (`irel_step`). Each piece goes through `bv_decide` once the equal fields are rewritten and some small concatenation lemmas are applied.\n\n**Refutations:** each lemma starts from one concrete power-up pair, runs a single reset cycle and then short released traces. `bv_decide` takes the per-cycle checks, with the `Sel` bits left symbolic, plus `admissible`, and proves the cut bits are 0.\n- **`t1`:** the true DSP block is loaded at power-up and the check fails on the first cycle. This covers that block's bit-shrinks, the output bit 23 cuts, `inst_2_1` and `mul_2`.\n- **`t4`:** loaded true and false pipelines. This covers `inst_2_0`, `dp_20` and `dp_21`, and then `dp_0` and `dp_18` once `dp_19`, `dp_1` and `false_inst_0_1` are known to be 0.\n- **`t2` and `t3`:** inputs are fed through the false and true pipelines and checked on cycle 5. This covers `dp_1`, `dp_5`\u2013`dp_16`, `dp_19` and the false block's cuts.\n- **`m4`, `m2`, `m1`, `m0`:** `pipe_3`, `pipe_1`, `pipe_0`, and then `a_flopped`/`b_flopped` or the inputs, are loaded with values chosen to expose the GRS and normalisation mux choices, the sign handling and the exponent's top bit. This covers all the remaining multiplier, Execute, Round and sign cuts.\n\nSome cuts can hide each other: for example, `inst_2_0` ignoring the clear hides `dp_19`, `dp_20` and `dp_21`. Where that happens, the lemma takes the earlier results as hypotheses.\n\nThe final bound uses the 66 zero facts, the admissible pairs (each pair adds at most 1) and `toNat \u2264 1` for the remaining bits. `omega` then gives `card \u2264 32`, which equals `card witness`.",
+ "original_verdict": {
+  "accepted": false,
+  "reason": "does not compile",
+  "axioms": null,
+  "bv_decide_native": null,
+  "proof_lines": null,
+  "witness": null,
+  "objective": null,
+  "rejudged_utc": "2026-12-14T02:08:10+00:00",
+  "rejudge_reason": "checker could not import PapercutsLean.Helpers (not built on the run host; check_proof now builds imported modules)"
+ }
+}

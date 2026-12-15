@@ -1,0 +1,94 @@
+{
+ "name": "ScalableArbiterDemoFiltersRst",
+ "tag": "eval-reset",
+ "problem_sha256": "9bed3e08b2d78ff3b12afb358e3b48e6feb5bf27b670a31b9804439d8fc8f27c",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": false,
+ "started_utc": "2026-12-11T21:27:50+00:00",
+ "wall_s": 1566.0,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 1,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 2.4781218,
+ "turns": 16,
+ "duration_ms": 1560884,
+ "duration_api_ms": 825136,
+ "usage": {
+  "input_tokens": 24,
+  "cache_creation_input_tokens": 171359,
+  "cache_read_input_tokens": 743569,
+  "output_tokens": 47922,
+  "output_tokens_details": {
+   "thinking_tokens": 43879
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 171359,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 24,
+   "outputTokens": 47922,
+   "cacheReadInputTokens": 743569,
+   "cacheCreationInputTokens": 171359,
+   "webSearchRequests": 0,
+   "costUSD": 2.4781218,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 43879,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 171359,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 4,
+  "Glob": 1,
+  "ToolSearch": 1,
+  "Edit": 5,
+  "mcp__lean-lsp__lean_diagnostic_messages": 4
+ },
+ "paths_outside_scratch": [],
+ "accepted": false,
+ "reason": "forbidden token `sorry` at line 579",
+ "axioms": null,
+ "bv_decide_native": null,
+ "proof_lines": null,
+ "witness": null,
+ "objective": null,
+ "versions": {
+  "repo_commit": "d161616e30d8bf7dafae204cfbfced422511f294",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "I haven't solved this one: `max_cut_set` still ends in `sorry`. I put `Problem.lean` back exactly as it was, and stopped because I don't think a complete proof fits in the remaining budget.\n\n**The cut set I expect is maximal (not proved):**\n- **Cuts that do nothing.** Many `Sel` fields never appear in any step function. In each of the four sub-modules these are cuts 0\u20139 plus a few others (e.g. `usec_pulser_17..24`, `debouncer_21..28`, `stretcher_20..27`). The admissibility rule allows one cut per pair, so these can all go in.\n- **Cuts with no effect.**\n  - `usec_pulser_15`: the counter increments every cycle anyway.\n  - `*_pulser_25` or `_26`: these only matter when `*_pulser_11` is on.\n  - `*_pulser_11` together with `_26`: this reproduces the original logic.\n- Every other cut that actually appears in the logic changes the outputs and should be invalid.\n\n**Why I stopped:**\n- **The refutations need very long traces.** From reset, every register except `debouncer_in_reg` has a fixed value, so I can't start with a pipeline already loaded. Simulating the golden design, all three outputs stay 0 for about 40,000 cycles. `debouncer_valid` first rises near cycle 40k\u2013120k, and `stretcher_valid` near cycle 600k. So almost every cut in the debouncer, stretcher and pulsers can only be refuted by traces tens or hundreds of thousands of cycles long.\n- **Direct evaluation is too slow.** A 2,000-step run checks quickly with `decide +kernel`. A 20,000-step run needed a raised `maxRecDepth` and then went past the 5-minute tool limit, even with `maxHeartbeats` at 4,000,000.\n- **What a full proof would take.** It would need a symbolic macro-step theory for the golden design: lemmas that jump a 40-cycle usec period at a time, iterated by induction up to about 640k cycles. It would also need step invariants with symbolic selects for each class of invalid cut: \"never reaches 4\", \"counts faster\", \"mismatched loads\". Those refutations must also hold whatever the other unrefuted cuts are set to, which means a large case split. My estimate is that this needs much more than the remaining ~$7.50.\n\nTo finish it, two things would help most: a larger budget, or permission to use a multi-agent workflow to build the long-run theory and the per-class invariants in parallel."
+}

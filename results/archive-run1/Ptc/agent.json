@@ -1,0 +1,121 @@
+{
+ "duration_api_ms": 121798,
+ "stop_reason": "end_turn",
+ "session_id": "b278cfdd-8fda-4d0a-8a75-5993a9584d9d",
+ "total_cost_usd": 0.6365916,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 41350,
+  "cache_read_input_tokens": 172318,
+  "output_tokens": 13564,
+  "output_tokens_details": {
+   "thinking_tokens": 8568
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 41350,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 735,
+    "cache_read_input_tokens": 45491,
+    "cache_creation_input_tokens": 193,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 193
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 13564,
+   "cacheReadInputTokens": 172318,
+   "cacheCreationInputTokens": 41350,
+   "webSearchRequests": 0,
+   "costUSD": 0.6365916,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 8568,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 41350,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 9,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "`Problem.lean` now compiles with no errors, no warnings and no `sorry`. The largest valid cut set is the empty one: `S0` has all 21 select bits at 0, so its card is 0. Every one of the 21 available cuts is unsafe, alone or combined with others.\n\n**Validity of `S0`:** I used `Miter.valid_of_inv` with the invariant \"all six registers are equal in the golden and modified copies\", which is exactly `init`. With every select at 0, the modified next-state functions match the originals. So `S0_step` shows the invariant is preserved and `S0_ok` shows it implies the check. Both are proved by taking apart the states and input, unfolding the definitions, and running `bv_decide`. No stronger invariant was needed, because no cut stays on.\n\n**Ruling out larger sets (`refute`):** Any valid `sel` is fed 13 concrete runs, each starting from a chosen power-up state and holding one input constant:\n- **9 checks at cycle 0** cover the bus outputs:\n  - Different `cyc`/`stb`/`wb_sel_i` combinations, with good and bad address decoding, catch the `wb_err_o` cuts 41\u201346 and the `wb_ack_o` cuts 37\u201340.\n  - Reading address 1, 2 or 3 while that register differs from `rptc_cntr` catches the read-mux cuts 34, 35 and 36.\n- **4 checks at cycle 1** cover `pwm_pad_o`:\n  - Reset while `pwm=1`.\n  - The high-count match firing while `pwm=0`.\n  - The low-count match firing while `pwm=1`.\n  - An idle cycle with no match.\n  These catch cuts 24\u201327, 101, 102, 135 and 136.\n\nAfter unfolding, one `bv_decide` call uses all 13 resulting facts to show every bit is 0, so `sel = S0`. That makes the run set cover all combinations of cuts, not just single ones.\n\n**`max_cut_set`:** `S0` is admissible (checked by `decide`) and valid by `S0_valid`. Any admissible valid `sel'` equals `S0`, so its card is at most 0.",
+ "ttft_ms": 1362,
+ "type": "result",
+ "duration_ms": 127245,
+ "uuid": "2455c55f-85d5-4681-bbe4-84ae415a66c8",
+ "ttft_stream_ms": 881,
+ "time_to_request_ms": 110,
+ "first_content_frame_ms": 882,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-opus-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 13564,
+   "cacheReadInputTokens": 172318,
+   "cacheCreationInputTokens": 41350,
+   "webSearchRequests": 0,
+   "costUSD": 0.6365916,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 8568,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 41350,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2026-12-07T08:27:35.798Z",
+ "written_at": "2026-12-03T22:06:14.883Z"
+}

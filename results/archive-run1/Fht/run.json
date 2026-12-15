@@ -1,0 +1,16 @@
+{
+ "name": "Fht",
+ "tag": "run1",
+ "model": "opus",
+ "status": "finished",
+ "wall_s": 102.4,
+ "cost_usd": 0.4619868,
+ "turns": 9,
+ "accepted": true,
+ "reason": null,
+ "bv_decide_native": 3,
+ "proof_lines": 68,
+ "agent_summary": "to 0 anyway, so this changes nothing.\n- **`pc_sel6` and `pc_sel7`**: these selects don't appear anywhere in the model, so they have no effect.\n- **`pc_sel9`** (drops bit 7 of `temp_d`): this only changes `temp_d`/`comp_d` after a `cnt = 3` cycle. Those values are overwritten before they can reach `data_o`.\n\n**Invariant for validity:** the two copies agree on `data_o`, `cnt` and `data_d`, and whenever `cnt \u2260 0` they also agree on `temp_d` and `comp_d`. It holds at power-up because both copies start in the same state. I proved it is preserved by one step, with separate cases for `cnt = 0` and `cnt \u2260 0`, using `bv_decide`. The output check follows from the `data_o` equality.\n\n**Refuting larger sets:** `valid_forces` shows that any admissible, valid assignment must have the other 10 cuts off (0, 2, 3, 4, 5, 8, 11, 12, 13, 14). It takes four concrete runs with reset held inactive (`reset = 1`) and the shared power-up state shown below. It unfolds each run with `simp` and then uses `bv_decide`, with the select bits left as symbolic variables, to show that no assignment passes all four checks:\n- **A** (`cnt=2`, `comp_d=0x80`, `temp_d=1`, `data_d=2`, checked at cycle 1): rules out 11, 8, 14 and 2.\n- **B** (`cnt=0`, `temp_d=data_d=1`, cycle 1): rules out 3.\n- **C** (`cnt=1`, `comp_d=0x40`, cycle 2): rules out 4, 13 and 0.\n- **D** (`cnt=0`, `data_d=0x80`, cycle 3): rules out 5 and 12.\n\nOnce those 10 cuts are off, `card \u2264 4` follows by `omega`, since each remaining select bit is 0 or 1.",
+ "archive": true,
+ "note": "run before the repository split: older prompt (no witness), default effort, older Gen file header; witness, if present, read off solution.lean by hand"
+}

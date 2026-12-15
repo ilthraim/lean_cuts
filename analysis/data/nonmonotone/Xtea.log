@@ -1,0 +1,178 @@
+Xtea: 176 selects, 42 exclusive pairs, depth 6, built in 0 s
+  pc_sel0: excluded (2 iters, 10.2 s)
+  pc_sel1: excluded (0 iters, 0.6 s)
+  pc_sel10: excluded (2 iters, 15.8 s)
+  pc_sel100: excluded (0 iters, 6.2 s)
+  pc_sel101: excluded (0 iters, 20.8 s)
+  pc_sel102: excluded (0 iters, 12.9 s)
+  pc_sel103: excluded (0 iters, 1.4 s)
+  pc_sel104: excluded (0 iters, 12.9 s)
+  pc_sel105: excluded (0 iters, 3.8 s)
+  pc_sel106: excluded (0 iters, 6.1 s)
+  pc_sel107: excluded (2 iters, 20.2 s)
+  pc_sel108: excluded (0 iters, 7.1 s)
+  pc_sel109: excluded (0 iters, 11.3 s)
+  pc_sel11: excluded (0 iters, 2.5 s)
+  pc_sel110: excluded (0 iters, 15.4 s)
+  pc_sel111: excluded (0 iters, 9.5 s)
+  pc_sel112: excluded (0 iters, 0.6 s)
+  pc_sel113: excluded (0 iters, 26.8 s)
+  pc_sel114: excluded (0 iters, 4.6 s)
+  pc_sel115: excluded (0 iters, 3.2 s)
+  pc_sel116: excluded (0 iters, 7.6 s)
+  pc_sel117: excluded (0 iters, 6.3 s)
+  pc_sel118: excluded (0 iters, 3.4 s)
+  pc_sel119: valid alone
+  pc_sel12: excluded (0 iters, 3.0 s)
+  pc_sel120: valid alone
+  pc_sel121: valid alone
+  pc_sel122: valid alone
+  pc_sel123: valid alone
+  pc_sel124: valid alone
+  pc_sel125: valid alone
+  pc_sel126: valid alone
+  pc_sel127: valid alone
+  pc_sel128: valid alone
+  pc_sel129: valid alone
+  pc_sel13: excluded (0 iters, 0.9 s)
+  pc_sel130: valid alone
+  pc_sel131: valid alone
+  pc_sel132: valid alone
+  pc_sel133: valid alone
+  pc_sel134: valid alone
+  pc_sel135: valid alone
+  pc_sel136: valid alone
+  pc_sel137: valid alone
+  pc_sel138: valid alone
+  pc_sel139: valid alone
+  pc_sel14: valid alone
+  pc_sel140: valid alone
+  pc_sel141: valid alone
+  pc_sel142: valid alone
+  pc_sel143: valid alone
+  pc_sel144: valid alone
+  pc_sel145: valid alone
+  pc_sel146: valid alone
+  pc_sel147: valid alone
+  pc_sel148: excluded (0 iters, 7.9 s)
+  pc_sel149: excluded (0 iters, 1.8 s)
+  pc_sel15: excluded (2 iters, 8.4 s)
+  pc_sel150: excluded (0 iters, 3.2 s)
+  pc_sel151: excluded (0 iters, 5.1 s)
+  pc_sel152: excluded (0 iters, 2.2 s)
+  pc_sel153: excluded (0 iters, 0.5 s)
+  pc_sel154: excluded (0 iters, 1.7 s)
+  pc_sel155: excluded (0 iters, 1.9 s)
+  pc_sel156: excluded (0 iters, 6.0 s)
+  pc_sel157: excluded (0 iters, 7.3 s)
+  pc_sel158: excluded (0 iters, 3.7 s)
+  pc_sel159: excluded (0 iters, 3.3 s)
+  pc_sel16: excluded (0 iters, 1.4 s)
+  pc_sel160: excluded (0 iters, 1.9 s)
+  pc_sel161: excluded (0 iters, 5.7 s)
+  pc_sel162: excluded (0 iters, 5.0 s)
+  pc_sel163: excluded (0 iters, 11.3 s)
+  pc_sel164: excluded (0 iters, 6.7 s)
+  pc_sel165: excluded (0 iters, 3.7 s)
+  pc_sel166: excluded (0 iters, 10.2 s)
+  pc_sel167: excluded (0 iters, 3.1 s)
+  pc_sel168: excluded (0 iters, 0.5 s)
+  pc_sel169: excluded (0 iters, 0.4 s)
+  pc_sel17: excluded (0 iters, 0.8 s)
+  pc_sel170: excluded (0 iters, 3.4 s)
+  pc_sel171: excluded (0 iters, 2.2 s)
+  pc_sel172: excluded (0 iters, 2.3 s)
+  pc_sel173: excluded (0 iters, 0.2 s)
+  pc_sel174: valid alone
+  pc_sel175: valid alone
+  pc_sel18: excluded (0 iters, 1.6 s)
+  pc_sel19: excluded (0 iters, 0.4 s)
+  pc_sel2: valid alone
+  pc_sel20: excluded (2 iters, 11.4 s)
+  pc_sel21: excluded (0 iters, 2.0 s)
+  pc_sel22: excluded (0 iters, 1.7 s)
+  pc_sel23: excluded (0 iters, 1.1 s)
+  pc_sel24: excluded (0 iters, 1.1 s)
+  pc_sel25: excluded (2 iters, 10.7 s)
+  pc_sel26: excluded (0 iters, 1.8 s)
+  pc_sel27: excluded (0 iters, 4.0 s)
+  pc_sel28: excluded (0 iters, 2.3 s)
+  pc_sel29: excluded (0 iters, 0.2 s)
+  pc_sel3: valid alone
+  pc_sel30: excluded (0 iters, 0.9 s)
+  pc_sel31: excluded (0 iters, 1.1 s)
+  pc_sel32: excluded (0 iters, 2.0 s)
+  pc_sel33: excluded (0 iters, 0.4 s)
+  pc_sel34: excluded (0 iters, 0.9 s)
+  pc_sel35: excluded (0 iters, 0.1 s)
+  pc_sel36: excluded (0 iters, 0.7 s)
+  pc_sel37: excluded (0 iters, 0.5 s)
+  pc_sel38: excluded (0 iters, 0.7 s)
+  pc_sel39: excluded (0 iters, 2.8 s)
+  pc_sel4: valid alone
+  pc_sel40: excluded (0 iters, 5.7 s)
+  pc_sel41: excluded (0 iters, 0.8 s)
+  pc_sel42: excluded (0 iters, 3.0 s)
+  pc_sel43: excluded (0 iters, 0.7 s)
+  pc_sel44: excluded (0 iters, 0.3 s)
+  pc_sel45: excluded (0 iters, 1.9 s)
+  pc_sel46: excluded (0 iters, 1.7 s)
+  pc_sel47: excluded (0 iters, 0.6 s)
+  pc_sel48: excluded (0 iters, 0.1 s)
+  pc_sel49: excluded (0 iters, 0.7 s)
+  pc_sel5: valid alone
+  pc_sel50: valid alone
+  pc_sel51: valid alone
+  pc_sel52: valid alone
+  pc_sel53: valid alone
+  pc_sel54: excluded (0 iters, 10.4 s)
+  pc_sel55: excluded (0 iters, 12.0 s)
+  pc_sel56: excluded (0 iters, 4.7 s)
+  pc_sel57: excluded (0 iters, 5.7 s)
+  pc_sel58: valid alone
+  pc_sel59: valid alone
+  pc_sel6: excluded (0 iters, 3.8 s)
+  pc_sel60: valid alone
+  pc_sel61: valid alone
+  pc_sel62: excluded (0 iters, 5.7 s)
+  pc_sel63: excluded (0 iters, 9.9 s)
+  pc_sel64: excluded (0 iters, 5.2 s)
+  pc_sel65: excluded (0 iters, 2.6 s)
+  pc_sel66: valid alone
+  pc_sel67: valid alone
+  pc_sel68: valid alone
+  pc_sel69: valid alone
+  pc_sel7: excluded (0 iters, 2.5 s)
+  pc_sel70: valid alone
+  pc_sel71: valid alone
+  pc_sel72: valid alone
+  pc_sel73: valid alone
+  pc_sel74: valid alone
+  pc_sel75: valid alone
+  pc_sel76: valid alone
+  pc_sel77: valid alone
+  pc_sel78: valid alone
+  pc_sel79: valid alone
+  pc_sel8: excluded (0 iters, 4.1 s)
+  pc_sel80: valid alone
+  pc_sel81: valid alone
+  pc_sel82: valid alone
+  pc_sel83: valid alone
+  pc_sel84: valid alone
+  pc_sel85: valid alone
+  pc_sel86: valid alone
+  pc_sel87: valid alone
+  pc_sel88: valid alone
+  pc_sel89: valid alone
+  pc_sel9: excluded (0 iters, 2.1 s)
+  pc_sel90: valid alone
+  pc_sel91: valid alone
+  pc_sel92: valid alone
+  pc_sel93: valid alone
+  pc_sel94: valid alone
+  pc_sel95: excluded (0 iters, 5.3 s)
+  pc_sel96: excluded (0 iters, 1.0 s)
+  pc_sel97: excluded (0 iters, 1.2 s)
+  pc_sel98: excluded (0 iters, 0.7 s)
+  pc_sel99: excluded (0 iters, 6.0 s)
+Xtea: {'excluded': 103, 'valid alone': 73}; 115 traces; 4641 s

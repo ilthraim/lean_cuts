@@ -1,0 +1,114 @@
+{
+ "pc_sel0": {
+  "module": "ca_prng",
+  "muxed_select": "pc_sel0",
+  "type": "if(keep-false)",
+  "line": 18,
+  "golden": "golden/ca_prng.sv",
+  "muxed": "muxed/ca_prng_muxed.sv"
+ },
+ "pc_sel1": {
+  "module": "ca_prng",
+  "muxed_select": "pc_sel1",
+  "type": "if(keep-true)",
+  "line": 18,
+  "golden": "golden/ca_prng.sv",
+  "muxed": "muxed/ca_prng_muxed.sv"
+ },
+ "pc_sel2": {
+  "module": "ca_prng",
+  "muxed_select": "pc_sel2",
+  "type": "if(keep-false)",
+  "line": 23,
+  "golden": "golden/ca_prng.sv",
+  "muxed": "muxed/ca_prng_muxed.sv"
+ },
+ "pc_sel3": {
+  "module": "ca_prng",
+  "muxed_select": "pc_sel3",
+  "type": "if(keep-true)",
+  "line": 23,
+  "golden": "golden/ca_prng.sv",
+  "muxed": "muxed/ca_prng_muxed.sv"
+ },
+ "pc_sel4": {
+  "module": "ca_prng",
+  "muxed_select": "pc_sel4",
+  "type": "if(keep-false)",
+  "line": 26,
+  "golden": "golden/ca_prng.sv",
+  "muxed": "muxed/ca_prng_muxed.sv"
+ },
+ "pc_sel5": {
+  "module": "ca_prng",
+  "muxed_select": "pc_sel5",
+  "type": "if(keep-true)",
+  "line": 26,
+  "golden": "golden/ca_prng.sv",
+  "muxed": "muxed/ca_prng_muxed.sv"
+ },
+ "pc_sel6": {
+  "module": "ca_prng",
+  "muxed_select": "pc_sel6",
+  "type": "if(keep-false)",
+  "line": 864,
+  "golden": "golden/ca_prng.sv",
+  "muxed": "muxed/ca_prng_muxed.sv"
+ },
+ "pc_sel7": {
+  "module": "ca_prng",
+  "muxed_select": "pc_sel7",
+  "type": "if(keep-true)",
+  "line": 864,
+  "golden": "golden/ca_prng.sv",
+  "muxed": "muxed/ca_prng_muxed.sv"
+ },
+ "pc_sel8": {
+  "module": "ca_prng",
+  "muxed_select": "pc_sel8",
+  "type": "if(keep-false)",
+  "line": 870,
+  "golden": "golden/ca_prng.sv",
+  "muxed": "muxed/ca_prng_muxed.sv"
+ },
+ "pc_sel9": {
+  "module": "ca_prng",
+  "muxed_select": "pc_sel9",
+  "type": "if(keep-true)",
+  "line": 870,
+  "golden": "golden/ca_prng.sv",
+  "muxed": "muxed/ca_prng_muxed.sv"
+ },
+ "pc_sel10": {
+  "module": "ca_prng",
+  "muxed_select": "pc_sel10",
+  "type": "bitshrink",
+  "line": 11,
+  "golden": "golden/ca_prng.sv",
+  "muxed": "muxed/ca_prng_muxed.sv"
+ },
+ "pc_sel12": {
+  "module": "ca_prng",
+  "muxed_select": "pc_sel12",
+  "type": "bitshrink",
+  "line": 14,
+  "golden": "golden/ca_prng.sv",
+  "muxed": "muxed/ca_prng_muxed.sv"
+ },
+ "pc_sel14": {
+  "module": "ca_prng",
+  "muxed_select": "pc_sel14",
+  "type": "binop(lor,keep-left)",
+  "line": 870,
+  "golden": "golden/ca_prng.sv",
+  "muxed": "muxed/ca_prng_muxed.sv"
+ },
+ "pc_sel15": {
+  "module": "ca_prng",
+  "muxed_select": "pc_sel15",
+  "type": "binop(lor,keep-right)",
+  "line": 870,
+  "golden": "golden/ca_prng.sv",
+  "muxed": "muxed/ca_prng_muxed.sv"
+ }
+}

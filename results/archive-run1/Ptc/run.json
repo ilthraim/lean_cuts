@@ -1,0 +1,16 @@
+{
+ "name": "Ptc",
+ "tag": "run1",
+ "model": "opus",
+ "status": "finished",
+ "wall_s": 128.9,
+ "cost_usd": 0.6365916,
+ "turns": 9,
+ "accepted": true,
+ "reason": null,
+ "bv_decide_native": 7,
+ "proof_lines": 78,
+ "agent_summary": "d_of_inv` with the invariant \"all six registers are equal in the golden and modified copies\", which is exactly `init`. With every select at 0, the modified next-state functions match the originals. So `S0_step` shows the invariant is preserved and `S0_ok` shows it implies the check. Both are proved by taking apart the states and input, unfolding the definitions, and running `bv_decide`. No stronger invariant was needed, because no cut stays on.\n\n**Ruling out larger sets (`refute`):** Any valid `sel` is fed 13 concrete runs, each starting from a chosen power-up state and holding one input constant:\n- **9 checks at cycle 0** cover the bus outputs:\n  - Different `cyc`/`stb`/`wb_sel_i` combinations, with good and bad address decoding, catch the `wb_err_o` cuts 41\u201346 and the `wb_ack_o` cuts 37\u201340.\n  - Reading address 1, 2 or 3 while that register differs from `rptc_cntr` catches the read-mux cuts 34, 35 and 36.\n- **4 checks at cycle 1** cover `pwm_pad_o`:\n  - Reset while `pwm=1`.\n  - The high-count match firing while `pwm=0`.\n  - The low-count match firing while `pwm=1`.\n  - An idle cycle with no match.\n  These catch cuts 24\u201327, 101, 102, 135 and 136.\n\nAfter unfolding, one `bv_decide` call uses all 13 resulting facts to show every bit is 0, so `sel = S0`. That makes the run set cover all combinations of cuts, not just single ones.\n\n**`max_cut_set`:** `S0` is admissible (checked by `decide`) and valid by `S0_valid`. Any admissible valid `sel'` equals `S0`, so its card is at most 0.",
+ "archive": true,
+ "note": "run before the repository split: older prompt (no witness), default effort, older Gen file header; witness, if present, read off solution.lean by hand"
+}

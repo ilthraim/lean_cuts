@@ -1,0 +1,110 @@
+{
+ "name": "CaPrng",
+ "tag": "model-gemini-4-carbon",
+ "problem_sha256": "1fd72fd29730de46c0a93c10d22d2a0f560cc4a818cf24217636fd012f08e7c1",
+ "model_requested": "gemini-4-carbon",
+ "effort": "default",
+ "models_used": [
+  "gemini-4-carbon"
+ ],
+ "budget_usd": 10.0,
+ "max_turns": 100,
+ "timeout_s": 1800,
+ "isolate_config": true,
+ "auto_memory": false,
+ "condition": {
+  "helpers": false,
+  "source": false,
+  "persist": false
+ },
+ "started_utc": "2026-12-14T23:35:25+00:00",
+ "wall_s": 1518.2,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 1,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 4.4509457999999995,
+ "turns": 26,
+ "duration_ms": 1514969,
+ "duration_api_ms": 1472688,
+ "usage": {
+  "input_tokens": 1901748,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1200598,
+  "output_tokens": 52739,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "gemini-4-carbon": {
+   "inputTokens": 1901748,
+   "outputTokens": 52739,
+   "cacheReadInputTokens": 1200598,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 4.4509457999999995,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 32000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "gemini-4-carbon",
+   "provider": "firstParty",
+   "costBasis": "unknown"
+  }
+ },
+ "tool_calls": {
+  "Read": 4,
+  "ToolSearch": 2,
+  "mcp__lean-lsp__lean_run_code": 7,
+  "mcp__lean-lsp__lean_diagnostic_messages": 5,
+  "Edit": 4,
+  "mcp__lean-lsp__lean_multi_attempt": 1,
+  "mcp__lean-lsp__lean_verify": 2
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 1,
+ "proof_lines": 294,
+ "witness": {},
+ "objective": {
+  "card": 0
+ },
+ "solution_scrubbed": false,
+ "versions": {
+  "repo_commit": "59aa2d0602fc16c18d6a31ab14a90aea72b49842",
+  "repo_dirty": true,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` compiles with no errors and no `sorry`.\n\n### Summary\n\n- **Maximal cut set (`witness`)**: The empty cut set (`card witness = 0`), with all 14 select bits (`pc_sel0` through `pc_sel10`, `pc_sel12`, `pc_sel14`, `pc_sel15`) set to `0#1`. Every candidate cut alters observable behavior of `ca_state_reg`.\n- **Validity invariant (`witness_valid`)**: Proved via `Miter.valid_of_inv` using `init` (`g.ca_state_reg = m.ca_state_reg \u2227 g.update_rule_reg = m.update_rule_reg`) as the inductive invariant. With all select bits set to `0#1`, the reset, write-enable, and data muxes in `mod` simplify to match `orig` identically without expanding the 32 cellular-automaton rule lookup windows, and `check` holds by 32-bit bitvector reconstruction (`c.extractLsb' 31 1 ++ c.extractLsb' 0 31 = c`).\n- **Refutation of larger sets (`sel_eq_witness` / `witness_max`)**: Factored `mod.ca_state_reg.next` via `mod_next_eq` so the 32-cell lookup (`mod_tmp`) is evaluated concretely by kernel reduction, then forced every admissible valid assignment `s` to equal `witness` in dependency order using 0-, 1-, and 2-cycle counterexample traces:\n  - **Cycle 0**: `pc_sel10` (masks bit 31 in `check` from `ca_state_reg = 0x80000000#32`).\n  - **Cycle 1**: `pc_sel1` and `pc_sel0` (reset control on `reset_n = 1#1` and `reset_n = 0#1`), `pc_sel4` and `pc_sel5` (top-level `ca_state_we` gate), `pc_sel8` and `pc_sel9` (`ca_state_we` force-off/force-on), `pc_sel14` and `pc_sel15` (`load_init_pattern ||| next_pattern` branches), `pc_sel6` and `pc_sel7` (`load_init_pattern` data mux), and `pc_sel12` (rule bit 7 shrink from `ca_state_reg = 0xFFFFFFFF#32, update_rule_reg = 0x80#8`).\n  - **Cycle 2**: `pc_sel2` and `pc_sel3` (`load_update_rule` mux in `update_rule_reg`, observed one cycle later after `next_pattern = 1#1`)."
+}

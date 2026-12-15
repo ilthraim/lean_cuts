@@ -1,0 +1,107 @@
+{
+ "name": "Diffeq2",
+ "tag": "model-haiku",
+ "problem_sha256": "6e48fa7cae46b95e3147bfe5421e41f047df2457ba828dcf85977044cf035f84",
+ "model_requested": "haiku",
+ "effort": "default",
+ "models_used": [
+  "claude-haiku-5-5"
+ ],
+ "budget_usd": 10.0,
+ "max_turns": 100,
+ "timeout_s": 1800,
+ "isolate_config": true,
+ "auto_memory": false,
+ "condition": {
+  "helpers": false,
+  "source": false,
+  "persist": false
+ },
+ "started_utc": "2026-12-14T21:08:59+00:00",
+ "wall_s": 148.9,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 0.029886159999999995,
+ "turns": 17,
+ "duration_ms": 144944,
+ "duration_api_ms": 136164,
+ "usage": {
+  "input_tokens": 20,
+  "cache_creation_input_tokens": 45023,
+  "cache_read_input_tokens": 465956,
+  "output_tokens": 32440,
+  "output_tokens_details": {
+   "thinking_tokens": 25821
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 45023,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 20,
+   "outputTokens": 32440,
+   "cacheReadInputTokens": 465956,
+   "cacheCreationInputTokens": 45023,
+   "webSearchRequests": 0,
+   "costUSD": 0.029886159999999995,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 25821,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 45023,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 2,
+  "Edit": 9,
+  "mcp__lean-lsp__lean_diagnostic_messages": 3,
+  "mcp__lean-lsp__lean_verify": 2
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 0,
+ "proof_lines": 71,
+ "witness": {},
+ "objective": {
+  "card": 0
+ },
+ "solution_scrubbed": false,
+ "versions": {
+  "repo_commit": "59aa2d0602fc16c18d6a31ab14a90aea72b49842",
+  "repo_dirty": true,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "The file compiles with no errors, no warnings and no `sorry`. `lean_verify` reports only `propext`, `Classical.choice` and `Quot.sound`. `bv_decide` is used in one helper, `hcat`, and it introduces no extra axiom.\n\n**Maximal cut set:** `witness` is all five select bits 0, so `card witness = 0`. No cut can be turned on at all. Every single cut breaks validity from power-up, and the check (which compares all three registers) catches each one within one step.\n\n**Invariant:** `Inv s t := s.xport = t.xport \u2227 s.yport = t.yport \u2227 s.uport = t.uport`. With every select at 0 the muxed step reduces to the golden step, so the invariant is preserved and implies the check. This is proved with `Miter.valid_of_inv`.\n\n**Refutations (one step from equal power-up states, n = 1):**\n- `pc_sel1 = 1`: the reset mux is forced, so `x` becomes 0 while the golden `x` stays 1 (input `aport = 0`, `reset = 0`).\n- `pc_sel0 = 1` (with `pc_sel1 = 0`): reset is ignored, so `x` stays 1 while the golden `x` resets to 0.\n- `pc_sel3 = 1` (with `pc_sel1 = 0`): the update is forced, so `x` becomes 1 while the golden `x` holds at 0 (`aport = 0`, `dxport = 1`).\n- `pc_sel2 = 1` (with `pc_sel3 = 0`): the update is blocked, so `x` holds at 0 while the golden `x` becomes 1 (`aport = 1`, `dxport = 1`).\n- `pc_sel4 = 1`: the top bit of `temp` is cleared. With `uport = 2^31` and `dxport = 1` the golden `y` becomes `2^31` and the muxed `y` becomes 0.\n\nThe admissibility hypotheses are used only to pick which refutation applies in each case. The `Sel` fields are single bits (`pc_sel4` is a one-bit flag, not an amount), so there are no amounts to choose.\n\n**Names:** `def witness : Sel := \u27e80#1, 0#1, 0#1, 0#1, 0#1\u27e9`, `theorem witness_max : miter.IsMax admissible card witness`, and `max_cut_set := \u27e8witness, witness_max\u27e9`. The helper lemmas are `bit1_cases`, `valid_one`, `no_sel0`, `no_sel1`, `no_sel2`, `no_sel3`, `no_sel4`."
+}

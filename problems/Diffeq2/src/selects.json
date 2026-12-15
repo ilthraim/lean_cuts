@@ -1,0 +1,42 @@
+{
+ "pc_sel0": {
+  "module": "diffeq_f_systemC",
+  "muxed_select": "pc_sel0",
+  "type": "if(keep-false)",
+  "line": 13,
+  "golden": "golden/diffeq_f_systemC.sv",
+  "muxed": "muxed/diffeq_f_systemC_muxed.sv"
+ },
+ "pc_sel1": {
+  "module": "diffeq_f_systemC",
+  "muxed_select": "pc_sel1",
+  "type": "if(keep-true)",
+  "line": 13,
+  "golden": "golden/diffeq_f_systemC.sv",
+  "muxed": "muxed/diffeq_f_systemC_muxed.sv"
+ },
+ "pc_sel2": {
+  "module": "diffeq_f_systemC",
+  "muxed_select": "pc_sel2",
+  "type": "if(keep-false)",
+  "line": 18,
+  "golden": "golden/diffeq_f_systemC.sv",
+  "muxed": "muxed/diffeq_f_systemC_muxed.sv"
+ },
+ "pc_sel3": {
+  "module": "diffeq_f_systemC",
+  "muxed_select": "pc_sel3",
+  "type": "if(keep-true)",
+  "line": 18,
+  "golden": "golden/diffeq_f_systemC.sv",
+  "muxed": "muxed/diffeq_f_systemC_muxed.sv"
+ },
+ "pc_sel4": {
+  "module": "diffeq_f_systemC",
+  "muxed_select": "pc_sel4",
+  "type": "bitshrink",
+  "line": 10,
+  "golden": "golden/diffeq_f_systemC.sv",
+  "muxed": "muxed/diffeq_f_systemC_muxed.sv"
+ }
+}

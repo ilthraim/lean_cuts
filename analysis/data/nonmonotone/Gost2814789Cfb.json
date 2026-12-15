@@ -1,0 +1,447 @@
+{
+ "name": "Gost2814789Cfb",
+ "depth": 6,
+ "counts": {
+  "excluded": 50,
+  "undecided": 1,
+  "valid alone": 9,
+  "rescued": 3
+ },
+ "cuts": [
+  {
+   "cut": "pc_sel0",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.3,
+   "desc": "gost89_cfb cut 0: if(keep-false), line 31"
+  },
+  {
+   "cut": "pc_sel1",
+   "outcome": "excluded",
+   "iters": 2,
+   "s": 1.7,
+   "desc": "gost89_cfb cut 1: if(keep-true), line 31"
+  },
+  {
+   "cut": "pc_sel10",
+   "outcome": "excluded",
+   "iters": 1,
+   "s": 2.6,
+   "desc": "gost89_cfb cut 10: bitshrink, line 14"
+  },
+  {
+   "cut": "pc_sel11",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.7,
+   "desc": "gost89_cfb cut 11: binop(land,keep-left), line 18"
+  },
+  {
+   "cut": "pc_sel12",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.0,
+   "desc": "gost89_cfb cut 12: binop(land,keep-right), line 18"
+  },
+  {
+   "cut": "pc_sel13",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.7,
+   "desc": "gost89_cfb cut 13: binop(land,keep-left), line 31"
+  },
+  {
+   "cut": "pc_sel14",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "gost89_cfb cut 14: binop(land,keep-right), line 31"
+  },
+  {
+   "cut": "pc_sel15",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "gost89_cfb cut 15: binop(and,keep-left), line 35"
+  },
+  {
+   "cut": "pc_sel16",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "gost89_cfb cut 16: binop(and,keep-right), line 35"
+  },
+  {
+   "cut": "pc_sel17",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.2,
+   "desc": "gost89_cfb cut 17: binop(land,keep-left), line 39"
+  },
+  {
+   "cut": "pc_sel18",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.7,
+   "desc": "gost89_cfb cut 18: binop(land,keep-right), line 39"
+  },
+  {
+   "cut": "pc_sel19",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "gost89_cfb cut 19: binop(land,keep-left), line 39"
+  },
+  {
+   "cut": "pc_sel2",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "gost89_cfb cut 2: if(keep-false), line 35"
+  },
+  {
+   "cut": "pc_sel20",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "gost89_cfb cut 20: binop(land,keep-right), line 39"
+  },
+  {
+   "cut": "pc_sel21",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.5,
+   "desc": "gost89_cfb cut 21: binop(land,keep-left), line 39"
+  },
+  {
+   "cut": "pc_sel22",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.3,
+   "desc": "gost89_cfb cut 22: binop(land,keep-right), line 39"
+  },
+  {
+   "cut": "pc_sel23",
+   "outcome": "undecided",
+   "why": "verifier: unknown after 300 s",
+   "s": 300.0,
+   "desc": "gost89_cfb cut 23: binop(xor,keep-left), line 44"
+  },
+  {
+   "cut": "pc_sel24",
+   "outcome": "valid alone",
+   "desc": "gost89_cfb cut 24: binop(xor,keep-right), line 44"
+  },
+  {
+   "cut": "pc_sel25",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.9,
+   "desc": "gost89_cfb cut 25: binop(xor,keep-left), line 46"
+  },
+  {
+   "cut": "pc_sel26",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "gost89_cfb cut 26: binop(xor,keep-right), line 46"
+  },
+  {
+   "cut": "pc_sel27",
+   "outcome": "valid alone",
+   "desc": "gost89_cfb cut 27: force-const(0), line 15"
+  },
+  {
+   "cut": "pc_sel28",
+   "outcome": "rescued",
+   "rescue": [
+    "pc_sel_gost89_cfb_ecb_encrypt_2",
+    "pc_sel_gost89_cfb_ecb_encrypt_21"
+   ],
+   "iters": 1,
+   "s": 279.7,
+   "desc": "gost89_cfb cut 28: force-const(1), line 15"
+  },
+  {
+   "cut": "pc_sel29",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.5,
+   "desc": "gost89_cfb cut 29: force-const(0), line 16"
+  },
+  {
+   "cut": "pc_sel3",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.3,
+   "desc": "gost89_cfb cut 3: if(keep-true), line 35"
+  },
+  {
+   "cut": "pc_sel30",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.4,
+   "desc": "gost89_cfb cut 30: force-const(1), line 16"
+  },
+  {
+   "cut": "pc_sel31",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.2,
+   "desc": "gost89_cfb cut 31: force-const(0), line 17"
+  },
+  {
+   "cut": "pc_sel32",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.2,
+   "desc": "gost89_cfb cut 32: force-const(1), line 17"
+  },
+  {
+   "cut": "pc_sel4",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "gost89_cfb cut 4: if(keep-false), line 39"
+  },
+  {
+   "cut": "pc_sel5",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "gost89_cfb cut 5: if(keep-true), line 39"
+  },
+  {
+   "cut": "pc_sel6",
+   "outcome": "valid alone",
+   "desc": "gost89_cfb cut 6: if(keep-false), line 40"
+  },
+  {
+   "cut": "pc_sel7",
+   "outcome": "valid alone",
+   "desc": "gost89_cfb cut 7: if(keep-true), line 40"
+  },
+  {
+   "cut": "pc_sel8",
+   "outcome": "valid alone",
+   "desc": "gost89_cfb cut 8: bitshrink, line 12"
+  },
+  {
+   "cut": "pc_sel9",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.9,
+   "desc": "gost89_cfb cut 9: bitshrink, line 13"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_0",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.7,
+   "desc": "gost89_cfb_ecb_encrypt cut 0: if(keep-false), line 28"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_1",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.1,
+   "desc": "gost89_cfb_ecb_encrypt cut 1: if(keep-true), line 28"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_10",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "gost89_cfb_ecb_encrypt cut 10: if(keep-false), line 46"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_11",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.0,
+   "desc": "gost89_cfb_ecb_encrypt cut 11: if(keep-true), line 46"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_12",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.3,
+   "desc": "gost89_cfb_ecb_encrypt cut 12: bitshrink, line 12"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_13",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.3,
+   "desc": "gost89_cfb_ecb_encrypt cut 13: bitshrink, line 13"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_14",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.5,
+   "desc": "gost89_cfb_ecb_encrypt cut 14: bitshrink, line 14"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_15",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "gost89_cfb_ecb_encrypt cut 15: bitshrink, line 15"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_16",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.8,
+   "desc": "gost89_cfb_ecb_encrypt cut 16: bitshrink, line 16"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_17",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.6,
+   "desc": "gost89_cfb_ecb_encrypt cut 17: bitshrink, line 17"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_18",
+   "outcome": "rescued",
+   "rescue": [
+    "pc_sel27",
+    "pc_sel_gost89_cfb_ecb_encrypt_2",
+    "pc_sel_gost89_cfb_ecb_encrypt_21"
+   ],
+   "proved": true,
+   "s": 1.9,
+   "desc": "gost89_cfb_ecb_encrypt cut 18: binop(land,keep-left), line 34"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_19",
+   "outcome": "rescued",
+   "rescue": [
+    "pc_sel_gost89_cfb_ecb_encrypt_2"
+   ],
+   "iters": 0,
+   "s": 298.1,
+   "desc": "gost89_cfb_ecb_encrypt cut 19: binop(land,keep-right), line 34"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_2",
+   "outcome": "valid alone",
+   "desc": "gost89_cfb_ecb_encrypt cut 2: if(keep-false), line 34"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_20",
+   "outcome": "valid alone",
+   "desc": "gost89_cfb_ecb_encrypt cut 20: binop(land,keep-left), line 38"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_21",
+   "outcome": "valid alone",
+   "desc": "gost89_cfb_ecb_encrypt cut 21: binop(land,keep-right), line 38"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_22",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.6,
+   "desc": "gost89_cfb_ecb_encrypt cut 22: binop(land,keep-left), line 42"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_23",
+   "outcome": "valid alone",
+   "desc": "gost89_cfb_ecb_encrypt cut 23: binop(land,keep-right), line 42"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_3",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.1,
+   "desc": "gost89_cfb_ecb_encrypt cut 3: if(keep-true), line 34"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_4",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "gost89_cfb_ecb_encrypt cut 4: if(keep-false), line 38"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_5",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.7,
+   "desc": "gost89_cfb_ecb_encrypt cut 5: if(keep-true), line 38"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_6",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.8,
+   "desc": "gost89_cfb_ecb_encrypt cut 6: if(keep-false), line 39"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_7",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.3,
+   "desc": "gost89_cfb_ecb_encrypt cut 7: if(keep-true), line 39"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_8",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "gost89_cfb_ecb_encrypt cut 8: if(keep-false), line 42"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_9",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.9,
+   "desc": "gost89_cfb_ecb_encrypt cut 9: if(keep-true), line 42"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_rnd_0",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.4,
+   "desc": "gost89_cfb_ecb_encrypt_rnd cut 0: bitshrink, line 11"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_rnd_1",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "gost89_cfb_ecb_encrypt_rnd cut 1: bitshrink, line 12"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_rnd_2",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "gost89_cfb_ecb_encrypt_rnd cut 2: binop(xor,keep-left), line 54"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_rnd_3",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "gost89_cfb_ecb_encrypt_rnd cut 3: binop(xor,keep-right), line 54"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_rnd_4",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.5,
+   "desc": "gost89_cfb_ecb_encrypt_rnd cut 4: binop(xor,keep-left), line 55"
+  },
+  {
+   "cut": "pc_sel_gost89_cfb_ecb_encrypt_rnd_5",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "gost89_cfb_ecb_encrypt_rnd cut 5: binop(xor,keep-right), line 55"
+  }
+ ]
+}

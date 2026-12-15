@@ -1,0 +1,109 @@
+{
+ "name": "FhtAmt",
+ "tag": "eval-amount",
+ "problem_sha256": "faf99bd41fd0b65db20067aa49a7e77629648686ebf32dbf5b17525ca8727c26",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": true,
+ "condition": {
+  "helpers": false,
+  "source": false
+ },
+ "started_utc": "2026-12-13T20:31:13+00:00",
+ "wall_s": 115.7,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 0.8386382,
+ "turns": 9,
+ "duration_ms": 110188,
+ "duration_api_ms": 102668,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 72928,
+  "cache_read_input_tokens": 106471,
+  "output_tokens": 11694,
+  "output_tokens_details": {
+   "thinking_tokens": 7555
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 72928,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 11694,
+   "cacheReadInputTokens": 106471,
+   "cacheCreationInputTokens": 72928,
+   "webSearchRequests": 0,
+   "costUSD": 0.8386382,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 7555,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 72928,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 2,
+  "ToolSearch": 1,
+  "Edit": 3,
+  "mcp__lean-lsp__lean_diagnostic_messages": 2
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 2,
+ "proof_lines": 62,
+ "witness": {
+  "pc_sel1": 1,
+  "pc_sel6": 7,
+  "pc_sel7": 7,
+  "pc_sel9": 7
+ },
+ "objective": {
+  "cuts": 4,
+  "bits": 21
+ },
+ "versions": {
+  "repo_commit": "2dc00466cd05a537f1de3bb4b4f2c2b278e081a3",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles with no errors and no warnings. It defines `witness`, `witness_max` and `max_cut_set`, and uses no `sorry`.\n\n**Cut set proved maximal:** `pc_sel1 = 1` plus amounts `pc_sel6 = 7`, `pc_sel7 = 7` and `pc_sel9 = 7`. That is 4 cuts and 21 bits removed; every other field is 0.\n- `pc_sel1` forces the counter to increment, which is harmless because the 2-bit counter wraps from 3 to 0 anyway.\n- `pc_sel6` and `pc_sel7` never appear in the modified design, so the full amount is free.\n- `pc_sel9` masks reads of `temp_d`. That register is dead: it is only read when `cnt = 3`, and the next cycle (`cnt = 0`) always overwrites what it feeds.\n\n**Invariant (`Miter.valid_of_inv`):** `data_o`, `cnt` and `data_d` are equal in both copies, and `comp_d` is equal whenever `cnt` is 1 or 2. Preservation is proved with `bv_decide` after unfolding the step functions. The check follows from `data_o` being equal.\n\n**Refuting larger sets:** Lemma `valid_zero` shows that any valid assignment has all 13 other fields at zero: `pc_sel0`, `pc_sel2`\u2013`pc_sel5`, `pc_sel8`, `pc_sel10`\u2013`pc_sel16`. It specializes `Valid` to four short concrete traces, with the selects left symbolic, and a single `bv_decide` call handles them together:\n1. Start with `cnt = 2` and `comp_d = 0xFF`, and check at cycle 1.\n2. Start with `cnt = 0` and `data_o = 1`, everything else 0, and check at cycle 1. This catches update-enable cuts that are forced on.\n3. Start with `cnt = 1` and `comp_d = 0x88`, and check at cycle 2.\n4. Start with `cnt = 0` and `data_d = 0x80`, and check at cycle 3.\n\nEvery zero field caps the count at 4 cuts, and the only bit amounts left are `pc_sel6`, `pc_sel7` and `pc_sel9`, at most 7 each, so at most 21 bits. Arithmetic then gives the lexicographic bound in `witness_max`."
+}

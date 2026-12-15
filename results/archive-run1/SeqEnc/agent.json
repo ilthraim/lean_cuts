@@ -1,0 +1,121 @@
+{
+ "duration_api_ms": 15769,
+ "stop_reason": "end_turn",
+ "session_id": "23e688fd-91d7-4556-bb2e-1536d88657e4",
+ "total_cost_usd": 0.12514260000000002,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 10396,
+  "cache_read_input_tokens": 55773,
+  "output_tokens": 1539,
+  "output_tokens_details": {
+   "thinking_tokens": 172
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10396,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 518,
+    "cache_read_input_tokens": 14562,
+    "cache_creation_input_tokens": 168,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 168
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 1539,
+   "cacheReadInputTokens": 55773,
+   "cacheCreationInputTokens": 10396,
+   "webSearchRequests": 0,
+   "costUSD": 0.12514260000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 172,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 10396,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I replaced the `sorry` with a complete proof, and `Problem.lean` now compiles with no errors or warnings. I didn't run `lean_verify` as a separate axiom check, but the proof uses no `sorry` and none of the banned tactics or commands.\n\n- **Maximal cut set:** `pc_sel4 = 1`, so the single cut is on. It replaces the next value of register `r` with `0`.\n- **Why the cut is safe:** in `check`, `r` only appears as `r + ~~~r + 1`. Any 8-bit value plus its bitwise complement is `0xFF`, and adding 1 wraps to `0`. So `r` never affects the output, and the check only compares the `qi` registers.\n- **Invariant:** `g.qi = m.qi`. It holds at power-up because both start at `0`. It is preserved by one step because the two `qi` update functions are identical. It implies the check: I substitute the equality and `bv_decide` proves `r + ~~~r + 1 = 0` for both copies. This is done in the helper `max_cut_set_valid` with `Miter.valid_of_inv`.\n- **Larger cut sets:** there is only one select bit, so no assignment can have more than one cut. No counterexample input sequence was needed. `card sel' = sel'.pc_sel4.toNat`, which is less than 2 because of `BitVec.isLt`, so `omega` closes `card sel' \u2264 1`.",
+ "ttft_ms": 1351,
+ "type": "result",
+ "duration_ms": 17256,
+ "uuid": "59ad7c66-5f79-4604-999d-97d53ef8a328",
+ "ttft_stream_ms": 874,
+ "time_to_request_ms": 91,
+ "first_content_frame_ms": 875,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 1539,
+   "cacheReadInputTokens": 55773,
+   "cacheCreationInputTokens": 10396,
+   "webSearchRequests": 0,
+   "costUSD": 0.12514260000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 172,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 10396,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2026-12-07T08:27:35.798Z",
+ "written_at": "2026-12-03T22:00:07.153Z"
+}

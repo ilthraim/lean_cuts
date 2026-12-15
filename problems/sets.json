@@ -1,0 +1,9 @@
+{
+ "fixtures": ["Seq", "SeqEnc", "SeqPipe", "Ctr", "CtrFree", "NoInit", "Deep"],
+ "small": ["ConfigurableCrcCore", "Diffeq1", "Diffeq2", "Watchdog", "FastAntilog", "Fht", "Ptc", "CaPrng", "Rtc"],
+ "large": ["Gost2814789Cfb", "Test", "Sasc", "Xtea", "ScalableArbiterDemoFilters", "SbdSqrtFp"],
+ "qnr": ["VideoSystemsQnr", "VideoSystemsQnrRebuilt", "QnrFv", "QnrAmt"],
+ "amount": ["FhtAmt", "CaPrngAmt", "Diffeq1Amt", "Diffeq2Amt", "FastAntilogAmt", "RtcAmt", "WatchdogAmt", "Gost2814789CfbAmt", "SascAmt", "ScalableArbiterDemoFiltersAmt", "XteaAmt"],
+ "reset": ["XteaRst", "Diffeq2Rst", "FhtRst", "CaPrngRst", "ConfigurableCrcCoreRst", "Diffeq1Rst", "PtcRst", "RtcRst", "WatchdogRst", "SascRst", "ScalableArbiterDemoFiltersRst", "TestRst"],
+ "ablation": ["Gost2814789Cfb", "Sasc", "SbdSqrtFp", "ScalableArbiterDemoFilters", "Test", "Xtea", "SascRst", "ScalableArbiterDemoFiltersRst", "TestRst", "XteaRst"]
+}

@@ -1,0 +1,16 @@
+{
+ "name": "Deep",
+ "tag": "run1",
+ "model": "opus",
+ "status": "finished",
+ "wall_s": 30.7,
+ "cost_usd": 0.1587856,
+ "turns": 6,
+ "accepted": true,
+ "reason": null,
+ "bv_decide_native": 2,
+ "proof_lines": 35,
+ "agent_summary": "`Problem.lean` now compiles with no errors and no `sorry`. The largest valid cut set has 8 cuts.\n\n**Cut set:** every select bit is on except `pc_sel7` and `pc_sel8`. Turning off `pc_sel4` instead of `pc_sel8` would also give 8 cuts.\n\n**Invariant:** none stronger was needed, so I used the trivial relation `True` with `Miter.valid_of_inv`. With these selects every bit of `y` in `check` is forced to 0 for any value of `t`: bit 2 because `pc_sel5 = 1`, bit 1 because `pc_sel8 = 0`, and bit 0 because `pc_sel7 = 0`. So the check holds for every state, and `bv_decide` proves it.\n\n**Why nothing larger works:** `init` allows any power-up value of `t`, so the check can be evaluated on cycle 0 with `t` set to whatever is needed. The helper `deep_check_at` does this.\n- Setting `t = 499` makes the check fail unless `pc_sel7 = 0`.\n- Setting `t = 200` makes it fail unless `pc_sel4 = 0` or `pc_sel8 = 0`.\n\n`bv_decide` extracts both facts. Any valid assignment therefore has at least two of the ten bits off, so `card \u2264 8`. The proof of that bound (`deep_upper`) splits on the `pc_sel4`/`pc_sel8` case and uses `omega` with the fact that each `toNat` is below 2. The third constraint, `pc_sel2 = 1` requiring `pc_sel5 = 1`, doesn't affect the maximum, so the proof doesn't use it.",
+ "archive": true,
+ "note": "run before the repository split: older prompt (no witness), default effort, older Gen file header; witness, if present, read off solution.lean by hand"
+}

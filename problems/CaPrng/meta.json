@@ -1,0 +1,82 @@
+{
+ "design": "opencores__ca_prng",
+ "btor": "miter.btor",
+ "info": "miter.info",
+ "pin_zero": [
+  "pc_sel11",
+  "pc_sel13",
+  "pc_sel16",
+  "pc_sel17"
+ ],
+ "exclusive": [
+  [
+   "pc_sel0",
+   "pc_sel1"
+  ],
+  [
+   "pc_sel2",
+   "pc_sel3"
+  ],
+  [
+   "pc_sel4",
+   "pc_sel5"
+  ],
+  [
+   "pc_sel6",
+   "pc_sel7"
+  ],
+  [
+   "pc_sel8",
+   "pc_sel9"
+  ],
+  [
+   "pc_sel14",
+   "pc_sel15"
+  ]
+ ],
+ "selects": [
+  "pc_sel0",
+  "pc_sel1",
+  "pc_sel2",
+  "pc_sel3",
+  "pc_sel4",
+  "pc_sel5",
+  "pc_sel6",
+  "pc_sel7",
+  "pc_sel8",
+  "pc_sel9",
+  "pc_sel10",
+  "pc_sel12",
+  "pc_sel14",
+  "pc_sel15"
+ ],
+ "cuts": {
+  "pc_sel0": "ca_prng cut 0: if(keep-false), line 18",
+  "pc_sel1": "ca_prng cut 1: if(keep-true), line 18",
+  "pc_sel2": "ca_prng cut 2: if(keep-false), line 23",
+  "pc_sel3": "ca_prng cut 3: if(keep-true), line 23",
+  "pc_sel4": "ca_prng cut 4: if(keep-false), line 26",
+  "pc_sel5": "ca_prng cut 5: if(keep-true), line 26",
+  "pc_sel6": "ca_prng cut 6: if(keep-false), line 864",
+  "pc_sel7": "ca_prng cut 7: if(keep-true), line 864",
+  "pc_sel8": "ca_prng cut 8: if(keep-false), line 870",
+  "pc_sel9": "ca_prng cut 9: if(keep-true), line 870",
+  "pc_sel10": "ca_prng cut 10: bitshrink, line 11",
+  "pc_sel11": "ca_prng cut 11: bitshrink, line 12",
+  "pc_sel12": "ca_prng cut 12: bitshrink, line 14",
+  "pc_sel13": "ca_prng cut 13: bitshrink, line 15",
+  "pc_sel14": "ca_prng cut 14: binop(lor,keep-left), line 870",
+  "pc_sel15": "ca_prng cut 15: binop(lor,keep-right), line 870",
+  "pc_sel16": "ca_prng cut 16: force-const(0), line 13",
+  "pc_sel17": "ca_prng cut 17: force-const(1), line 13"
+ },
+ "control_net": [],
+ "registers_dropped": [],
+ "nodes": 1640,
+ "states": 4,
+ "inputs": 57,
+ "cegis_comb": {
+  "searched": 14,
+  "in_set": 0
+ }
+}

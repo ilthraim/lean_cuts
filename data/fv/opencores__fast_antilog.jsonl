@@ -1,0 +1,8 @@
+{"ts": 1794795176.269684, "phase": "selfcheck", "module": "AntiLog2", "idx": null, "type": "self-check", "line": null, "valid": true, "verdict": "proven"}
+{"ts": 1794795176.270348, "phase": "gate", "module": "AntiLog2", "idx": null, "type": "elab-gate", "line": null, "valid": true, "verdict": "proven"}
+{"ts": 1794795176.2722025, "phase": "cuts", "module": "AntiLog2", "idx": 0, "type": "bitshrink", "line": 6, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795176.2727761, "phase": "cuts", "module": "AntiLog2", "idx": 1, "type": "bitshrink", "line": 7, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795176.2734303, "phase": "cuts", "module": "AntiLog2", "idx": 2, "type": "bitshrink", "line": 8, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795176.273929, "phase": "cuts", "module": "AntiLog2", "idx": 3, "type": "binop(shl,keep-left)", "line": 8, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795176.275793, "phase": "consolidate", "module": "AntiLog2", "idx": -1, "type": "consolidated", "line": null, "valid": true, "verdict": "proven", "applied": 0, "elapsed": 0.0}
+{"ts": 1794795176.2763267, "phase": "consolidate", "method": "fv", "module": "AntiLog2", "idx": -1, "type": "joint", "line": null, "valid": true, "verdict": "proven", "applied": 0, "elapsed": 0.0}

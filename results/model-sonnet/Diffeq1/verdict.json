@@ -1,0 +1,14 @@
+{
+ "ok": true,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 11,
+ "proof_lines": 56,
+ "objective": {
+  "card": 0
+ },
+ "witness": {}
+}

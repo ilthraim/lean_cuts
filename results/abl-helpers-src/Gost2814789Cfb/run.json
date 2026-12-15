@@ -1,0 +1,105 @@
+{
+ "name": "Gost2814789Cfb",
+ "tag": "abl-helpers-src",
+ "problem_sha256": "057faa4af48d1d368c828aa36ac7f125d14de0404c8740dc574920d0ff2e6ed8",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": true,
+ "auto_memory": false,
+ "condition": {
+  "helpers": true,
+  "source": true,
+  "persist": false
+ },
+ "started_utc": "2026-12-14T04:50:51+00:00",
+ "wall_s": 1147.1,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 7.944011000000003,
+ "turns": 52,
+ "duration_ms": 1143128,
+ "duration_api_ms": 866844,
+ "usage": {
+  "input_tokens": 70,
+  "cache_creation_input_tokens": 643423,
+  "cache_read_input_tokens": 4245835,
+  "output_tokens": 97359,
+  "output_tokens_details": {
+   "thinking_tokens": 62894
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 643423,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 70,
+   "outputTokens": 97359,
+   "cacheReadInputTokens": 4245835,
+   "cacheCreationInputTokens": 643423,
+   "webSearchRequests": 0,
+   "costUSD": 7.944011000000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 62894,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 643423,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 18,
+  "Glob": 2,
+  "Grep": 6,
+  "Edit": 15,
+  "ToolSearch": 1,
+  "mcp__lean-lsp__lean_diagnostic_messages": 6,
+  "mcp__lean-lsp__lean_goal": 2,
+  "mcp__lean-lsp__lean_multi_attempt": 1
+ },
+ "paths_outside_scratch": [
+  "Glob:<scratch-root>/abl-helpers-src"
+ ],
+ "accepted": false,
+ "reason": "forbidden token `sorry` at line 818",
+ "axioms": null,
+ "bv_decide_native": null,
+ "proof_lines": null,
+ "witness": null,
+ "objective": null,
+ "versions": {
+  "repo_commit": "e85d0ae7cec4905c8bdafffc892ee73bdfc7bbf0",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "I didn't finish: `max_cut_set` still ends in `sorry`, so the checker will reject the file as it stands. I ran out of budget before handling the last six cuts. Every lemma I've added elaborates without errors.\n\n**Proved: `witness` is valid (`witness_valid`).** The witness turns on 4 cuts: `pc_sel27`, `ecb_encrypt_2`, `ecb_encrypt_18` and `ecb_encrypt_21`. These are free because the ECB core's reset input is wired to its load input. Its reset branch (`reset && !load`) can therefore never fire, and its round condition `!reset && !load` is the same as `!load`. The invariant is plain equality of all ten register pairs; each field of the step is closed by `bv_decide`.\n\n**Proved: 52 of the 58 cuts outside the free group are zero in any valid, admissible assignment.** Each refutation starts from a chosen power-up state and runs 1\u20134 concrete cycles with every select left symbolic. `bv_decide` then derives the zeros, using the admissibility constraints and zeros proved earlier as hypotheses.\n- **Top-level control and output cuts:** traces A\u2013F in `trA`, `trB`, `trD`, `trE1`, `trE2`, `trF`, `trF2`, `trCtl`.\n- **Cuts that mask each other in a cycle:** 11, 12, 13, 14, 20, 29, 30 and ecb_1. `trCtl` refutes them together by giving `bv_decide` three traces at once. It also proves which combinations of the free group (27, 28, ecb_2, 18, 19, 20, 21) are allowed.\n- **Datapath cuts** (ecb_7, 8, 9, 13\u201317, 22, rnd_0\u20135): the core is preloaded at round 31 or 32, and the S-box input changes between cycles (`trG`\u2013`trK`, `trJ`).\n\n**Not done:**\n- **Six cuts are still unrefuted:** `pc_sel6`, `pc_sel7`, `pc_sel8`, `pc_sel23`, `pc_sel24` and `ecb_encrypt_23`. All of them only change values that reach the output through 32 rounds of the core, so each needs a trace of about 34 cycles. My plan was:\n  1. Use the group facts from `trCtl` and `Miter.valid_congr` to replace `sel` by a fully concrete assignment with only the target cut on.\n  2. Evaluate the 34-cycle trace with `decide`, using zero S-boxes so each round just swaps n1 and n2.\n- **`witness_max` and `max_cut_set` are not written.** With all non-group selects zero, the bound `card \u2264 4` should follow from `simp only [miter_count, \u2026]` plus the four admissibility pairs (27/28, ecb_2/3, 18/19, 20/21) and `bv_omega`.\n\nThe file also contains a few lemmas superseded by `trCtl` (`trA2`, `trA3`, `trB2`, `trB3`, `trC2`); they compile and are harmless but could be removed."
+}

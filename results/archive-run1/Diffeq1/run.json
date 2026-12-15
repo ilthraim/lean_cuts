@@ -1,0 +1,16 @@
+{
+ "name": "Diffeq1",
+ "tag": "run1",
+ "model": "opus",
+ "status": "finished",
+ "wall_s": 138.7,
+ "cost_usd": 0.5970726000000001,
+ "turns": 14,
+ "accepted": true,
+ "reason": null,
+ "bv_decide_native": 2,
+ "proof_lines": 70,
+ "agent_summary": "l seven pairs of corresponding registers are equal. For the step, I rewrote with small helper facts: an untouched bit-31 splice of `v` equals `v`, and with the selects at 0 the condition bits reduce to the original conditions. After that, `bv_decide` closes the goal. A first attempt that sent the unsimplified goal straight to `bv_decide` hit the SAT solver's timeout.\n\n**Refuting every non-empty set.** Lemma `refute` shows that any valid `sel` has every bit at 0, so no valid assignment has a card above 0. It does not need admissibility. It uses five concrete runs, each starting from equal power-up states with outputs at 0. The other select bits stay symbolic, so each run rules out many assignments at once:\n\n1. **Looping, x \u2265 A, all variables = 0x80000001, checked at cycle 1:** the outputs should change. This rules out cuts 1, 3 and 5 (outputs frozen), 6, 7 and 8 (bit 31 lost), and cut 10 unless cut 2 is also on.\n2. **x = 0 < A = 1:** the outputs should hold. This rules out cut 4.\n3. **reset = 1 while looping with x \u2265 A:** the outputs should hold. This rules out cut 0.\n4. **looping = 0, x \u2265 A:** the outputs should hold. This rules out cuts 2 and 11.\n5. **Two cycles: u = 1 and DX = 2^31 make `temp` = 2^31 in the first, then the outputs are released in the second:** this rules out cut 9, because the Y output comes out 0 instead of 2^31.\n\nAfter unfolding these five runs with `simp only`, `bv_decide` concludes all twelve bits are 0. `max_cut_set` then follows with `simp [card, \u2026]`.",
+ "archive": true,
+ "note": "run before the repository split: older prompt (no witness), default effort, older Gen file header; witness, if present, read off solution.lean by hand"
+}

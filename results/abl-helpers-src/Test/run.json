@@ -1,0 +1,141 @@
+{
+ "name": "Test",
+ "tag": "abl-helpers-src",
+ "problem_sha256": "0de603502e69d7abbde7612a7b14a568fa3096c24f05440d454eb1ba7e1bcae6",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": true,
+ "auto_memory": false,
+ "condition": {
+  "helpers": true,
+  "source": true,
+  "persist": false
+ },
+ "started_utc": "2026-12-14T04:50:51+00:00",
+ "wall_s": 627.4,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 4.852687200000001,
+ "turns": 33,
+ "duration_ms": 623214,
+ "duration_api_ms": 557299,
+ "usage": {
+  "input_tokens": 38,
+  "cache_creation_input_tokens": 389759,
+  "cache_read_input_tokens": 1785716,
+  "output_tokens": 68866,
+  "output_tokens_details": {
+   "thinking_tokens": 37938
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 389759,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 38,
+   "outputTokens": 68866,
+   "cacheReadInputTokens": 1785716,
+   "cacheCreationInputTokens": 389759,
+   "webSearchRequests": 0,
+   "costUSD": 4.852687200000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 37938,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 389759,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 5,
+  "Glob": 1,
+  "ToolSearch": 1,
+  "Edit": 14,
+  "mcp__lean-lsp__lean_diagnostic_messages": 11
+ },
+ "paths_outside_scratch": [
+  "Glob:<scratch-root>/abl-helpers-src"
+ ],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 18,
+ "proof_lines": 473,
+ "witness": {
+  "pc_sel_top_u_dp_2": 1,
+  "pc_sel_top_u_dp_3": 1,
+  "pc_sel_top_u_dp_17": 1,
+  "pc_sel_top_u_dp_dsp_block_16_8_false_inst_0_0": 1,
+  "pc_sel_top_u_mul_u_FPMult_0": 1,
+  "pc_sel_top_u_mul_u_FPMult_3": 1,
+  "pc_sel_top_u_mul_u_FPMult_7": 1,
+  "pc_sel_top_u_mul_u_FPMult_9": 1,
+  "pc_sel_top_u_mul_u_FPMult_10": 1,
+  "pc_sel_top_u_mul_u_FPMult_11": 1,
+  "pc_sel_top_u_mul_u_FPMult_12": 1,
+  "pc_sel_top_u_mul_u_FPMult_13": 1,
+  "pc_sel_top_u_mul_u_FPMult_15": 1,
+  "pc_sel_top_u_mul_u_FPMult_16": 1,
+  "pc_sel_top_u_mul_u_FPMult_17": 1,
+  "pc_sel_top_u_mul_u_FPMult_25": 1,
+  "pc_sel_top_u_mul_u_FPMult_ExecuteModule_5": 1,
+  "pc_sel_top_u_mul_u_FPMult_ExecuteModule_7": 1,
+  "pc_sel_top_u_mul_u_FPMult_NormalizeModule_0": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_0": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_2": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_4": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_6": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_8": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_10": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_12": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_14": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_16": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_18": 1,
+  "pc_sel_top_u_mul_u_FPMult_PrepModule_20": 1,
+  "pc_sel_top_u_mul_u_FPMult_RoundModule_6": 1,
+  "pc_sel_top_u_mul_u_FPMult_RoundModule_7": 1
+ },
+ "objective": {
+  "card": 32
+ },
+ "versions": {
+  "repo_commit": "e85d0ae7cec4905c8bdafffc892ee73bdfc7bbf0",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "The proof is complete: `Problem.lean` compiles with no errors and no `sorry`. `witness` is maximal with 32 cuts, and `max_cut_set` is `\u27e8witness, witness_max\u27e9`.\n\n**Cut set (32 cuts)**\n- **11 unread selects:** dp_2, dp_3, dp_17, false_inst_0_0, FPMult_0, FPMult_10, FPMult_12, FPMult_15, NormalizeModule_0, RoundModule_6, RoundModule_7.\n- **Cuts whose effect never reaches the output:**\n  - FPMult_3, FPMult_7, FPMult_16, FPMult_17: these only touch the 5 exception-flag bits carried down the pipeline, and the output reads only bits 5..20 of the last stage.\n  - FPMult_9, FPMult_11, FPMult_13: these only touch bit 8 of the exponent. After the \u2212127 and \u2212128 adjustments, only the low 8 exponent bits are used.\n  - All PrepModule cuts only feed the flags. Admissibility allows one per pair, so I took the even ones (0, 2, \u2026, 20), which gives 11.\n- **GRS cuts:** ExecuteModule_5, ExecuteModule_7 and FPMult_25. Once the pipeline has stepped, the two rounding candidates `RoundM` and `RoundMP` hold the same value, so which one GRS selects no longer matters.\n\n**Invariant (`Inv`, proved with `Miter.valid_of_inv`)**\n- All registers are equal except four pipeline stages, which only need to agree on some bits:\n  - `pipe_1`: bits 5..55.\n  - `pipe_2`: bits 0..14 and bit 16.\n  - `pipe_3`: bits 0..23, 25..32 and 34. In addition, either bit 35 (GRS) agrees, or the golden copy's bits 0..7 equal its bits 8..15.\n  - `pipe_4`: bits 5..20.\n- The step case (`inv_step`) rewrites the equal fields away and closes the rest with `bv_decide`.\n\n**Refuting larger sets**\n- The other 66 cuts are each proved forced to 0 in any valid assignment. Each lemma uses concrete power-up states that preload the relevant pipeline register, then checks 1\u20138 cycles, and `bv_decide` handles all remaining select bits symbolically.\n- The lemmas go from the outputs backwards (lemma names in brackets), each using the zeros proved before it:\n  - Datapath: the output bit (`rD1`), the clear/aclr cuts (`rD23`), the multiplier-input bitshrinks (`rD4`\u2013`rD8`), then the reset and r_pipeline cuts (`rD9`).\n  - Multiplier, in this order:\n    1. Output register (`rM1`\u2013`rM3`).\n    2. Round stage (`rR1`\u2013`rR3`).\n    3. Sign and NormM in the execute stage (`rE`, 5 traces).\n    4. Prep inputs: exponent top bits, Mp bit 15, and the sign forces (`rP`, 3 traces).\n    5. The flopped-input bitshrinks and resets (`rA`).\n- Some cuts can mask each other, so these traces had to be ordered. For example, RoundModule_5 hid RoundModule_4 (that pair is inadmissible anyway), and FPMult_20 with FPMult_22 cancel on the sign. Running several traces per lemma covers these combinations.\n- The bound: `card witness = 32` by `rfl`. For any other valid admissible assignment, the proved zeros plus one-per-pair limits on the 14 relevant admissible pairs give at most 32 by `omega`."
+}

@@ -1,0 +1,28 @@
+{
+ "design": "opencores__fast_antilog",
+ "btor": "miter.btor",
+ "info": "miter.info",
+ "pin_zero": [],
+ "exclusive": [],
+ "selects": [
+  "pc_sel0",
+  "pc_sel1",
+  "pc_sel2",
+  "pc_sel3"
+ ],
+ "cuts": {
+  "pc_sel0": "AntiLog2 cut 0: bitshrink, line 6",
+  "pc_sel1": "AntiLog2 cut 1: bitshrink, line 7",
+  "pc_sel2": "AntiLog2 cut 2: bitshrink, line 8",
+  "pc_sel3": "AntiLog2 cut 3: binop(shl,keep-left), line 8"
+ },
+ "control_net": [],
+ "registers_dropped": [],
+ "nodes": 191,
+ "states": 6,
+ "inputs": 6,
+ "cegis_comb": {
+  "searched": 4,
+  "in_set": 0
+ }
+}

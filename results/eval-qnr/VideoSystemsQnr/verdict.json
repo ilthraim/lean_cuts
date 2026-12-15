@@ -1,0 +1,28 @@
+{
+ "ok": true,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 30,
+ "proof_lines": 490,
+ "objective": {
+  "card": 13
+ },
+ "witness": {
+  "pc_sel13": 1,
+  "pc_sel15": 1,
+  "pc_sel_jpeg_qnr_divider_12": 1,
+  "pc_sel_jpeg_qnr_divider_18": 1,
+  "pc_sel_jpeg_qnr_divider_19": 1,
+  "pc_sel_jpeg_qnr_divider_21": 1,
+  "pc_sel_jpeg_qnr_divider_divider_2": 1,
+  "pc_sel_jpeg_qnr_divider_divider_10": 1,
+  "pc_sel_jpeg_qnr_divider_divider_12": 1,
+  "pc_sel_jpeg_qnr_divider_divider_14": 1,
+  "pc_sel_jpeg_qnr_divider_divider_18": 1,
+  "pc_sel_jpeg_qnr_divider_divider_24": 1,
+  "pc_sel_jpeg_qnr_divider_divider_25": 1
+ }
+}

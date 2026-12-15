@@ -1,0 +1,6 @@
+name = "lean_cuts"
+version = "0.1.0"
+defaultTargets = ["PapercutsLean"]
+
+[[lean_lib]]
+name = "PapercutsLean"

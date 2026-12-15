@@ -1,0 +1,384 @@
+{
+ "name": "VideoSystemsQnr",
+ "depth": 6,
+ "counts": {
+  "excluded": 32,
+  "valid alone": 30
+ },
+ "cuts": [
+  {
+   "cut": "pc_sel0",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "jpeg_qnr cut 0: if(keep-false), line 21"
+  },
+  {
+   "cut": "pc_sel1",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "jpeg_qnr cut 1: if(keep-true), line 21"
+  },
+  {
+   "cut": "pc_sel10",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "jpeg_qnr cut 10: if(keep-false), line 61"
+  },
+  {
+   "cut": "pc_sel11",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "jpeg_qnr cut 11: if(keep-true), line 61"
+  },
+  {
+   "cut": "pc_sel12",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr cut 12: bitshrink, line 12"
+  },
+  {
+   "cut": "pc_sel13",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr cut 13: bitshrink, line 13"
+  },
+  {
+   "cut": "pc_sel14",
+   "outcome": "excluded",
+   "iters": 1,
+   "s": 0.1,
+   "desc": "jpeg_qnr cut 14: bitshrink, line 14"
+  },
+  {
+   "cut": "pc_sel15",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr cut 15: bitshrink, line 15"
+  },
+  {
+   "cut": "pc_sel16",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "jpeg_qnr cut 16: bitshrink, line 16"
+  },
+  {
+   "cut": "pc_sel2",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "jpeg_qnr cut 2: if(keep-false), line 24"
+  },
+  {
+   "cut": "pc_sel3",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "jpeg_qnr cut 3: if(keep-true), line 24"
+  },
+  {
+   "cut": "pc_sel4",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "jpeg_qnr cut 4: if(keep-false), line 41"
+  },
+  {
+   "cut": "pc_sel5",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "jpeg_qnr cut 5: if(keep-true), line 41"
+  },
+  {
+   "cut": "pc_sel6",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "jpeg_qnr cut 6: if(keep-false), line 42"
+  },
+  {
+   "cut": "pc_sel7",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "jpeg_qnr cut 7: if(keep-true), line 42"
+  },
+  {
+   "cut": "pc_sel8",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "jpeg_qnr cut 8: if(keep-false), line 43"
+  },
+  {
+   "cut": "pc_sel9",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "jpeg_qnr cut 9: if(keep-true), line 43"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_0",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider cut 0: if(keep-false), line 20"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_1",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider cut 1: if(keep-true), line 20"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_10",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "jpeg_qnr_divider cut 10: if(keep-false), line 55"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_11",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "jpeg_qnr_divider cut 11: if(keep-true), line 55"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_12",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider cut 12: if(keep-false), line 66"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_13",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider cut 13: if(keep-true), line 66"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_14",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider cut 14: bitshrink, line 12"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_15",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider cut 15: bitshrink, line 13"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_16",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "jpeg_qnr_divider cut 16: bitshrink, line 14"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_17",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "jpeg_qnr_divider cut 17: bitshrink, line 15"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_18",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider cut 18: bitshrink, line 16"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_19",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider cut 19: force-const(0), line 17"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_2",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider cut 2: if(keep-false), line 25"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_20",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider cut 20: force-const(1), line 17"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_21",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider cut 21: force-const(0), line 18"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_22",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider cut 22: force-const(1), line 18"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_3",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider cut 3: if(keep-true), line 25"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_4",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider cut 4: if(keep-false), line 26"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_5",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider cut 5: if(keep-true), line 26"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_6",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "jpeg_qnr_divider cut 6: if(keep-false), line 36"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_7",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "jpeg_qnr_divider cut 7: if(keep-true), line 36"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_8",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "jpeg_qnr_divider cut 8: if(keep-false), line 54"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_9",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "jpeg_qnr_divider cut 9: if(keep-true), line 54"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_divider_0",
+   "outcome": "excluded",
+   "iters": 1,
+   "s": 0.1,
+   "desc": "jpeg_qnr_divider_divider cut 0: if(keep-false), line 13"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_divider_1",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "jpeg_qnr_divider_divider cut 1: if(keep-true), line 13"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_divider_10",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider_divider cut 10: if(keep-false), line 79"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_divider_11",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider_divider cut 11: if(keep-true), line 79"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_divider_12",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider_divider cut 12: if(keep-false), line 87"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_divider_13",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider_divider cut 13: if(keep-true), line 87"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_divider_14",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider_divider cut 14: if(keep-false), line 92"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_divider_15",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider_divider cut 15: if(keep-true), line 92"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_divider_16",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "jpeg_qnr_divider_divider cut 16: if(keep-false), line 97"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_divider_17",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "jpeg_qnr_divider_divider cut 17: if(keep-true), line 97"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_divider_18",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider_divider cut 18: if(keep-false), line 102"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_divider_19",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider_divider cut 19: if(keep-true), line 102"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_divider_2",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider_divider cut 2: if(keep-false), line 26"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_divider_24",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider_divider cut 24: bitshrink, line 38"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_divider_25",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider_divider cut 25: bitshrink, line 39"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_divider_3",
+   "outcome": "valid alone",
+   "desc": "jpeg_qnr_divider_divider cut 3: if(keep-true), line 26"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_divider_4",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.3,
+   "desc": "jpeg_qnr_divider_divider cut 4: if(keep-false), line 48"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_divider_5",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "jpeg_qnr_divider_divider cut 5: if(keep-true), line 48"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_divider_6",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "jpeg_qnr_divider_divider cut 6: if(keep-false), line 58"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_divider_7",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "jpeg_qnr_divider_divider cut 7: if(keep-true), line 58"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_divider_8",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "jpeg_qnr_divider_divider cut 8: if(keep-false), line 68"
+  },
+  {
+   "cut": "pc_sel_jpeg_qnr_divider_divider_9",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "jpeg_qnr_divider_divider cut 9: if(keep-true), line 68"
+  }
+ ]
+}

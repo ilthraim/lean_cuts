@@ -1,0 +1,123 @@
+{
+ "name": "VideoSystemsQnrRebuilt",
+ "tag": "eval-qnr",
+ "problem_sha256": "5359d7bc0b298752360dc3b8849e69bb6f509d117bfd6823fce3e4659cc5b144",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": true,
+ "auto_memory": false,
+ "condition": {
+  "helpers": false,
+  "source": false
+ },
+ "started_utc": "2026-12-14T02:31:39+00:00",
+ "wall_s": 1829.1,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 7.167557199999998,
+ "turns": 71,
+ "duration_ms": 1824694,
+ "duration_api_ms": 881511,
+ "usage": {
+  "input_tokens": 82,
+  "cache_creation_input_tokens": 520962,
+  "cache_read_input_tokens": 4735566,
+  "output_tokens": 102621,
+  "output_tokens_details": {
+   "thinking_tokens": 52428
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 520962,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 82,
+   "outputTokens": 102621,
+   "cacheReadInputTokens": 4735566,
+   "cacheCreationInputTokens": 520962,
+   "webSearchRequests": 0,
+   "costUSD": 7.167557199999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 52428,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 520962,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 11,
+  "Glob": 1,
+  "Grep": 4,
+  "ToolSearch": 2,
+  "mcp__lean-lsp__lean_run_code": 1,
+  "Edit": 29,
+  "mcp__lean-lsp__lean_diagnostic_messages": 20,
+  "mcp__lean-lsp__lean_profile_proof": 2
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 26,
+ "proof_lines": 673,
+ "witness": {
+  "pc_sel13": 1,
+  "pc_sel15": 1,
+  "pc_sel_jpeg_qnr_divider_12": 1,
+  "pc_sel_jpeg_qnr_divider_18": 1,
+  "pc_sel_jpeg_qnr_divider_19": 1,
+  "pc_sel_jpeg_qnr_divider_21": 1,
+  "pc_sel_jpeg_qnr_divider_divider_2": 1,
+  "pc_sel_jpeg_qnr_divider_divider_10": 1,
+  "pc_sel_jpeg_qnr_divider_divider_12": 1,
+  "pc_sel_jpeg_qnr_divider_divider_14": 1,
+  "pc_sel_jpeg_qnr_divider_divider_18": 1,
+  "pc_sel_jpeg_qnr_divider_divider_21": 1,
+  "pc_sel_jpeg_qnr_divider_divider_24": 1,
+  "pc_sel_jpeg_qnr_divider_divider_25": 1
+ },
+ "objective": {
+  "card": 14
+ },
+ "versions": {
+  "repo_commit": "fd2273a39679fdebdfe37f5f3692e1713593d745",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles with no errors and no `sorry`. The final file has no `#eval`, `native_decide`, extra `set_option`s or other forbidden constructs. Only helper declarations were added before `max_cut_set`, which is proved as `exact \u27e8witness, witness_max\u27e9`.\n\n**Maximal cut set (14 cuts).** These are exactly the cuts whose select bits never appear in any step function or in the check:\n- **Six unpaired cuts:** `pc_sel13`, `pc_sel15`, `divider_18`, `divider_divider_21`, `divider_divider_24`, `divider_divider_25`.\n- **One cut from each of eight same-node pairs:** `divider_12`, `divider_19` (leaving the held-off `divider_20` at 0), `divider_21`, `divider_divider_2`, `divider_divider_10`, `divider_divider_12`, `divider_divider_14`, `divider_divider_18`.\n\nEvery cut the design actually reads is invalid, so no admissible set can have more than 14.\n\n**Validity.** I used `Miter.valid_of_inv` with the invariant \"the mod state is a field-for-field copy of the orig state\". One lemma per register shows the step preserves it, each closed by `simp only` plus `bv_decide`. The check then holds trivially because `pc_sel16 = 0`.\n\n**Maximality.** I proved the used cut bits are 0 in layers, from the output backwards. Each layer assumes the earlier layers are 0, case-splits on its own bits, and refutes every non-zero combination with a few short concrete traces evaluated by `simp`. Those traces start from a chosen power-up state with the pipeline preloaded and reset held, so `qnt_cnt`/`dep` drop out of the check.\n\n| Layer | Cuts | Cycles |\n|---|---|---|\n| L1 (rq) | `sel4`\u2013`sel9`, `sel14` | 1 |\n| L2 (divider_q) | `div8`\u2013`div11`, `div16`, `div17` | 2 |\n| L3 (ddq, spipe) | `div6`, `div7`, `dd16`, `dd17`, `dd22` | 3 |\n| L4 (last pipeline stage) | `dd0`, `dd1`, `dd6`\u2013`dd9`, `dd23` | 4 |\n| L5 (d-pipe enable) | `dd4`, `dd5` | 5 |\n| L0 (qnt_cnt / dep) | `sel0`\u2013`sel3`, `sel10`, `sel11`, `sel16` | 0\u20131 |\n\nL6 covers the input-stage cuts (`sel12`, `div0`\u2013`div5`, `div14`, `div15`), which need 15\u201316-cycle traces. Once everything else is 0, `mod.step S` and `check S` are equal by `rfl` to versions built from a closed assignment `g6 \u2026`. A single `decide +kernel` then checks all 512 bit combinations: each one is either inadmissible, all zero, or fails one of 7 traces.\n\nFinally, `omega` bounds the card at 14, using the zeros above, the eight pair constraints and each bit being at most 1."
+}

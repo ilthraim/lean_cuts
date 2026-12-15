@@ -1,0 +1,100 @@
+{
+ "name": "XteaRst",
+ "tag": "persist",
+ "problem_sha256": "120b2a26abe93b2f932f1cfce2f9c29b94a4a8eef5a6463a23490d8a640b8a35",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": true,
+ "auto_memory": false,
+ "condition": {
+  "helpers": false,
+  "source": false,
+  "persist": true
+ },
+ "started_utc": "2026-12-14T04:52:51+00:00",
+ "wall_s": 4156.4,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 8.7299102,
+ "turns": 101,
+ "duration_ms": 4149555,
+ "duration_api_ms": 1151743,
+ "usage": {
+  "input_tokens": 104,
+  "cache_creation_input_tokens": 597990,
+  "cache_read_input_tokens": 7535871,
+  "output_tokens": 121920,
+  "output_tokens_details": {
+   "thinking_tokens": 77328
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 597990,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 104,
+   "outputTokens": 121920,
+   "cacheReadInputTokens": 7535871,
+   "cacheCreationInputTokens": 597990,
+   "webSearchRequests": 0,
+   "costUSD": 8.7299102,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 77328,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 597990,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 8,
+  "ToolSearch": 1,
+  "Edit": 51,
+  "mcp__lean-lsp__lean_diagnostic_messages": 39,
+  "mcp__lean-lsp__lean_run_code": 1
+ },
+ "paths_outside_scratch": [],
+ "accepted": false,
+ "reason": "forbidden token `sorry` at line 1403",
+ "axioms": null,
+ "bv_decide_native": null,
+ "proof_lines": null,
+ "witness": null,
+ "objective": null,
+ "versions": {
+  "repo_commit": "e85d0ae7cec4905c8bdafffc892ee73bdfc7bbf0",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "The proof is not finished: `max_cut_set` still ends in `sorry`, so the checker will reject `Problem.lean` as it stands. I'm stopping because the budget is almost used up and the remaining work is far larger than what's left. The file elaborates with no errors apart from that `sorry`, and there are no `#eval` lines left in it.\n\n**Maximal set.** I believe the largest valid set is these 9 cuts: 9 and 10 (the top bits of `state` and `x`, which are never set), 35, 36 and 47 (pruned cases in states 3, 4 and 15, where `data_out` is already 0), and 66, 93, 119 and 145 (dropping an `& 3` whose result is cut to 2 bits anyway). It's defined as `witness`. `relW_rst` and `relW_step` compile: they cover the reset and step parts of the invariant (all registers equal, `state \u2264 17`, `x \u2264 32` with the loop conditions, and `data_out = 0` while `state \u2264 15`). Not yet written: the final assembly through `validR_of_inv`, the check implication, and `witness_max`.\n\n**Refutations proved** (each shows the cut makes `ValidR` false, some under side conditions on other cuts):\n- `refute`: the general frame. It starts from a concrete reset, runs a chosen input sequence, keeps an invariant on the mod copy, and fails the check at a cycle where the orig copy's value is computed by `decide +kernel`. With all-zero inputs the orig copy finishes at cycle 263 with `data_out1 = 0x2b6e57d5`.\n- Cuts 49, 48 and 33: the mod copy's `all_done` or `data_out` stays 0 forever.\n- Cuts 15\u201318, 30, 31, 1 and 173: the mod copy's state stays below 17, so it never finishes.\n- Cuts 0, 172, 6 and 34: the mod copy finishes early; `early` shows this with a 7-cycle trace.\n- Cut 7, plus 19\u201323 and 41 with mode 0, and 25\u201328 and 46 with mode 1: the round counter never advances, so it never finishes. These depend on which path the mod copy takes, which cuts 2, 3, 174 and 175 decide.\n- `sync_run`: once all state-machine and `sum` cuts are off, the two copies stay identical with `workunit = 0` under a key input that cancels `sum`. This holds for every combination of the datapath cuts, and is the base for the remaining refutations.\n\n**Still missing:**\n- Cuts 2, 3, 174 and 175 (wrong mode path), 24 and 29 (finish too late), and 32.\n- Cuts 4, 5, 11, 14, 39 and 44, which change the `sum` sequence. These need a different concrete orig trace for each case.\n- About 130 datapath cuts (the XTEA round arithmetic, the selectslice cases, cuts 8, 12 and 13). These need short exposure traces in the last rounds, starting from cycle 253. Because they have to be done in order, from the last update backwards, about 16 separate exposure lemmas are needed.\n- The final counting step: from all the refutations and `admissible`, show `card sel' \u2264 9`, then write `witness_max` and `max_cut_set`."
+}

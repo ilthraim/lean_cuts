@@ -1,0 +1,39 @@
+{
+ "design": "vtr__diffeq2",
+ "btor": "miter.btor",
+ "info": "miter.info",
+ "pin_zero": [],
+ "exclusive": [
+  [
+   "pc_sel0",
+   "pc_sel1"
+  ],
+  [
+   "pc_sel2",
+   "pc_sel3"
+  ]
+ ],
+ "selects": [
+  "pc_sel0",
+  "pc_sel1",
+  "pc_sel2",
+  "pc_sel3",
+  "pc_sel4"
+ ],
+ "cuts": {
+  "pc_sel0": "diffeq_f_systemC cut 0: if(keep-false), line 13",
+  "pc_sel1": "diffeq_f_systemC cut 1: if(keep-true), line 13",
+  "pc_sel2": "diffeq_f_systemC cut 2: if(keep-false), line 18",
+  "pc_sel3": "diffeq_f_systemC cut 3: if(keep-true), line 18",
+  "pc_sel4": "diffeq_f_systemC cut 4: bitshrink, line 10"
+ },
+ "control_net": [],
+ "registers_dropped": [],
+ "nodes": 91,
+ "states": 6,
+ "inputs": 9,
+ "cegis_comb": {
+  "searched": 5,
+  "in_set": 0
+ }
+}

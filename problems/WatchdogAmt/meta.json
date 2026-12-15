@@ -1,0 +1,93 @@
+{
+ "design": "opencores__watchdog",
+ "btor": "miter.btor",
+ "info": "miter.info",
+ "pin_zero": [],
+ "exclusive": [
+  [
+   "pc_sel0",
+   "pc_sel1"
+  ],
+  [
+   "pc_sel2",
+   "pc_sel3"
+  ],
+  [
+   "pc_sel4",
+   "pc_sel5"
+  ],
+  [
+   "pc_sel6",
+   "pc_sel7"
+  ],
+  [
+   "pc_sel9",
+   "pc_sel10"
+  ],
+  [
+   "pc_sel11",
+   "pc_sel12"
+  ],
+  [
+   "pc_sel13",
+   "pc_sel14"
+  ],
+  [
+   "pc_sel15",
+   "pc_sel16"
+  ]
+ ],
+ "selects": [
+  "pc_sel0",
+  "pc_sel1",
+  "pc_sel2",
+  "pc_sel3",
+  "pc_sel4",
+  "pc_sel5",
+  "pc_sel6",
+  "pc_sel7",
+  "pc_sel8",
+  "pc_sel9",
+  "pc_sel10",
+  "pc_sel11",
+  "pc_sel12",
+  "pc_sel13",
+  "pc_sel14",
+  "pc_sel15",
+  "pc_sel16"
+ ],
+ "cuts": {
+  "pc_sel0": "watchdog cut 0: if(keep-false), line 32",
+  "pc_sel1": "watchdog cut 1: if(keep-true), line 32",
+  "pc_sel2": "watchdog cut 2: if(keep-false), line 35",
+  "pc_sel3": "watchdog cut 3: if(keep-true), line 35",
+  "pc_sel4": "watchdog cut 4: if(keep-false), line 43",
+  "pc_sel5": "watchdog cut 5: if(keep-true), line 43",
+  "pc_sel6": "watchdog cut 6: if(keep-false), line 46",
+  "pc_sel7": "watchdog cut 7: if(keep-true), line 46",
+  "pc_sel8": "watchdog cut 8: bitshrink, line 14, removes 31 bits",
+  "pc_sel9": "watchdog cut 9: binop(land,keep-left), line 23",
+  "pc_sel10": "watchdog cut 10: binop(land,keep-right), line 23",
+  "pc_sel11": "watchdog cut 11: binop(land,keep-left), line 32",
+  "pc_sel12": "watchdog cut 12: binop(land,keep-right), line 32",
+  "pc_sel13": "watchdog cut 13: force-const(0), line 12",
+  "pc_sel14": "watchdog cut 14: force-const(1), line 12",
+  "pc_sel15": "watchdog cut 15: force-const(0), line 13",
+  "pc_sel16": "watchdog cut 16: force-const(1), line 13"
+ },
+ "shrink": {
+  "pc_sel8": {
+   "amount": 31,
+   "width": 32
+  }
+ },
+ "control_net": [],
+ "registers_dropped": [],
+ "nodes": 153,
+ "states": 10,
+ "inputs": 23,
+ "cegis_comb": {
+  "searched": 17,
+  "in_set": 0
+ }
+}

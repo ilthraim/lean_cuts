@@ -1,0 +1,34 @@
+{
+ "pc_sel0": {
+  "module": "AntiLog2",
+  "muxed_select": "pc_sel0",
+  "type": "bitshrink",
+  "line": 6,
+  "golden": "golden/AntiLog2.sv",
+  "muxed": "muxed/AntiLog2_muxed.sv"
+ },
+ "pc_sel1": {
+  "module": "AntiLog2",
+  "muxed_select": "pc_sel1",
+  "type": "bitshrink",
+  "line": 7,
+  "golden": "golden/AntiLog2.sv",
+  "muxed": "muxed/AntiLog2_muxed.sv"
+ },
+ "pc_sel2": {
+  "module": "AntiLog2",
+  "muxed_select": "pc_sel2",
+  "type": "bitshrink",
+  "line": 8,
+  "golden": "golden/AntiLog2.sv",
+  "muxed": "muxed/AntiLog2_muxed.sv"
+ },
+ "pc_sel3": {
+  "module": "AntiLog2",
+  "muxed_select": "pc_sel3",
+  "type": "binop(shl,keep-left)",
+  "line": 8,
+  "golden": "golden/AntiLog2.sv",
+  "muxed": "muxed/AntiLog2_muxed.sv"
+ }
+}

@@ -1,0 +1,151 @@
+ScalableArbiterDemoFilters: 149 selects, 66 exclusive pairs, depth 10, built in 0 s
+  pc_sel0: excluded (0 iters, 0.1 s)
+  pc_sel1: excluded (0 iters, 0.1 s)
+  pc_sel2: excluded (0 iters, 0.0 s)
+  pc_sel3: excluded (0 iters, 0.0 s)
+  pc_sel4: excluded (0 iters, 0.1 s)
+  pc_sel5: excluded (0 iters, 0.0 s)
+  pc_sel_demo_filters_debouncer_0: valid alone
+  pc_sel_demo_filters_debouncer_1: valid alone
+  pc_sel_demo_filters_debouncer_10: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_debouncer_11: excluded (0 iters, 0.0 s)
+  pc_sel_demo_filters_debouncer_12: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_debouncer_13: excluded (0 iters, 0.0 s)
+  pc_sel_demo_filters_debouncer_14: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_debouncer_15: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_debouncer_16: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_debouncer_17: excluded (0 iters, 0.0 s)
+  pc_sel_demo_filters_debouncer_19: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_debouncer_2: valid alone
+  pc_sel_demo_filters_debouncer_20: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_debouncer_21: valid alone
+  pc_sel_demo_filters_debouncer_22: valid alone
+  pc_sel_demo_filters_debouncer_23: valid alone
+  pc_sel_demo_filters_debouncer_24: valid alone
+  pc_sel_demo_filters_debouncer_25: valid alone
+  pc_sel_demo_filters_debouncer_26: valid alone
+  pc_sel_demo_filters_debouncer_27: valid alone
+  pc_sel_demo_filters_debouncer_28: valid alone
+  pc_sel_demo_filters_debouncer_29: excluded (0 iters, 0.2 s)
+  pc_sel_demo_filters_debouncer_3: valid alone
+  pc_sel_demo_filters_debouncer_30: excluded (0 iters, 0.2 s)
+  pc_sel_demo_filters_debouncer_31: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_debouncer_32: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_debouncer_33: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_debouncer_34: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_debouncer_35: excluded (0 iters, 0.4 s)
+  pc_sel_demo_filters_debouncer_36: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_debouncer_37: excluded (0 iters, 0.2 s)
+  pc_sel_demo_filters_debouncer_38: excluded (0 iters, 0.2 s)
+  pc_sel_demo_filters_debouncer_39: excluded (0 iters, 0.2 s)
+  pc_sel_demo_filters_debouncer_4: valid alone
+  pc_sel_demo_filters_debouncer_40: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_debouncer_41: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_debouncer_42: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_debouncer_5: valid alone
+  pc_sel_demo_filters_debouncer_6: valid alone
+  pc_sel_demo_filters_debouncer_7: valid alone
+  pc_sel_demo_filters_debouncer_8: valid alone
+  pc_sel_demo_filters_debouncer_9: valid alone
+  pc_sel_demo_filters_msec_pulser_0: valid alone
+  pc_sel_demo_filters_msec_pulser_1: valid alone
+  pc_sel_demo_filters_msec_pulser_10: valid alone
+  pc_sel_demo_filters_msec_pulser_11: rescued with ['pc_sel_demo_filters_msec_pulser_26'] (2 iters, 1.3 s)
+  pc_sel_demo_filters_msec_pulser_12: excluded (0 iters, 0.2 s)
+  pc_sel_demo_filters_msec_pulser_13: excluded (0 iters, 0.2 s)
+  pc_sel_demo_filters_msec_pulser_14: excluded (0 iters, 0.2 s)
+  pc_sel_demo_filters_msec_pulser_15: excluded (0 iters, 0.2 s)
+  pc_sel_demo_filters_msec_pulser_16: excluded (0 iters, 0.2 s)
+  pc_sel_demo_filters_msec_pulser_17: valid alone
+  pc_sel_demo_filters_msec_pulser_18: valid alone
+  pc_sel_demo_filters_msec_pulser_19: valid alone
+  pc_sel_demo_filters_msec_pulser_2: valid alone
+  pc_sel_demo_filters_msec_pulser_20: valid alone
+  pc_sel_demo_filters_msec_pulser_21: valid alone
+  pc_sel_demo_filters_msec_pulser_22: valid alone
+  pc_sel_demo_filters_msec_pulser_23: valid alone
+  pc_sel_demo_filters_msec_pulser_24: valid alone
+  pc_sel_demo_filters_msec_pulser_25: valid alone
+  pc_sel_demo_filters_msec_pulser_26: valid alone
+  pc_sel_demo_filters_msec_pulser_27: excluded (0 iters, 0.2 s)
+  pc_sel_demo_filters_msec_pulser_28: excluded (0 iters, 0.3 s)
+  pc_sel_demo_filters_msec_pulser_3: valid alone
+  pc_sel_demo_filters_msec_pulser_4: valid alone
+  pc_sel_demo_filters_msec_pulser_5: valid alone
+  pc_sel_demo_filters_msec_pulser_6: valid alone
+  pc_sel_demo_filters_msec_pulser_7: valid alone
+  pc_sel_demo_filters_msec_pulser_8: valid alone
+  pc_sel_demo_filters_msec_pulser_9: valid alone
+  pc_sel_demo_filters_stretcher_0: valid alone
+  pc_sel_demo_filters_stretcher_1: valid alone
+  pc_sel_demo_filters_stretcher_10: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_stretcher_11: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_stretcher_12: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_stretcher_13: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_stretcher_14: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_stretcher_15: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_stretcher_16: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_stretcher_18: excluded (0 iters, 0.3 s)
+  pc_sel_demo_filters_stretcher_19: excluded (0 iters, 0.3 s)
+  pc_sel_demo_filters_stretcher_2: valid alone
+  pc_sel_demo_filters_stretcher_20: valid alone
+  pc_sel_demo_filters_stretcher_21: valid alone
+  pc_sel_demo_filters_stretcher_22: valid alone
+  pc_sel_demo_filters_stretcher_23: valid alone
+  pc_sel_demo_filters_stretcher_24: valid alone
+  pc_sel_demo_filters_stretcher_25: valid alone
+  pc_sel_demo_filters_stretcher_26: valid alone
+  pc_sel_demo_filters_stretcher_27: valid alone
+  pc_sel_demo_filters_stretcher_28: excluded (0 iters, 0.2 s)
+  pc_sel_demo_filters_stretcher_29: excluded (0 iters, 0.2 s)
+  pc_sel_demo_filters_stretcher_3: valid alone
+  pc_sel_demo_filters_stretcher_30: excluded (0 iters, 0.2 s)
+  pc_sel_demo_filters_stretcher_31: excluded (0 iters, 0.2 s)
+  pc_sel_demo_filters_stretcher_32: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_stretcher_33: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_stretcher_34: excluded (0 iters, 0.2 s)
+  pc_sel_demo_filters_stretcher_35: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_stretcher_36: excluded (0 iters, 0.2 s)
+  pc_sel_demo_filters_stretcher_37: excluded (0 iters, 0.2 s)
+  pc_sel_demo_filters_stretcher_38: excluded (0 iters, 0.2 s)
+  pc_sel_demo_filters_stretcher_39: excluded (0 iters, 0.2 s)
+  pc_sel_demo_filters_stretcher_4: valid alone
+  pc_sel_demo_filters_stretcher_40: excluded (0 iters, 0.2 s)
+  pc_sel_demo_filters_stretcher_41: excluded (0 iters, 0.2 s)
+  pc_sel_demo_filters_stretcher_42: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_stretcher_43: excluded (0 iters, 0.1 s)
+  pc_sel_demo_filters_stretcher_5: valid alone
+  pc_sel_demo_filters_stretcher_6: valid alone
+  pc_sel_demo_filters_stretcher_7: valid alone
+  pc_sel_demo_filters_stretcher_8: valid alone
+  pc_sel_demo_filters_stretcher_9: valid alone
+  pc_sel_demo_filters_usec_pulser_0: valid alone
+  pc_sel_demo_filters_usec_pulser_1: valid alone
+  pc_sel_demo_filters_usec_pulser_10: valid alone
+  pc_sel_demo_filters_usec_pulser_11: rescued with ['pc_sel_demo_filters_usec_pulser_26'] (0 iters, 19.9 s)
+  pc_sel_demo_filters_usec_pulser_12: excluded (0 iters, 0.4 s)
+  pc_sel_demo_filters_usec_pulser_13: excluded (0 iters, 0.3 s)
+  pc_sel_demo_filters_usec_pulser_14: excluded (0 iters, 0.3 s)
+  pc_sel_demo_filters_usec_pulser_15: valid alone
+  pc_sel_demo_filters_usec_pulser_16: excluded (0 iters, 0.4 s)
+  pc_sel_demo_filters_usec_pulser_17: valid alone
+  pc_sel_demo_filters_usec_pulser_18: valid alone
+  pc_sel_demo_filters_usec_pulser_19: valid alone
+  pc_sel_demo_filters_usec_pulser_2: valid alone
+  pc_sel_demo_filters_usec_pulser_20: valid alone
+  pc_sel_demo_filters_usec_pulser_21: valid alone
+  pc_sel_demo_filters_usec_pulser_22: valid alone
+  pc_sel_demo_filters_usec_pulser_23: valid alone
+  pc_sel_demo_filters_usec_pulser_24: valid alone
+  pc_sel_demo_filters_usec_pulser_25: valid alone
+  pc_sel_demo_filters_usec_pulser_26: valid alone
+  pc_sel_demo_filters_usec_pulser_27: excluded (0 iters, 0.4 s)
+  pc_sel_demo_filters_usec_pulser_28: excluded (0 iters, 0.4 s)
+  pc_sel_demo_filters_usec_pulser_3: valid alone
+  pc_sel_demo_filters_usec_pulser_4: valid alone
+  pc_sel_demo_filters_usec_pulser_5: valid alone
+  pc_sel_demo_filters_usec_pulser_6: valid alone
+  pc_sel_demo_filters_usec_pulser_7: valid alone
+  pc_sel_demo_filters_usec_pulser_8: valid alone
+  pc_sel_demo_filters_usec_pulser_9: valid alone
+ScalableArbiterDemoFilters: {'excluded': 68, 'valid alone': 79, 'rescued': 2}; 72 traces; 84 s

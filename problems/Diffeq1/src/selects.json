@@ -1,0 +1,98 @@
+{
+ "pc_sel0": {
+  "module": "diffeq_paj_convert",
+  "muxed_select": "pc_sel0",
+  "type": "if(keep-false)",
+  "line": 20,
+  "golden": "golden/diffeq_paj_convert.sv",
+  "muxed": "muxed/diffeq_paj_convert_muxed.sv"
+ },
+ "pc_sel1": {
+  "module": "diffeq_paj_convert",
+  "muxed_select": "pc_sel1",
+  "type": "if(keep-true)",
+  "line": 20,
+  "golden": "golden/diffeq_paj_convert.sv",
+  "muxed": "muxed/diffeq_paj_convert_muxed.sv"
+ },
+ "pc_sel2": {
+  "module": "diffeq_paj_convert",
+  "muxed_select": "pc_sel2",
+  "type": "if(keep-false)",
+  "line": 26,
+  "golden": "golden/diffeq_paj_convert.sv",
+  "muxed": "muxed/diffeq_paj_convert_muxed.sv"
+ },
+ "pc_sel3": {
+  "module": "diffeq_paj_convert",
+  "muxed_select": "pc_sel3",
+  "type": "if(keep-true)",
+  "line": 26,
+  "golden": "golden/diffeq_paj_convert.sv",
+  "muxed": "muxed/diffeq_paj_convert_muxed.sv"
+ },
+ "pc_sel4": {
+  "module": "diffeq_paj_convert",
+  "muxed_select": "pc_sel4",
+  "type": "if(keep-false)",
+  "line": 32,
+  "golden": "golden/diffeq_paj_convert.sv",
+  "muxed": "muxed/diffeq_paj_convert_muxed.sv"
+ },
+ "pc_sel5": {
+  "module": "diffeq_paj_convert",
+  "muxed_select": "pc_sel5",
+  "type": "if(keep-true)",
+  "line": 32,
+  "golden": "golden/diffeq_paj_convert.sv",
+  "muxed": "muxed/diffeq_paj_convert_muxed.sv"
+ },
+ "pc_sel6": {
+  "module": "diffeq_paj_convert",
+  "muxed_select": "pc_sel6",
+  "type": "bitshrink",
+  "line": 13,
+  "golden": "golden/diffeq_paj_convert.sv",
+  "muxed": "muxed/diffeq_paj_convert_muxed.sv"
+ },
+ "pc_sel7": {
+  "module": "diffeq_paj_convert",
+  "muxed_select": "pc_sel7",
+  "type": "bitshrink",
+  "line": 14,
+  "golden": "golden/diffeq_paj_convert.sv",
+  "muxed": "muxed/diffeq_paj_convert_muxed.sv"
+ },
+ "pc_sel8": {
+  "module": "diffeq_paj_convert",
+  "muxed_select": "pc_sel8",
+  "type": "bitshrink",
+  "line": 15,
+  "golden": "golden/diffeq_paj_convert.sv",
+  "muxed": "muxed/diffeq_paj_convert_muxed.sv"
+ },
+ "pc_sel9": {
+  "module": "diffeq_paj_convert",
+  "muxed_select": "pc_sel9",
+  "type": "bitshrink",
+  "line": 16,
+  "golden": "golden/diffeq_paj_convert.sv",
+  "muxed": "muxed/diffeq_paj_convert_muxed.sv"
+ },
+ "pc_sel10": {
+  "module": "diffeq_paj_convert",
+  "muxed_select": "pc_sel10",
+  "type": "force-const(0)",
+  "line": 17,
+  "golden": "golden/diffeq_paj_convert.sv",
+  "muxed": "muxed/diffeq_paj_convert_muxed.sv"
+ },
+ "pc_sel11": {
+  "module": "diffeq_paj_convert",
+  "muxed_select": "pc_sel11",
+  "type": "force-const(1)",
+  "line": 17,
+  "golden": "golden/diffeq_paj_convert.sv",
+  "muxed": "muxed/diffeq_paj_convert_muxed.sv"
+ }
+}

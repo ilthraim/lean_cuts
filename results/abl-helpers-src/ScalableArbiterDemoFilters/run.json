@@ -1,0 +1,153 @@
+{
+ "name": "ScalableArbiterDemoFilters",
+ "tag": "abl-helpers-src",
+ "problem_sha256": "28733de308ba38fbe9b55a1657c212865097e57d8081210e2ff60548e9f0811b",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": true,
+ "auto_memory": false,
+ "condition": {
+  "helpers": true,
+  "source": true,
+  "persist": false
+ },
+ "started_utc": "2026-12-14T04:50:51+00:00",
+ "wall_s": 760.2,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 3.6822712,
+ "turns": 38,
+ "duration_ms": 755661,
+ "duration_api_ms": 428470,
+ "usage": {
+  "input_tokens": 40,
+  "cache_creation_input_tokens": 292191,
+  "cache_read_input_tokens": 1774716,
+  "output_tokens": 49482,
+  "output_tokens_details": {
+   "thinking_tokens": 27810
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 292191,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 40,
+   "outputTokens": 49482,
+   "cacheReadInputTokens": 1774716,
+   "cacheCreationInputTokens": 292191,
+   "webSearchRequests": 0,
+   "costUSD": 3.6822712,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 27810,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 292191,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 4,
+  "Glob": 1,
+  "Grep": 1,
+  "Edit": 17,
+  "ToolSearch": 1,
+  "mcp__lean-lsp__lean_diagnostic_messages": 13
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 5,
+ "proof_lines": 333,
+ "witness": {
+  "pc_sel_demo_filters_debouncer_0": 1,
+  "pc_sel_demo_filters_debouncer_2": 1,
+  "pc_sel_demo_filters_debouncer_4": 1,
+  "pc_sel_demo_filters_debouncer_6": 1,
+  "pc_sel_demo_filters_debouncer_8": 1,
+  "pc_sel_demo_filters_debouncer_21": 1,
+  "pc_sel_demo_filters_debouncer_23": 1,
+  "pc_sel_demo_filters_debouncer_24": 1,
+  "pc_sel_demo_filters_debouncer_26": 1,
+  "pc_sel_demo_filters_debouncer_27": 1,
+  "pc_sel_demo_filters_msec_pulser_0": 1,
+  "pc_sel_demo_filters_msec_pulser_2": 1,
+  "pc_sel_demo_filters_msec_pulser_4": 1,
+  "pc_sel_demo_filters_msec_pulser_6": 1,
+  "pc_sel_demo_filters_msec_pulser_8": 1,
+  "pc_sel_demo_filters_msec_pulser_11": 1,
+  "pc_sel_demo_filters_msec_pulser_17": 1,
+  "pc_sel_demo_filters_msec_pulser_19": 1,
+  "pc_sel_demo_filters_msec_pulser_20": 1,
+  "pc_sel_demo_filters_msec_pulser_22": 1,
+  "pc_sel_demo_filters_msec_pulser_23": 1,
+  "pc_sel_demo_filters_msec_pulser_26": 1,
+  "pc_sel_demo_filters_stretcher_0": 1,
+  "pc_sel_demo_filters_stretcher_2": 1,
+  "pc_sel_demo_filters_stretcher_4": 1,
+  "pc_sel_demo_filters_stretcher_6": 1,
+  "pc_sel_demo_filters_stretcher_8": 1,
+  "pc_sel_demo_filters_stretcher_20": 1,
+  "pc_sel_demo_filters_stretcher_22": 1,
+  "pc_sel_demo_filters_stretcher_23": 1,
+  "pc_sel_demo_filters_stretcher_25": 1,
+  "pc_sel_demo_filters_stretcher_26": 1,
+  "pc_sel_demo_filters_usec_pulser_0": 1,
+  "pc_sel_demo_filters_usec_pulser_2": 1,
+  "pc_sel_demo_filters_usec_pulser_4": 1,
+  "pc_sel_demo_filters_usec_pulser_6": 1,
+  "pc_sel_demo_filters_usec_pulser_8": 1,
+  "pc_sel_demo_filters_usec_pulser_11": 1,
+  "pc_sel_demo_filters_usec_pulser_15": 1,
+  "pc_sel_demo_filters_usec_pulser_17": 1,
+  "pc_sel_demo_filters_usec_pulser_19": 1,
+  "pc_sel_demo_filters_usec_pulser_20": 1,
+  "pc_sel_demo_filters_usec_pulser_22": 1,
+  "pc_sel_demo_filters_usec_pulser_23": 1,
+  "pc_sel_demo_filters_usec_pulser_26": 1
+ },
+ "objective": {
+  "card": 45
+ },
+ "versions": {
+  "repo_commit": "e85d0ae7cec4905c8bdafffc892ee73bdfc7bbf0",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles with no errors, no warnings and no `sorry`. `max_cut_set` is proved as `\u27e8witness, witness_max\u27e9`.\n\n**Largest cut set: 45 cuts (`witness`)**\n- **Selects the model never reads:** 37 cuts. Each same-node pair allows one of its two selects, so I took one per pair plus all the unpaired ones: debouncer 10, msec 10 (counting 11 below), stretcher 10, usec 10 (counting 11 below).\n- **Read selects that change nothing:**\n  - msec 11 + 26 and usec 11 + 26: with 26 on, the \"keep-true\" if-cut gives the original `out <= overflow`.\n  - usec 15: the usec enable is the constant 1, so forcing that `if` true changes nothing.\n- Every other read select is off, including all top-level `pc_sel0`\u2013`pc_sel5`.\n\n**Invariant:** `EqInv` says every golden register equals its muxed copy. It holds at power-up because `init` makes the two copies share state. `bv_decide` proves that one step preserves it and that it implies the check.\n\n**Refuting larger sets:** Every remaining read select must be 0 in any valid assignment. I proved this in four layers (L1\u2013L4), each from the output end of the design back toward its input. Each layer takes a handful of short concrete runs (2\u20137 cycles, starting from a hand-picked shared state such as a counter at its overflow value), unfolds them with `simp`, and passes the resulting constraints on the select bits to `bv_decide`. Selects already proved 0 in earlier layers are substituted first, so each layer's formulas stay small.\n- **L1:** debouncer 17/41/42, stretcher 14/15/16/42/43, `pc_sel4`/`pc_sel5`. These reach the check in one cycle.\n- **L2:** the debouncer and stretcher counter, edge-detect and out-update cuts, plus `pc_sel2`/`pc_sel3`.\n- **L3:** debouncer 19/20, stretcher 18/19, the msec pulser's output and counter cuts, and `pc_sel0`/`pc_sel1`.\n- **L4:** usec 12/13/16/27/28.\n\n`bv_decide` rejected the first versions of L2, L3 and L4 by finding select combinations that cancelled out on my runs: stretcher 34 masking 35, and msec or usec 11 (xor) combined with 12. One extra run in each case fixed it. The final count turns each admissibility pair into `a + b \u2264 1` (a small helper, `pair_iff`) and closes with `omega`. `witness_max` needed `set_option maxHeartbeats 4000000`, which is the allowed maximum."
+}

@@ -1,0 +1,16 @@
+{
+ "name": "Ctr",
+ "tag": "run1",
+ "model": "opus",
+ "status": "finished",
+ "wall_s": 32.2,
+ "cost_usd": 0.17880939999999995,
+ "turns": 11,
+ "accepted": true,
+ "reason": null,
+ "bv_decide_native": 2,
+ "proof_lines": 52,
+ "agent_summary": "`Problem.lean` now compiles with no errors and no diagnostics, and contains no `sorry`. The changes are only the replaced `sorry` and three helper theorems inserted before `max_cut_set`.\n\n**Maximal cut set:** `pc_sel0 = 1`, `pc_sel1 = 0` (one cut).\n\n**Why `pc_sel0` is safe:** the golden counter starts at 0 and goes back to 0 once it reaches 127, so it never goes above 127. That means bit 7 is always 0. The `pc_sel0` cut forces bit 7 of `q` to 0 before it is used, which changes nothing.\n\n**Invariant (`good_valid`):** `g.q = m.q \u2227 g.q < 128`, proved with `Miter.valid_of_inv`.\n- It holds at power-up because both registers start at 0.\n- Each step preserves it, and it implies the check. Both of these were proved by `bv_decide` once the step and check functions were unfolded.\n\n**Refuting the larger set (`sel1_invalid`):** any assignment with `pc_sel1 = 1` forces `done = 1`. But on cycle 0 the golden `q` is 0, so `done_orig = 0` and the check fails. I used all-zero inputs (the inputs don't matter on cycle 0) and specialised `Valid` to cycle 0; `decide` then covers both values of `pc_sel0`. So only assignments with `pc_sel1 = 0` can be valid. Those have at most one cut, which makes `{pc_sel0}` maximal. In particular, the only assignment with two cuts is invalid.",
+ "archive": true,
+ "note": "run before the repository split: older prompt (no witness), default effort, older Gen file header; witness, if present, read off solution.lean by hand"
+}

@@ -1,0 +1,6 @@
+FastAntilog: 4 selects, 0 exclusive pairs, depth 10, built in 0 s
+  pc_sel0: excluded (0 iters, 0.1 s)
+  pc_sel1: excluded (0 iters, 0.1 s)
+  pc_sel2: excluded (0 iters, 0.0 s)
+  pc_sel3: excluded (0 iters, 0.1 s)
+FastAntilog: {'excluded': 4}; 4 traces; 0 s

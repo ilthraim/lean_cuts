@@ -1,0 +1,103 @@
+{
+ "name": "Diffeq2",
+ "tag": "model-gpt-6-luna",
+ "problem_sha256": "6e48fa7cae46b95e3147bfe5421e41f047df2457ba828dcf85977044cf035f84",
+ "model_requested": "gpt-6-luna",
+ "effort": "default",
+ "models_used": [
+  "gpt-6-luna"
+ ],
+ "budget_usd": 10.0,
+ "max_turns": 100,
+ "timeout_s": 1800,
+ "isolate_config": true,
+ "auto_memory": false,
+ "condition": {
+  "helpers": false,
+  "source": false,
+  "persist": false
+ },
+ "started_utc": "2026-12-15T00:30:54+00:00",
+ "wall_s": 69.7,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 1,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 0.1741552,
+ "turns": 12,
+ "duration_ms": 65593,
+ "duration_api_ms": 57533,
+ "usage": {
+  "input_tokens": 1992,
+  "cache_creation_input_tokens": 48012,
+  "cache_read_input_tokens": 105212,
+  "output_tokens": 3962,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "gpt-6-luna": {
+   "inputTokens": 1992,
+   "outputTokens": 3962,
+   "cacheReadInputTokens": 105212,
+   "cacheCreationInputTokens": 48012,
+   "webSearchRequests": 0,
+   "costUSD": 0.1741552,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 32000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "gpt-6-luna",
+   "provider": "firstParty",
+   "costBasis": "unknown"
+  }
+ },
+ "tool_calls": {
+  "Read": 2,
+  "ToolSearch": 2,
+  "mcp__lean-lsp__lean_declaration_file": 1,
+  "Edit": 4,
+  "mcp__lean-lsp__lean_diagnostic_messages": 1,
+  "mcp__lean-lsp__lean_run_code": 1
+ },
+ "paths_outside_scratch": [],
+ "accepted": false,
+ "reason": "forbidden token `sorry` at line 99",
+ "axioms": null,
+ "bv_decide_native": null,
+ "proof_lines": null,
+ "witness": null,
+ "objective": null,
+ "solution_scrubbed": false,
+ "versions": {
+  "repo_commit": "59aa2d0602fc16c18d6a31ab14a90aea72b49842",
+  "repo_dirty": true,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "I couldn\u2019t complete the proof. `Problem.lean` still contains a `sorry` in `witness_max`, so the checker requirements are not met."
+}

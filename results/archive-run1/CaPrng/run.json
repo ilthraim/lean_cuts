@@ -1,0 +1,16 @@
+{
+ "name": "CaPrng",
+ "tag": "run1",
+ "model": "opus",
+ "status": "finished",
+ "wall_s": 150.9,
+ "cost_usd": 0.7095852,
+ "turns": 10,
+ "accepted": true,
+ "reason": null,
+ "bv_decide_native": 3,
+ "proof_lines": 80,
+ "agent_summary": "lects at 0, `bv_decide` shows that one step preserves it and that it implies `check`.\n\n**Refuting the larger sets:** the helper lemma `all_zero` shows that any admissible, valid `sel` has every bit at 0. It feeds `Valid` eight concrete runs, all with zero `x*` inputs. Each run gives a check equation in which the select bits are still free variables. `bv_decide` then solves all of them together, along with the admissibility facts, so every combination of cuts is covered at once without splitting into cases:\n- **Cycle 0**, state `0x80000000`: refutes sel10, because cutting bit 31 shows up in the check immediately.\n- **Reset** (`reset_n = 0`), state `1`, rule `0xFF`: refutes sel0.\n- **Hold** (no controls set): refutes sel1, sel5 and sel9.\n- **`next_pattern` only**: refutes sel4, sel7, sel8 and sel14.\n- **`load_init_pattern` only**: refutes sel6 and sel15.\n- **State all ones, rule `0x80`, `next_pattern`**: refutes sel12.\n- **Two-cycle runs**, loading a new update rule and then not loading one, each followed by `next_pattern`: refute sel2 and sel3.\n\n`max_cut_set` then turns these into the card bound by rewriting every bit to 0 and evaluating `card`.\n\n`lean_verify` lists three extra axioms besides the standard ones (`propext`, `Classical.choice`, `Quot.sound`). They are named `..._native.bv_decide.ax_*` and are what `bv_decide` generates when its native certificate check is used. They come only from `bv_decide`, which the hints allow, and no forbidden construct appears in the file.",
+ "archive": true,
+ "note": "run before the repository split: older prompt (no witness), default effort, older Gen file header; witness, if present, read off solution.lean by hand"
+}

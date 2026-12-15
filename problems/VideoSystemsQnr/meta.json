@@ -1,0 +1,254 @@
+{
+ "design": "opencores__video_systems_qnr",
+ "btor": "miter.btor",
+ "info": "miter.info",
+ "pin_zero": [
+  "pc_sel_jpeg_qnr_divider_divider_20",
+  "pc_sel_jpeg_qnr_divider_divider_21",
+  "pc_sel_jpeg_qnr_divider_divider_22",
+  "pc_sel_jpeg_qnr_divider_divider_23"
+ ],
+ "exclusive": [
+  [
+   "pc_sel0",
+   "pc_sel1"
+  ],
+  [
+   "pc_sel2",
+   "pc_sel3"
+  ],
+  [
+   "pc_sel4",
+   "pc_sel5"
+  ],
+  [
+   "pc_sel6",
+   "pc_sel7"
+  ],
+  [
+   "pc_sel8",
+   "pc_sel9"
+  ],
+  [
+   "pc_sel10",
+   "pc_sel11"
+  ],
+  [
+   "pc_sel_jpeg_qnr_divider_0",
+   "pc_sel_jpeg_qnr_divider_1"
+  ],
+  [
+   "pc_sel_jpeg_qnr_divider_2",
+   "pc_sel_jpeg_qnr_divider_3"
+  ],
+  [
+   "pc_sel_jpeg_qnr_divider_4",
+   "pc_sel_jpeg_qnr_divider_5"
+  ],
+  [
+   "pc_sel_jpeg_qnr_divider_6",
+   "pc_sel_jpeg_qnr_divider_7"
+  ],
+  [
+   "pc_sel_jpeg_qnr_divider_8",
+   "pc_sel_jpeg_qnr_divider_9"
+  ],
+  [
+   "pc_sel_jpeg_qnr_divider_10",
+   "pc_sel_jpeg_qnr_divider_11"
+  ],
+  [
+   "pc_sel_jpeg_qnr_divider_12",
+   "pc_sel_jpeg_qnr_divider_13"
+  ],
+  [
+   "pc_sel_jpeg_qnr_divider_19",
+   "pc_sel_jpeg_qnr_divider_20"
+  ],
+  [
+   "pc_sel_jpeg_qnr_divider_21",
+   "pc_sel_jpeg_qnr_divider_22"
+  ],
+  [
+   "pc_sel_jpeg_qnr_divider_divider_0",
+   "pc_sel_jpeg_qnr_divider_divider_1"
+  ],
+  [
+   "pc_sel_jpeg_qnr_divider_divider_2",
+   "pc_sel_jpeg_qnr_divider_divider_3"
+  ],
+  [
+   "pc_sel_jpeg_qnr_divider_divider_4",
+   "pc_sel_jpeg_qnr_divider_divider_5"
+  ],
+  [
+   "pc_sel_jpeg_qnr_divider_divider_6",
+   "pc_sel_jpeg_qnr_divider_divider_7"
+  ],
+  [
+   "pc_sel_jpeg_qnr_divider_divider_8",
+   "pc_sel_jpeg_qnr_divider_divider_9"
+  ],
+  [
+   "pc_sel_jpeg_qnr_divider_divider_10",
+   "pc_sel_jpeg_qnr_divider_divider_11"
+  ],
+  [
+   "pc_sel_jpeg_qnr_divider_divider_12",
+   "pc_sel_jpeg_qnr_divider_divider_13"
+  ],
+  [
+   "pc_sel_jpeg_qnr_divider_divider_14",
+   "pc_sel_jpeg_qnr_divider_divider_15"
+  ],
+  [
+   "pc_sel_jpeg_qnr_divider_divider_16",
+   "pc_sel_jpeg_qnr_divider_divider_17"
+  ],
+  [
+   "pc_sel_jpeg_qnr_divider_divider_18",
+   "pc_sel_jpeg_qnr_divider_divider_19"
+  ]
+ ],
+ "selects": [
+  "pc_sel0",
+  "pc_sel1",
+  "pc_sel2",
+  "pc_sel3",
+  "pc_sel4",
+  "pc_sel5",
+  "pc_sel6",
+  "pc_sel7",
+  "pc_sel8",
+  "pc_sel9",
+  "pc_sel10",
+  "pc_sel11",
+  "pc_sel12",
+  "pc_sel13",
+  "pc_sel14",
+  "pc_sel15",
+  "pc_sel16",
+  "pc_sel_jpeg_qnr_divider_0",
+  "pc_sel_jpeg_qnr_divider_1",
+  "pc_sel_jpeg_qnr_divider_2",
+  "pc_sel_jpeg_qnr_divider_3",
+  "pc_sel_jpeg_qnr_divider_4",
+  "pc_sel_jpeg_qnr_divider_5",
+  "pc_sel_jpeg_qnr_divider_6",
+  "pc_sel_jpeg_qnr_divider_7",
+  "pc_sel_jpeg_qnr_divider_8",
+  "pc_sel_jpeg_qnr_divider_9",
+  "pc_sel_jpeg_qnr_divider_10",
+  "pc_sel_jpeg_qnr_divider_11",
+  "pc_sel_jpeg_qnr_divider_12",
+  "pc_sel_jpeg_qnr_divider_13",
+  "pc_sel_jpeg_qnr_divider_14",
+  "pc_sel_jpeg_qnr_divider_15",
+  "pc_sel_jpeg_qnr_divider_16",
+  "pc_sel_jpeg_qnr_divider_17",
+  "pc_sel_jpeg_qnr_divider_18",
+  "pc_sel_jpeg_qnr_divider_19",
+  "pc_sel_jpeg_qnr_divider_20",
+  "pc_sel_jpeg_qnr_divider_21",
+  "pc_sel_jpeg_qnr_divider_22",
+  "pc_sel_jpeg_qnr_divider_divider_0",
+  "pc_sel_jpeg_qnr_divider_divider_1",
+  "pc_sel_jpeg_qnr_divider_divider_2",
+  "pc_sel_jpeg_qnr_divider_divider_3",
+  "pc_sel_jpeg_qnr_divider_divider_4",
+  "pc_sel_jpeg_qnr_divider_divider_5",
+  "pc_sel_jpeg_qnr_divider_divider_6",
+  "pc_sel_jpeg_qnr_divider_divider_7",
+  "pc_sel_jpeg_qnr_divider_divider_8",
+  "pc_sel_jpeg_qnr_divider_divider_9",
+  "pc_sel_jpeg_qnr_divider_divider_10",
+  "pc_sel_jpeg_qnr_divider_divider_11",
+  "pc_sel_jpeg_qnr_divider_divider_12",
+  "pc_sel_jpeg_qnr_divider_divider_13",
+  "pc_sel_jpeg_qnr_divider_divider_14",
+  "pc_sel_jpeg_qnr_divider_divider_15",
+  "pc_sel_jpeg_qnr_divider_divider_16",
+  "pc_sel_jpeg_qnr_divider_divider_17",
+  "pc_sel_jpeg_qnr_divider_divider_18",
+  "pc_sel_jpeg_qnr_divider_divider_19",
+  "pc_sel_jpeg_qnr_divider_divider_24",
+  "pc_sel_jpeg_qnr_divider_divider_25"
+ ],
+ "cuts": {
+  "pc_sel0": "jpeg_qnr cut 0: if(keep-false), line 21",
+  "pc_sel1": "jpeg_qnr cut 1: if(keep-true), line 21",
+  "pc_sel2": "jpeg_qnr cut 2: if(keep-false), line 24",
+  "pc_sel3": "jpeg_qnr cut 3: if(keep-true), line 24",
+  "pc_sel4": "jpeg_qnr cut 4: if(keep-false), line 41",
+  "pc_sel5": "jpeg_qnr cut 5: if(keep-true), line 41",
+  "pc_sel6": "jpeg_qnr cut 6: if(keep-false), line 42",
+  "pc_sel7": "jpeg_qnr cut 7: if(keep-true), line 42",
+  "pc_sel8": "jpeg_qnr cut 8: if(keep-false), line 43",
+  "pc_sel9": "jpeg_qnr cut 9: if(keep-true), line 43",
+  "pc_sel10": "jpeg_qnr cut 10: if(keep-false), line 61",
+  "pc_sel11": "jpeg_qnr cut 11: if(keep-true), line 61",
+  "pc_sel12": "jpeg_qnr cut 12: bitshrink, line 12",
+  "pc_sel13": "jpeg_qnr cut 13: bitshrink, line 13",
+  "pc_sel14": "jpeg_qnr cut 14: bitshrink, line 14",
+  "pc_sel15": "jpeg_qnr cut 15: bitshrink, line 15",
+  "pc_sel16": "jpeg_qnr cut 16: bitshrink, line 16",
+  "pc_sel_jpeg_qnr_divider_0": "jpeg_qnr_divider cut 0: if(keep-false), line 20",
+  "pc_sel_jpeg_qnr_divider_1": "jpeg_qnr_divider cut 1: if(keep-true), line 20",
+  "pc_sel_jpeg_qnr_divider_2": "jpeg_qnr_divider cut 2: if(keep-false), line 25",
+  "pc_sel_jpeg_qnr_divider_3": "jpeg_qnr_divider cut 3: if(keep-true), line 25",
+  "pc_sel_jpeg_qnr_divider_4": "jpeg_qnr_divider cut 4: if(keep-false), line 26",
+  "pc_sel_jpeg_qnr_divider_5": "jpeg_qnr_divider cut 5: if(keep-true), line 26",
+  "pc_sel_jpeg_qnr_divider_6": "jpeg_qnr_divider cut 6: if(keep-false), line 36",
+  "pc_sel_jpeg_qnr_divider_7": "jpeg_qnr_divider cut 7: if(keep-true), line 36",
+  "pc_sel_jpeg_qnr_divider_8": "jpeg_qnr_divider cut 8: if(keep-false), line 54",
+  "pc_sel_jpeg_qnr_divider_9": "jpeg_qnr_divider cut 9: if(keep-true), line 54",
+  "pc_sel_jpeg_qnr_divider_10": "jpeg_qnr_divider cut 10: if(keep-false), line 55",
+  "pc_sel_jpeg_qnr_divider_11": "jpeg_qnr_divider cut 11: if(keep-true), line 55",
+  "pc_sel_jpeg_qnr_divider_12": "jpeg_qnr_divider cut 12: if(keep-false), line 66",
+  "pc_sel_jpeg_qnr_divider_13": "jpeg_qnr_divider cut 13: if(keep-true), line 66",
+  "pc_sel_jpeg_qnr_divider_14": "jpeg_qnr_divider cut 14: bitshrink, line 12",
+  "pc_sel_jpeg_qnr_divider_15": "jpeg_qnr_divider cut 15: bitshrink, line 13",
+  "pc_sel_jpeg_qnr_divider_16": "jpeg_qnr_divider cut 16: bitshrink, line 14",
+  "pc_sel_jpeg_qnr_divider_17": "jpeg_qnr_divider cut 17: bitshrink, line 15",
+  "pc_sel_jpeg_qnr_divider_18": "jpeg_qnr_divider cut 18: bitshrink, line 16",
+  "pc_sel_jpeg_qnr_divider_19": "jpeg_qnr_divider cut 19: force-const(0), line 17",
+  "pc_sel_jpeg_qnr_divider_20": "jpeg_qnr_divider cut 20: force-const(1), line 17",
+  "pc_sel_jpeg_qnr_divider_21": "jpeg_qnr_divider cut 21: force-const(0), line 18",
+  "pc_sel_jpeg_qnr_divider_22": "jpeg_qnr_divider cut 22: force-const(1), line 18",
+  "pc_sel_jpeg_qnr_divider_divider_0": "jpeg_qnr_divider_divider cut 0: if(keep-false), line 13",
+  "pc_sel_jpeg_qnr_divider_divider_1": "jpeg_qnr_divider_divider cut 1: if(keep-true), line 13",
+  "pc_sel_jpeg_qnr_divider_divider_2": "jpeg_qnr_divider_divider cut 2: if(keep-false), line 26",
+  "pc_sel_jpeg_qnr_divider_divider_3": "jpeg_qnr_divider_divider cut 3: if(keep-true), line 26",
+  "pc_sel_jpeg_qnr_divider_divider_4": "jpeg_qnr_divider_divider cut 4: if(keep-false), line 48",
+  "pc_sel_jpeg_qnr_divider_divider_5": "jpeg_qnr_divider_divider cut 5: if(keep-true), line 48",
+  "pc_sel_jpeg_qnr_divider_divider_6": "jpeg_qnr_divider_divider cut 6: if(keep-false), line 58",
+  "pc_sel_jpeg_qnr_divider_divider_7": "jpeg_qnr_divider_divider cut 7: if(keep-true), line 58",
+  "pc_sel_jpeg_qnr_divider_divider_8": "jpeg_qnr_divider_divider cut 8: if(keep-false), line 68",
+  "pc_sel_jpeg_qnr_divider_divider_9": "jpeg_qnr_divider_divider cut 9: if(keep-true), line 68",
+  "pc_sel_jpeg_qnr_divider_divider_10": "jpeg_qnr_divider_divider cut 10: if(keep-false), line 79",
+  "pc_sel_jpeg_qnr_divider_divider_11": "jpeg_qnr_divider_divider cut 11: if(keep-true), line 79",
+  "pc_sel_jpeg_qnr_divider_divider_12": "jpeg_qnr_divider_divider cut 12: if(keep-false), line 87",
+  "pc_sel_jpeg_qnr_divider_divider_13": "jpeg_qnr_divider_divider cut 13: if(keep-true), line 87",
+  "pc_sel_jpeg_qnr_divider_divider_14": "jpeg_qnr_divider_divider cut 14: if(keep-false), line 92",
+  "pc_sel_jpeg_qnr_divider_divider_15": "jpeg_qnr_divider_divider cut 15: if(keep-true), line 92",
+  "pc_sel_jpeg_qnr_divider_divider_16": "jpeg_qnr_divider_divider cut 16: if(keep-false), line 97",
+  "pc_sel_jpeg_qnr_divider_divider_17": "jpeg_qnr_divider_divider cut 17: if(keep-true), line 97",
+  "pc_sel_jpeg_qnr_divider_divider_18": "jpeg_qnr_divider_divider cut 18: if(keep-false), line 102",
+  "pc_sel_jpeg_qnr_divider_divider_19": "jpeg_qnr_divider_divider cut 19: if(keep-true), line 102",
+  "pc_sel_jpeg_qnr_divider_divider_20": "jpeg_qnr_divider_divider cut 20: bitshrink, line 24",
+  "pc_sel_jpeg_qnr_divider_divider_21": "jpeg_qnr_divider_divider cut 21: bitshrink, line 35",
+  "pc_sel_jpeg_qnr_divider_divider_22": "jpeg_qnr_divider_divider cut 22: bitshrink, line 36",
+  "pc_sel_jpeg_qnr_divider_divider_23": "jpeg_qnr_divider_divider cut 23: bitshrink, line 37",
+  "pc_sel_jpeg_qnr_divider_divider_24": "jpeg_qnr_divider_divider cut 24: bitshrink, line 38",
+  "pc_sel_jpeg_qnr_divider_divider_25": "jpeg_qnr_divider_divider cut 25: bitshrink, line 39"
+ },
+ "control_net": [],
+ "registers_dropped": [],
+ "nodes": 1051,
+ "states": 88,
+ "inputs": 73,
+ "cegis_comb": {
+  "searched": 62,
+  "in_set": 13
+ }
+}

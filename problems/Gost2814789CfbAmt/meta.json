@@ -1,0 +1,297 @@
+{
+ "design": "opencores__gost28147-89__cfb",
+ "btor": "miter.btor",
+ "info": "miter.info",
+ "pin_zero": [],
+ "exclusive": [
+  [
+   "pc_sel0",
+   "pc_sel1"
+  ],
+  [
+   "pc_sel2",
+   "pc_sel3"
+  ],
+  [
+   "pc_sel4",
+   "pc_sel5"
+  ],
+  [
+   "pc_sel6",
+   "pc_sel7"
+  ],
+  [
+   "pc_sel11",
+   "pc_sel12"
+  ],
+  [
+   "pc_sel13",
+   "pc_sel14"
+  ],
+  [
+   "pc_sel15",
+   "pc_sel16"
+  ],
+  [
+   "pc_sel17",
+   "pc_sel18"
+  ],
+  [
+   "pc_sel19",
+   "pc_sel20"
+  ],
+  [
+   "pc_sel21",
+   "pc_sel22"
+  ],
+  [
+   "pc_sel23",
+   "pc_sel24"
+  ],
+  [
+   "pc_sel25",
+   "pc_sel26"
+  ],
+  [
+   "pc_sel27",
+   "pc_sel28"
+  ],
+  [
+   "pc_sel29",
+   "pc_sel30"
+  ],
+  [
+   "pc_sel31",
+   "pc_sel32"
+  ],
+  [
+   "pc_sel_gost89_cfb_ecb_encrypt_0",
+   "pc_sel_gost89_cfb_ecb_encrypt_1"
+  ],
+  [
+   "pc_sel_gost89_cfb_ecb_encrypt_2",
+   "pc_sel_gost89_cfb_ecb_encrypt_3"
+  ],
+  [
+   "pc_sel_gost89_cfb_ecb_encrypt_4",
+   "pc_sel_gost89_cfb_ecb_encrypt_5"
+  ],
+  [
+   "pc_sel_gost89_cfb_ecb_encrypt_6",
+   "pc_sel_gost89_cfb_ecb_encrypt_7"
+  ],
+  [
+   "pc_sel_gost89_cfb_ecb_encrypt_8",
+   "pc_sel_gost89_cfb_ecb_encrypt_9"
+  ],
+  [
+   "pc_sel_gost89_cfb_ecb_encrypt_10",
+   "pc_sel_gost89_cfb_ecb_encrypt_11"
+  ],
+  [
+   "pc_sel_gost89_cfb_ecb_encrypt_18",
+   "pc_sel_gost89_cfb_ecb_encrypt_19"
+  ],
+  [
+   "pc_sel_gost89_cfb_ecb_encrypt_20",
+   "pc_sel_gost89_cfb_ecb_encrypt_21"
+  ],
+  [
+   "pc_sel_gost89_cfb_ecb_encrypt_22",
+   "pc_sel_gost89_cfb_ecb_encrypt_23"
+  ],
+  [
+   "pc_sel_gost89_cfb_ecb_encrypt_rnd_2",
+   "pc_sel_gost89_cfb_ecb_encrypt_rnd_3"
+  ],
+  [
+   "pc_sel_gost89_cfb_ecb_encrypt_rnd_4",
+   "pc_sel_gost89_cfb_ecb_encrypt_rnd_5"
+  ]
+ ],
+ "selects": [
+  "pc_sel0",
+  "pc_sel1",
+  "pc_sel2",
+  "pc_sel3",
+  "pc_sel4",
+  "pc_sel5",
+  "pc_sel6",
+  "pc_sel7",
+  "pc_sel8",
+  "pc_sel9",
+  "pc_sel10",
+  "pc_sel11",
+  "pc_sel12",
+  "pc_sel13",
+  "pc_sel14",
+  "pc_sel15",
+  "pc_sel16",
+  "pc_sel17",
+  "pc_sel18",
+  "pc_sel19",
+  "pc_sel20",
+  "pc_sel21",
+  "pc_sel22",
+  "pc_sel23",
+  "pc_sel24",
+  "pc_sel25",
+  "pc_sel26",
+  "pc_sel27",
+  "pc_sel28",
+  "pc_sel29",
+  "pc_sel30",
+  "pc_sel31",
+  "pc_sel32",
+  "pc_sel_gost89_cfb_ecb_encrypt_0",
+  "pc_sel_gost89_cfb_ecb_encrypt_1",
+  "pc_sel_gost89_cfb_ecb_encrypt_2",
+  "pc_sel_gost89_cfb_ecb_encrypt_3",
+  "pc_sel_gost89_cfb_ecb_encrypt_4",
+  "pc_sel_gost89_cfb_ecb_encrypt_5",
+  "pc_sel_gost89_cfb_ecb_encrypt_6",
+  "pc_sel_gost89_cfb_ecb_encrypt_7",
+  "pc_sel_gost89_cfb_ecb_encrypt_8",
+  "pc_sel_gost89_cfb_ecb_encrypt_9",
+  "pc_sel_gost89_cfb_ecb_encrypt_10",
+  "pc_sel_gost89_cfb_ecb_encrypt_11",
+  "pc_sel_gost89_cfb_ecb_encrypt_12",
+  "pc_sel_gost89_cfb_ecb_encrypt_13",
+  "pc_sel_gost89_cfb_ecb_encrypt_14",
+  "pc_sel_gost89_cfb_ecb_encrypt_15",
+  "pc_sel_gost89_cfb_ecb_encrypt_16",
+  "pc_sel_gost89_cfb_ecb_encrypt_17",
+  "pc_sel_gost89_cfb_ecb_encrypt_18",
+  "pc_sel_gost89_cfb_ecb_encrypt_19",
+  "pc_sel_gost89_cfb_ecb_encrypt_20",
+  "pc_sel_gost89_cfb_ecb_encrypt_21",
+  "pc_sel_gost89_cfb_ecb_encrypt_22",
+  "pc_sel_gost89_cfb_ecb_encrypt_23",
+  "pc_sel_gost89_cfb_ecb_encrypt_rnd_0",
+  "pc_sel_gost89_cfb_ecb_encrypt_rnd_1",
+  "pc_sel_gost89_cfb_ecb_encrypt_rnd_2",
+  "pc_sel_gost89_cfb_ecb_encrypt_rnd_3",
+  "pc_sel_gost89_cfb_ecb_encrypt_rnd_4",
+  "pc_sel_gost89_cfb_ecb_encrypt_rnd_5"
+ ],
+ "cuts": {
+  "pc_sel0": "gost89_cfb cut 0: if(keep-false), line 31",
+  "pc_sel1": "gost89_cfb cut 1: if(keep-true), line 31",
+  "pc_sel2": "gost89_cfb cut 2: if(keep-false), line 35",
+  "pc_sel3": "gost89_cfb cut 3: if(keep-true), line 35",
+  "pc_sel4": "gost89_cfb cut 4: if(keep-false), line 39",
+  "pc_sel5": "gost89_cfb cut 5: if(keep-true), line 39",
+  "pc_sel6": "gost89_cfb cut 6: if(keep-false), line 40",
+  "pc_sel7": "gost89_cfb cut 7: if(keep-true), line 40",
+  "pc_sel8": "gost89_cfb cut 8: bitshrink, line 12, removes 63 bits",
+  "pc_sel9": "gost89_cfb cut 9: bitshrink, line 13, removes 63 bits",
+  "pc_sel10": "gost89_cfb cut 10: bitshrink, line 14, removes 63 bits",
+  "pc_sel11": "gost89_cfb cut 11: binop(land,keep-left), line 18",
+  "pc_sel12": "gost89_cfb cut 12: binop(land,keep-right), line 18",
+  "pc_sel13": "gost89_cfb cut 13: binop(land,keep-left), line 31",
+  "pc_sel14": "gost89_cfb cut 14: binop(land,keep-right), line 31",
+  "pc_sel15": "gost89_cfb cut 15: binop(and,keep-left), line 35",
+  "pc_sel16": "gost89_cfb cut 16: binop(and,keep-right), line 35",
+  "pc_sel17": "gost89_cfb cut 17: binop(land,keep-left), line 39",
+  "pc_sel18": "gost89_cfb cut 18: binop(land,keep-right), line 39",
+  "pc_sel19": "gost89_cfb cut 19: binop(land,keep-left), line 39",
+  "pc_sel20": "gost89_cfb cut 20: binop(land,keep-right), line 39",
+  "pc_sel21": "gost89_cfb cut 21: binop(land,keep-left), line 39",
+  "pc_sel22": "gost89_cfb cut 22: binop(land,keep-right), line 39",
+  "pc_sel23": "gost89_cfb cut 23: binop(xor,keep-left), line 44",
+  "pc_sel24": "gost89_cfb cut 24: binop(xor,keep-right), line 44",
+  "pc_sel25": "gost89_cfb cut 25: binop(xor,keep-left), line 46",
+  "pc_sel26": "gost89_cfb cut 26: binop(xor,keep-right), line 46",
+  "pc_sel27": "gost89_cfb cut 27: force-const(0), line 15",
+  "pc_sel28": "gost89_cfb cut 28: force-const(1), line 15",
+  "pc_sel29": "gost89_cfb cut 29: force-const(0), line 16",
+  "pc_sel30": "gost89_cfb cut 30: force-const(1), line 16",
+  "pc_sel31": "gost89_cfb cut 31: force-const(0), line 17",
+  "pc_sel32": "gost89_cfb cut 32: force-const(1), line 17",
+  "pc_sel_gost89_cfb_ecb_encrypt_0": "gost89_cfb_ecb_encrypt cut 0: if(keep-false), line 28",
+  "pc_sel_gost89_cfb_ecb_encrypt_1": "gost89_cfb_ecb_encrypt cut 1: if(keep-true), line 28",
+  "pc_sel_gost89_cfb_ecb_encrypt_2": "gost89_cfb_ecb_encrypt cut 2: if(keep-false), line 34",
+  "pc_sel_gost89_cfb_ecb_encrypt_3": "gost89_cfb_ecb_encrypt cut 3: if(keep-true), line 34",
+  "pc_sel_gost89_cfb_ecb_encrypt_4": "gost89_cfb_ecb_encrypt cut 4: if(keep-false), line 38",
+  "pc_sel_gost89_cfb_ecb_encrypt_5": "gost89_cfb_ecb_encrypt cut 5: if(keep-true), line 38",
+  "pc_sel_gost89_cfb_ecb_encrypt_6": "gost89_cfb_ecb_encrypt cut 6: if(keep-false), line 39",
+  "pc_sel_gost89_cfb_ecb_encrypt_7": "gost89_cfb_ecb_encrypt cut 7: if(keep-true), line 39",
+  "pc_sel_gost89_cfb_ecb_encrypt_8": "gost89_cfb_ecb_encrypt cut 8: if(keep-false), line 42",
+  "pc_sel_gost89_cfb_ecb_encrypt_9": "gost89_cfb_ecb_encrypt cut 9: if(keep-true), line 42",
+  "pc_sel_gost89_cfb_ecb_encrypt_10": "gost89_cfb_ecb_encrypt cut 10: if(keep-false), line 46",
+  "pc_sel_gost89_cfb_ecb_encrypt_11": "gost89_cfb_ecb_encrypt cut 11: if(keep-true), line 46",
+  "pc_sel_gost89_cfb_ecb_encrypt_12": "gost89_cfb_ecb_encrypt cut 12: bitshrink, line 12, removes 5 bits",
+  "pc_sel_gost89_cfb_ecb_encrypt_13": "gost89_cfb_ecb_encrypt cut 13: bitshrink, line 13, removes 31 bits",
+  "pc_sel_gost89_cfb_ecb_encrypt_14": "gost89_cfb_ecb_encrypt cut 14: bitshrink, line 14, removes 31 bits",
+  "pc_sel_gost89_cfb_ecb_encrypt_15": "gost89_cfb_ecb_encrypt cut 15: bitshrink, line 15, removes 31 bits",
+  "pc_sel_gost89_cfb_ecb_encrypt_16": "gost89_cfb_ecb_encrypt cut 16: bitshrink, line 16, removes 31 bits",
+  "pc_sel_gost89_cfb_ecb_encrypt_17": "gost89_cfb_ecb_encrypt cut 17: bitshrink, line 17, removes 31 bits",
+  "pc_sel_gost89_cfb_ecb_encrypt_18": "gost89_cfb_ecb_encrypt cut 18: binop(land,keep-left), line 34",
+  "pc_sel_gost89_cfb_ecb_encrypt_19": "gost89_cfb_ecb_encrypt cut 19: binop(land,keep-right), line 34",
+  "pc_sel_gost89_cfb_ecb_encrypt_20": "gost89_cfb_ecb_encrypt cut 20: binop(land,keep-left), line 38",
+  "pc_sel_gost89_cfb_ecb_encrypt_21": "gost89_cfb_ecb_encrypt cut 21: binop(land,keep-right), line 38",
+  "pc_sel_gost89_cfb_ecb_encrypt_22": "gost89_cfb_ecb_encrypt cut 22: binop(land,keep-left), line 42",
+  "pc_sel_gost89_cfb_ecb_encrypt_23": "gost89_cfb_ecb_encrypt cut 23: binop(land,keep-right), line 42",
+  "pc_sel_gost89_cfb_ecb_encrypt_rnd_0": "gost89_cfb_ecb_encrypt_rnd cut 0: bitshrink, line 11, removes 31 bits",
+  "pc_sel_gost89_cfb_ecb_encrypt_rnd_1": "gost89_cfb_ecb_encrypt_rnd cut 1: bitshrink, line 12, removes 31 bits",
+  "pc_sel_gost89_cfb_ecb_encrypt_rnd_2": "gost89_cfb_ecb_encrypt_rnd cut 2: binop(xor,keep-left), line 54",
+  "pc_sel_gost89_cfb_ecb_encrypt_rnd_3": "gost89_cfb_ecb_encrypt_rnd cut 3: binop(xor,keep-right), line 54",
+  "pc_sel_gost89_cfb_ecb_encrypt_rnd_4": "gost89_cfb_ecb_encrypt_rnd cut 4: binop(xor,keep-left), line 55",
+  "pc_sel_gost89_cfb_ecb_encrypt_rnd_5": "gost89_cfb_ecb_encrypt_rnd cut 5: binop(xor,keep-right), line 55"
+ },
+ "shrink": {
+  "pc_sel8": {
+   "amount": 63,
+   "width": 64
+  },
+  "pc_sel9": {
+   "amount": 63,
+   "width": 64
+  },
+  "pc_sel10": {
+   "amount": 63,
+   "width": 64
+  },
+  "pc_sel_gost89_cfb_ecb_encrypt_12": {
+   "amount": 5,
+   "width": 6
+  },
+  "pc_sel_gost89_cfb_ecb_encrypt_13": {
+   "amount": 31,
+   "width": 32
+  },
+  "pc_sel_gost89_cfb_ecb_encrypt_14": {
+   "amount": 31,
+   "width": 32
+  },
+  "pc_sel_gost89_cfb_ecb_encrypt_15": {
+   "amount": 31,
+   "width": 32
+  },
+  "pc_sel_gost89_cfb_ecb_encrypt_16": {
+   "amount": 31,
+   "width": 32
+  },
+  "pc_sel_gost89_cfb_ecb_encrypt_17": {
+   "amount": 31,
+   "width": 32
+  },
+  "pc_sel_gost89_cfb_ecb_encrypt_rnd_0": {
+   "amount": 31,
+   "width": 32
+  },
+  "pc_sel_gost89_cfb_ecb_encrypt_rnd_1": {
+   "amount": 31,
+   "width": 32
+  }
+ },
+ "control_net": [],
+ "registers_dropped": [],
+ "nodes": 1512,
+ "states": 20,
+ "inputs": 102,
+ "cegis_comb": {
+  "searched": 63,
+  "in_set": 4
+ }
+}

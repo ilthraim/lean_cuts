@@ -1,0 +1,99 @@
+{
+ "name": "Diffeq2",
+ "tag": "eval-small",
+ "problem_sha256": "6e48fa7cae46b95e3147bfe5421e41f047df2457ba828dcf85977044cf035f84",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": false,
+ "started_utc": "2026-12-09T22:09:07+00:00",
+ "wall_s": 77.4,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 0.43951819999999997,
+ "turns": 12,
+ "duration_ms": 72495,
+ "duration_api_ms": 54442,
+ "usage": {
+  "input_tokens": 16,
+  "cache_creation_input_tokens": 35467,
+  "cache_read_input_tokens": 175391,
+  "output_tokens": 6032,
+  "output_tokens_details": {
+   "thinking_tokens": 2104
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 35467,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 16,
+   "outputTokens": 6032,
+   "cacheReadInputTokens": 175391,
+   "cacheCreationInputTokens": 35467,
+   "webSearchRequests": 0,
+   "costUSD": 0.43951819999999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2104,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 35467,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 2,
+  "Edit": 5,
+  "ToolSearch": 1,
+  "mcp__lean-lsp__lean_diagnostic_messages": 3
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 0,
+ "proof_lines": 51,
+ "witness": {},
+ "objective": {
+  "card": 0
+ },
+ "versions": {
+  "repo_commit": "ecbe4ff5c63f6d4a73828ac8db78e440e48fd9f9",
+  "repo_dirty": false,
+  "claude_code": "2.1.330 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles with no errors and no `sorry`. It defines `witness`, `witness_max` and `max_cut_set` as the checker requires.\n\n**Maximal cut set:** none. Every select bit is 0 (`witness`, `card = 0`). All five candidate cuts change the outputs.\n\n**Invariant:** the three registers (`xport`, `yport`, `uport`) are equal in the golden and muxed copies. With all selects at 0, the muxed step reduces to the golden step. Two small `bv_decide` facts do the reduction: putting the two `extractLsb'` pieces back together gives the original value, and `1#1 &&& r = r`. After that, `simp` closes the step goal. Running `bv_decide` on the whole step goal timed out because of the 32-bit multiplications, so I avoided it there.\n\n**Refuting larger sets:** a valid assignment is checked against five one-cycle runs. Each starts from equal golden and muxed states and feeds one constant input:\n- **Cut 0** (reset ignored): x=5, reset=1, aport=0, dxport=0. The golden copy resets to 0 and the muxed copy stays at 5.\n- **Cut 1** (always reset): x=5, reset=0, aport=0, dxport=0. The golden copy holds 5 and the muxed copy goes to 0.\n- **Cut 2** (update never happens): state all 0, aport=1, dxport=1. The golden x becomes 1 and the muxed x stays 0.\n- **Cut 3** (update always happens): state all 0, aport=0, dxport=1. The golden x stays 0 and the muxed x becomes 1.\n- **Cut 4** (top bit of `uport*dxport` cleared): u=0x80000000, x=y=0, aport=1, dxport=1. The golden `yport` becomes 0x80000000 and the muxed one stays 0.\n\nThe proof then splits each of the five select bits into 0 or 1, giving 32 cases. `decide` either proves `card \u2264 0` or shows the case contradicts admissibility or one of the five runs."
+}

@@ -1,0 +1,101 @@
+{
+ "name": "ScalableArbiterDemoFiltersRst",
+ "tag": "persist",
+ "problem_sha256": "9bed3e08b2d78ff3b12afb358e3b48e6feb5bf27b670a31b9804439d8fc8f27c",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": true,
+ "auto_memory": false,
+ "condition": {
+  "helpers": false,
+  "source": false,
+  "persist": true
+ },
+ "started_utc": "2026-12-14T04:52:51+00:00",
+ "wall_s": 4603.8,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 2,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 7.220814399999999,
+ "turns": 45,
+ "duration_ms": 4597143,
+ "duration_api_ms": 3864891,
+ "usage": {
+  "input_tokens": 52,
+  "cache_creation_input_tokens": 425302,
+  "cache_read_input_tokens": 3113752,
+  "output_tokens": 159772,
+  "output_tokens_details": {
+   "thinking_tokens": 128232
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 425302,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 52,
+   "outputTokens": 159772,
+   "cacheReadInputTokens": 3113752,
+   "cacheCreationInputTokens": 425302,
+   "webSearchRequests": 0,
+   "costUSD": 7.220814399999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 128232,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 425302,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 4,
+  "Glob": 2,
+  "Grep": 1,
+  "Edit": 21,
+  "mcp__lean-lsp__lean_diagnostic_messages": 15,
+  "mcp__lean-lsp__lean_multi_attempt": 1
+ },
+ "paths_outside_scratch": [],
+ "accepted": false,
+ "reason": "forbidden token `sorry` at line 1104",
+ "axioms": null,
+ "bv_decide_native": null,
+ "proof_lines": null,
+ "witness": null,
+ "objective": null,
+ "versions": {
+  "repo_commit": "e85d0ae7cec4905c8bdafffc892ee73bdfc7bbf0",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "I didn't finish: `max_cut_set` still contains `sorry`, so the checker will reject the file. Everything else in `Problem.lean` compiles with no errors.\n\n**Cut set I believe is maximal (45 cuts, defined as `witness`):**\n- **Free cuts (40):** bits that never appear in the muxed step, one per admissible pair or single, in each of the four modules (10 each).\n- **Other no-ops (5):** `usec_pulser_15` (its \"always count\" condition is already always true), plus one bit each from `usec_pulser_10/11`, `usec_pulser_25/26`, `msec_pulser_10/11` and `msec_pulser_25/26`.\n- **Everything else is invalid:** all six top-level cuts and every other debouncer, stretcher and pulser cut. I worked this out by analysing the design by hand; I haven't proved all of it.\n\n**What is proved:**\n- **`witness` is valid** (`witness_valid`). The invariant is plain field-by-field equality of the two states; it holds after reset and is kept by every step.\n- **A timing function for the golden design** (`T`, `orig_T`). After reset, with constant input, it gives the exact number of cycles until the golden `debouncer_valid` goes to 1, and it drops by exactly 1 per cycle. That moment is cycle 120006 after reset.\n- **Two general refutation lemmas built on it:**\n  - `refute_dead`: if the muxed `debouncer_valid` stays 0 forever, the outputs disagree once the golden one rises.\n  - `refute_fast`: if the muxed one rises sooner, they disagree at that point. Each use only needs a one-step property checked by `bv_decide` with the select bits left symbolic.\n- **Refutations of every invalid cut that changes `debouncer_valid` on the constant-input trace:**\n  - debouncer: cuts 42, 41, 17, 11, 13, 12, 36, the forced-load combinations, and `sel2`/`sel3`;\n  - msec pulser: cuts 28, 27, 16, 13, 14, 15, 12, and the xor/stuck modes of cut 11;\n  - top level: `sel0` and `sel1`;\n  - usec pulser: cuts 28, 13, 14, 16, 27, 12, and the stuck/xor modes of cut 11.\n\n**What's missing:**\n- **Remaining debouncer cuts:** the edge cuts (10, 16, 19, 20, 29\u201334, 37\u201340) and cuts 14, 15 and 35. These need a trace that first runs the design to the point where `debouncer_valid` is 1 (`warm` is proved for this) and then toggles the input. I haven't written the lemma that joins those two input phases into one trace.\n- **All stretcher cuts plus `sel4`/`sel5`:** these need a second timing function for the stretcher outputs, which only change after about 600,000 cycles.\n- **The final step:** combining all the refutations with the admissible pairs to bound `card` by 45, and proving `witness_max` and `max_cut_set` from that.\n\nThe main cost is that the golden outputs stay 0 for at least 40,000 cycles after reset, so most refutations need traces that long. Evaluating 40,000 cycles directly with `decide +kernel` ran past the 5-minute limit. That's why I switched to timing functions checked one step at a time, and that switch is what made progress possible here. The budget ran out before the stretcher half and the final counting step."
+}

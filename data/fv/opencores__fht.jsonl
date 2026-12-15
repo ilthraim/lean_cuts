@@ -1,0 +1,21 @@
+{"ts": 1794795176.428901, "phase": "selfcheck", "module": "fht", "idx": null, "type": "self-check", "line": null, "valid": true, "verdict": "proven"}
+{"ts": 1794795176.4295573, "phase": "gate", "module": "fht", "idx": null, "type": "elab-gate", "line": null, "valid": true, "verdict": "proven"}
+{"ts": 1794795176.4313765, "phase": "cuts", "module": "fht", "idx": 0, "type": "if(keep-false)", "line": 32, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795176.43179, "phase": "cuts", "module": "fht", "idx": 1, "type": "if(keep-true)", "line": 32, "valid": true, "verdict": "proven", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795176.43218, "phase": "cuts", "module": "fht", "idx": 2, "type": "if(keep-false)", "line": 64, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795176.432548, "phase": "cuts", "module": "fht", "idx": 3, "type": "if(keep-true)", "line": 64, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795176.4330566, "phase": "cuts", "module": "fht", "idx": 4, "type": "bitshrink", "line": 7, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795176.4335814, "phase": "cuts", "module": "fht", "idx": 5, "type": "bitshrink", "line": 8, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795176.4368432, "phase": "cuts", "module": "fht", "idx": 6, "type": "bitshrink", "line": 9, "valid": true, "verdict": "proven", "shrink_amount": 7, "elapsed": 0.003}
+{"ts": 1794795176.440544, "phase": "cuts", "module": "fht", "idx": 7, "type": "bitshrink", "line": 10, "valid": true, "verdict": "proven", "shrink_amount": 7, "elapsed": 0.003}
+{"ts": 1794795176.441043, "phase": "cuts", "module": "fht", "idx": 8, "type": "bitshrink", "line": 11, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795176.4449563, "phase": "cuts", "module": "fht", "idx": 9, "type": "bitshrink", "line": 12, "valid": true, "verdict": "proven", "shrink_amount": 7, "elapsed": 0.004}
+{"ts": 1794795176.4454823, "phase": "cuts", "module": "fht", "idx": 10, "type": "bitshrink", "line": 13, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795176.4459233, "phase": "cuts", "module": "fht", "idx": 11, "type": "bitshrink", "line": 14, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795176.446313, "phase": "cuts", "module": "fht", "idx": 12, "type": "case(prune-item)", "line": 41, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795176.4466867, "phase": "cuts", "module": "fht", "idx": 13, "type": "case(prune-item)", "line": 45, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795176.4470685, "phase": "cuts", "module": "fht", "idx": 14, "type": "case(prune-item)", "line": 49, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795176.4474409, "phase": "cuts", "module": "fht", "idx": 15, "type": "force-const(0)", "line": 15, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795176.447803, "phase": "cuts", "module": "fht", "idx": 16, "type": "force-const(1)", "line": 15, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795176.450354, "phase": "consolidate", "module": "fht", "idx": -1, "type": "consolidated", "line": null, "valid": true, "verdict": "proven", "applied": 4, "elapsed": 0.0}
+{"ts": 1794795176.4507308, "phase": "consolidate", "method": "fv", "module": "fht", "idx": -1, "type": "joint", "line": null, "valid": true, "verdict": "proven", "applied": 4, "elapsed": 0.0}

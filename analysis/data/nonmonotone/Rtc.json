@@ -1,0 +1,132 @@
+{
+ "name": "Rtc",
+ "depth": 10,
+ "counts": {
+  "valid alone": 2,
+  "excluded": 16
+ },
+ "cuts": [
+  {
+   "cut": "pc_sel135",
+   "outcome": "valid alone",
+   "desc": "rtc_top cut 135: bitshrink, line 37"
+  },
+  {
+   "cut": "pc_sel136",
+   "outcome": "valid alone",
+   "desc": "rtc_top cut 136: bitshrink, line 38"
+  },
+  {
+   "cut": "pc_sel137",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.8,
+   "desc": "rtc_top cut 137: case(prune-item), line 328"
+  },
+  {
+   "cut": "pc_sel138",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "rtc_top cut 138: case(prune-item), line 331"
+  },
+  {
+   "cut": "pc_sel139",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "rtc_top cut 139: case(prune-item), line 334"
+  },
+  {
+   "cut": "pc_sel140",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "rtc_top cut 140: case(prune-item), line 337"
+  },
+  {
+   "cut": "pc_sel141",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "rtc_top cut 141: binop(and,keep-left), line 92"
+  },
+  {
+   "cut": "pc_sel142",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "rtc_top cut 142: binop(and,keep-right), line 92"
+  },
+  {
+   "cut": "pc_sel143",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.5,
+   "desc": "rtc_top cut 143: binop(and,keep-left), line 92"
+  },
+  {
+   "cut": "pc_sel144",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "rtc_top cut 144: binop(and,keep-right), line 92"
+  },
+  {
+   "cut": "pc_sel145",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "rtc_top cut 145: binop(and,keep-left), line 93"
+  },
+  {
+   "cut": "pc_sel146",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.4,
+   "desc": "rtc_top cut 146: binop(and,keep-right), line 93"
+  },
+  {
+   "cut": "pc_sel147",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "rtc_top cut 147: binop(and,keep-left), line 93"
+  },
+  {
+   "cut": "pc_sel148",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "rtc_top cut 148: binop(and,keep-right), line 93"
+  },
+  {
+   "cut": "pc_sel149",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "rtc_top cut 149: binop(or,keep-left), line 93"
+  },
+  {
+   "cut": "pc_sel150",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "rtc_top cut 150: binop(or,keep-right), line 93"
+  },
+  {
+   "cut": "pc_sel289",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "rtc_top cut 289: binop(and,keep-left), line 355"
+  },
+  {
+   "cut": "pc_sel290",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "rtc_top cut 290: binop(and,keep-right), line 355"
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "design": "vtr__diffeq1",
+ "btor": "miter.btor",
+ "info": "miter.info",
+ "pin_zero": [],
+ "exclusive": [
+  [
+   "pc_sel0",
+   "pc_sel1"
+  ],
+  [
+   "pc_sel2",
+   "pc_sel3"
+  ],
+  [
+   "pc_sel4",
+   "pc_sel5"
+  ],
+  [
+   "pc_sel10",
+   "pc_sel11"
+  ]
+ ],
+ "selects": [
+  "pc_sel0",
+  "pc_sel1",
+  "pc_sel2",
+  "pc_sel3",
+  "pc_sel4",
+  "pc_sel5",
+  "pc_sel6",
+  "pc_sel7",
+  "pc_sel8",
+  "pc_sel9",
+  "pc_sel10",
+  "pc_sel11"
+ ],
+ "cuts": {
+  "pc_sel0": "diffeq_paj_convert cut 0: if(keep-false), line 20",
+  "pc_sel1": "diffeq_paj_convert cut 1: if(keep-true), line 20",
+  "pc_sel2": "diffeq_paj_convert cut 2: if(keep-false), line 26",
+  "pc_sel3": "diffeq_paj_convert cut 3: if(keep-true), line 26",
+  "pc_sel4": "diffeq_paj_convert cut 4: if(keep-false), line 32",
+  "pc_sel5": "diffeq_paj_convert cut 5: if(keep-true), line 32",
+  "pc_sel6": "diffeq_paj_convert cut 6: bitshrink, line 13",
+  "pc_sel7": "diffeq_paj_convert cut 7: bitshrink, line 14",
+  "pc_sel8": "diffeq_paj_convert cut 8: bitshrink, line 15",
+  "pc_sel9": "diffeq_paj_convert cut 9: bitshrink, line 16",
+  "pc_sel10": "diffeq_paj_convert cut 10: force-const(0), line 17",
+  "pc_sel11": "diffeq_paj_convert cut 11: force-const(1), line 17"
+ },
+ "control_net": [],
+ "registers_dropped": [],
+ "nodes": 172,
+ "states": 14,
+ "inputs": 19,
+ "cegis_comb": {
+  "searched": 12,
+  "in_set": 0
+ },
+ "reset": "reset"
+}

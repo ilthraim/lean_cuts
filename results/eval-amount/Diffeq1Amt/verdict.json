@@ -1,0 +1,15 @@
+{
+ "ok": true,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 5,
+ "proof_lines": 75,
+ "objective": {
+  "cuts": 0,
+  "bits": 0
+ },
+ "witness": {}
+}

@@ -1,0 +1,99 @@
+{
+ "name": "ConfigurableCrcCore",
+ "tag": "eval-small",
+ "problem_sha256": "e478da6f659fda2e05b105f7405744d027b716e1679dc7750bac974fbf9d725f",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": false,
+ "started_utc": "2026-12-09T22:08:06+00:00",
+ "wall_s": 56.5,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 0.295892,
+ "turns": 6,
+ "duration_ms": 49835,
+ "duration_api_ms": 42925,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 22657,
+  "cache_read_input_tokens": 102880,
+  "output_tokens": 4701,
+  "output_tokens_details": {
+   "thinking_tokens": 2345
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 22657,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 4701,
+   "cacheReadInputTokens": 102880,
+   "cacheCreationInputTokens": 22657,
+   "webSearchRequests": 0,
+   "costUSD": 0.295892,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2345,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 22657,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 2,
+  "Edit": 1,
+  "ToolSearch": 1,
+  "mcp__lean-lsp__lean_diagnostic_messages": 1
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 2,
+ "proof_lines": 45,
+ "witness": {},
+ "objective": {
+  "card": 0
+ },
+ "versions": {
+  "repo_commit": "ecbe4ff5c63f6d4a73828ac8db78e440e48fd9f9",
+  "repo_dirty": false,
+  "claude_code": "2.1.330 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles with no errors and no `sorry`. The maximal cut set is the empty one: `witness` has all 12 select bits at 0, so its card is 0.\n\n**Why no cut survives:** The design's only state is the 5-bit `dat_o` register, and the check compares that whole register directly. So any cut that changes the next state for some state and input shows up at the check one cycle later. I found no combination of cuts that keeps the next state identical. The only interaction is that bit 2 skips the line-25 xor when cut 4 is on, which hides cuts 8 and 9. But cut 4 is itself observable.\n\n**Invariant for validity:** `g.dat_o = m.dat_o`. It holds at power-up, because `init` requires the two states to be equal. It is preserved by one step because, with every select at 0, the muxed next-state function equals the golden one; `bv_decide` proves this after unfolding. It implies the check directly.\n\n**Refuting larger sets:**\n- Lemma `one_step`: if an assignment `S` is valid, then `mod.dat_o.next S \u27e8s\u27e9 i = orig.dat_o.next \u27e8s\u27e9 i` for any state `s` and input `i`. To get this, I start both copies at `s`, feed `i` on cycle 0 and an input with `rst = 0` afterwards, and read the check on cycle 1.\n- I applied `one_step` to six concrete state/input pairs:\n  - state 1 with all inputs 0\n  - state 1 with `rst_syn = 1`\n  - state 0 with `crc_en = 1`, `dat_i = 1`\n  - states 16, 0 and 2 with `crc_en = 1`, `dat_i = 0`\n- From those six equations, a single `bv_decide` over the 12 select bits shows they must all be 0. Admissibility isn't needed for this step, so the card of any valid assignment is 0."
+}

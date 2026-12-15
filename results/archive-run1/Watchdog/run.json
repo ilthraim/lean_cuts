@@ -1,0 +1,16 @@
+{
+ "name": "Watchdog",
+ "tag": "run1",
+ "model": "opus",
+ "status": "finished",
+ "wall_s": 106.3,
+ "cost_usd": 0.42532420000000004,
+ "turns": 6,
+ "accepted": true,
+ "reason": null,
+ "bv_decide_native": 14,
+ "proof_lines": 80,
+ "agent_summary": "fter unfolding, `bv_decide` proves both that the invariant is preserved by one step and that it implies the check. No stronger invariant was needed, because no cut is applied.\n\n**Refuting larger sets:** Lemma `bits_zero` shows that any valid `sel` has `card sel = 0`. It uses two helpers that turn `Valid` into one concrete check, both starting from the same state in both copies (`gToM g`): `v0_of_valid` gives the check on cycle 0, and `v1_of_valid` gives it on cycle 1 after one chosen input. All inputs have reset low. It applies them to 14 hand-picked starting states and inputs:\n- **Cycle 0:** two states, one with `stb=0` and one with `stb=1`, rule out the `stb` cuts 13 and 14.\n- **Cycle 1, `stb` path:** the input pairs `stb_i=1, cyc=0` and `stb_i=0, cyc=1` rule out cuts 9 and 10.\n- **Cycle 1, `wb_int_o` path:** states built from the `stb`, `wb_dat_o==0` and `wb_int_o` combinations rule out cuts 4\u20137.\n- **Cycle 1, `wb_dat_o` path:** states built from the `stb`/`we`/`dat_ir`/`wb_dat_o` combinations rule out the load-condition cuts (0, 1, 11, 12, 15, 16), the bit-31 cut (8, using `dat_ir = 0x80000000`), and the decrement cuts (2, 3, including `wb_dat_o = 0xFFFFFFFF`).\n\nAfter unfolding the 14 facts and splitting `sel` into its 17 bits, each `selK = 0` follows by `bv_decide` from all the facts together. This covers every combination of other cuts at once, not just each cut on its own. Since every valid assignment then has `card sel' = 0`, the bound `card sel' \u2264 card selZero` holds.",
+ "archive": true,
+ "note": "run before the repository split: older prompt (no witness), default effort, older Gen file header; witness, if present, read off solution.lean by hand"
+}

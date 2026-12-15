@@ -1,0 +1,902 @@
+{
+ "name": "ScalableArbiterDemoFilters",
+ "depth": 10,
+ "counts": {
+  "excluded": 68,
+  "valid alone": 79,
+  "rescued": 2
+ },
+ "cuts": [
+  {
+   "cut": "pc_sel0",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters cut 0: force-const(0), line 9"
+  },
+  {
+   "cut": "pc_sel1",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters cut 1: force-const(1), line 9"
+  },
+  {
+   "cut": "pc_sel2",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "demo_filters cut 2: force-const(0), line 10"
+  },
+  {
+   "cut": "pc_sel3",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "demo_filters cut 3: force-const(1), line 10"
+  },
+  {
+   "cut": "pc_sel4",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters cut 4: force-const(0), line 11"
+  },
+  {
+   "cut": "pc_sel5",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "demo_filters cut 5: force-const(1), line 11"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_0",
+   "outcome": "valid alone",
+   "desc": "demo_filters_debouncer cut 0: ternary(keep-false), line 15"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_1",
+   "outcome": "valid alone",
+   "desc": "demo_filters_debouncer cut 1: ternary(keep-true), line 15"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_10",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_debouncer cut 10: if(keep-false), line 91"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_11",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "demo_filters_debouncer cut 11: if(keep-true), line 91"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_12",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_debouncer cut 12: if(keep-false), line 94"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_13",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "demo_filters_debouncer cut 13: if(keep-true), line 94"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_14",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_debouncer cut 14: if(keep-false), line 104"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_15",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_debouncer cut 15: if(keep-true), line 104"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_16",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_debouncer cut 16: bitshrink, line 61"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_17",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.0,
+   "desc": "demo_filters_debouncer cut 17: bitshrink, line 69"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_19",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_debouncer cut 19: case(prune-item), line 75"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_2",
+   "outcome": "valid alone",
+   "desc": "demo_filters_debouncer cut 2: ternary(keep-false), line 18"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_20",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_debouncer cut 20: case(prune-item), line 78"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_21",
+   "outcome": "valid alone",
+   "desc": "demo_filters_debouncer cut 21: binop(and,keep-left), line 26"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_22",
+   "outcome": "valid alone",
+   "desc": "demo_filters_debouncer cut 22: binop(and,keep-right), line 26"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_23",
+   "outcome": "valid alone",
+   "desc": "demo_filters_debouncer cut 23: binop(shl,keep-left), line 26"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_24",
+   "outcome": "valid alone",
+   "desc": "demo_filters_debouncer cut 24: binop(and,keep-left), line 39"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_25",
+   "outcome": "valid alone",
+   "desc": "demo_filters_debouncer cut 25: binop(and,keep-right), line 39"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_26",
+   "outcome": "valid alone",
+   "desc": "demo_filters_debouncer cut 26: binop(shl,keep-left), line 39"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_27",
+   "outcome": "valid alone",
+   "desc": "demo_filters_debouncer cut 27: binop(land,keep-left), line 55"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_28",
+   "outcome": "valid alone",
+   "desc": "demo_filters_debouncer cut 28: binop(land,keep-right), line 55"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_29",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "demo_filters_debouncer cut 29: binop(and,keep-left), line 67"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_3",
+   "outcome": "valid alone",
+   "desc": "demo_filters_debouncer cut 3: ternary(keep-true), line 18"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_30",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "demo_filters_debouncer cut 30: binop(and,keep-right), line 67"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_31",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_debouncer cut 31: binop(and,keep-left), line 68"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_32",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_debouncer cut 32: binop(and,keep-right), line 68"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_33",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_debouncer cut 33: binop(or,keep-left), line 91"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_34",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_debouncer cut 34: binop(or,keep-right), line 91"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_35",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.4,
+   "desc": "demo_filters_debouncer cut 35: binop(and,keep-left), line 94"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_36",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_debouncer cut 36: binop(and,keep-right), line 94"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_37",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "demo_filters_debouncer cut 37: force-const(0), line 65"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_38",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "demo_filters_debouncer cut 38: force-const(1), line 65"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_39",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "demo_filters_debouncer cut 39: force-const(0), line 66"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_4",
+   "outcome": "valid alone",
+   "desc": "demo_filters_debouncer cut 4: if(keep-false), line 26"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_40",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_debouncer cut 40: force-const(1), line 66"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_41",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_debouncer cut 41: force-const(0), line 71"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_42",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_debouncer cut 42: force-const(1), line 71"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_5",
+   "outcome": "valid alone",
+   "desc": "demo_filters_debouncer cut 5: if(keep-true), line 26"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_6",
+   "outcome": "valid alone",
+   "desc": "demo_filters_debouncer cut 6: if(keep-false), line 39"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_7",
+   "outcome": "valid alone",
+   "desc": "demo_filters_debouncer cut 7: if(keep-true), line 39"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_8",
+   "outcome": "valid alone",
+   "desc": "demo_filters_debouncer cut 8: if(keep-false), line 44"
+  },
+  {
+   "cut": "pc_sel_demo_filters_debouncer_9",
+   "outcome": "valid alone",
+   "desc": "demo_filters_debouncer cut 9: if(keep-true), line 44"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_0",
+   "outcome": "valid alone",
+   "desc": "demo_filters_msec_pulser cut 0: ternary(keep-false), line 12"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_1",
+   "outcome": "valid alone",
+   "desc": "demo_filters_msec_pulser cut 1: ternary(keep-true), line 12"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_10",
+   "outcome": "valid alone",
+   "desc": "demo_filters_msec_pulser cut 10: if(keep-false), line 66"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_11",
+   "outcome": "rescued",
+   "rescue": [
+    "pc_sel_demo_filters_msec_pulser_26"
+   ],
+   "iters": 2,
+   "s": 1.3,
+   "desc": "demo_filters_msec_pulser cut 11: if(keep-true), line 66"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_12",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "demo_filters_msec_pulser cut 12: if(keep-false), line 79"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_13",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "demo_filters_msec_pulser cut 13: if(keep-true), line 79"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_14",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "demo_filters_msec_pulser cut 14: if(keep-false), line 82"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_15",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "demo_filters_msec_pulser cut 15: if(keep-true), line 82"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_16",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "demo_filters_msec_pulser cut 16: bitshrink, line 58"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_17",
+   "outcome": "valid alone",
+   "desc": "demo_filters_msec_pulser cut 17: binop(and,keep-left), line 23"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_18",
+   "outcome": "valid alone",
+   "desc": "demo_filters_msec_pulser cut 18: binop(and,keep-right), line 23"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_19",
+   "outcome": "valid alone",
+   "desc": "demo_filters_msec_pulser cut 19: binop(shl,keep-left), line 23"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_2",
+   "outcome": "valid alone",
+   "desc": "demo_filters_msec_pulser cut 2: ternary(keep-false), line 15"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_20",
+   "outcome": "valid alone",
+   "desc": "demo_filters_msec_pulser cut 20: binop(and,keep-left), line 36"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_21",
+   "outcome": "valid alone",
+   "desc": "demo_filters_msec_pulser cut 21: binop(and,keep-right), line 36"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_22",
+   "outcome": "valid alone",
+   "desc": "demo_filters_msec_pulser cut 22: binop(shl,keep-left), line 36"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_23",
+   "outcome": "valid alone",
+   "desc": "demo_filters_msec_pulser cut 23: binop(land,keep-left), line 52"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_24",
+   "outcome": "valid alone",
+   "desc": "demo_filters_msec_pulser cut 24: binop(land,keep-right), line 52"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_25",
+   "outcome": "valid alone",
+   "desc": "demo_filters_msec_pulser cut 25: binop(xor,keep-left), line 67"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_26",
+   "outcome": "valid alone",
+   "desc": "demo_filters_msec_pulser cut 26: binop(xor,keep-right), line 67"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_27",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "demo_filters_msec_pulser cut 27: force-const(0), line 59"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_28",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.3,
+   "desc": "demo_filters_msec_pulser cut 28: force-const(1), line 59"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_3",
+   "outcome": "valid alone",
+   "desc": "demo_filters_msec_pulser cut 3: ternary(keep-true), line 15"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_4",
+   "outcome": "valid alone",
+   "desc": "demo_filters_msec_pulser cut 4: if(keep-false), line 23"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_5",
+   "outcome": "valid alone",
+   "desc": "demo_filters_msec_pulser cut 5: if(keep-true), line 23"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_6",
+   "outcome": "valid alone",
+   "desc": "demo_filters_msec_pulser cut 6: if(keep-false), line 36"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_7",
+   "outcome": "valid alone",
+   "desc": "demo_filters_msec_pulser cut 7: if(keep-true), line 36"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_8",
+   "outcome": "valid alone",
+   "desc": "demo_filters_msec_pulser cut 8: if(keep-false), line 41"
+  },
+  {
+   "cut": "pc_sel_demo_filters_msec_pulser_9",
+   "outcome": "valid alone",
+   "desc": "demo_filters_msec_pulser cut 9: if(keep-true), line 41"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_0",
+   "outcome": "valid alone",
+   "desc": "demo_filters_stretcher cut 0: ternary(keep-false), line 15"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_1",
+   "outcome": "valid alone",
+   "desc": "demo_filters_stretcher cut 1: ternary(keep-true), line 15"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_10",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_stretcher cut 10: if(keep-false), line 87"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_11",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_stretcher cut 11: if(keep-true), line 87"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_12",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_stretcher cut 12: if(keep-false), line 90"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_13",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_stretcher cut 13: if(keep-true), line 90"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_14",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_stretcher cut 14: if(keep-false), line 99"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_15",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_stretcher cut 15: if(keep-true), line 99"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_16",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_stretcher cut 16: bitshrink, line 65"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_18",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.3,
+   "desc": "demo_filters_stretcher cut 18: case(prune-item), line 71"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_19",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.3,
+   "desc": "demo_filters_stretcher cut 19: case(prune-item), line 74"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_2",
+   "outcome": "valid alone",
+   "desc": "demo_filters_stretcher cut 2: ternary(keep-false), line 18"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_20",
+   "outcome": "valid alone",
+   "desc": "demo_filters_stretcher cut 20: binop(and,keep-left), line 26"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_21",
+   "outcome": "valid alone",
+   "desc": "demo_filters_stretcher cut 21: binop(and,keep-right), line 26"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_22",
+   "outcome": "valid alone",
+   "desc": "demo_filters_stretcher cut 22: binop(shl,keep-left), line 26"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_23",
+   "outcome": "valid alone",
+   "desc": "demo_filters_stretcher cut 23: binop(and,keep-left), line 39"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_24",
+   "outcome": "valid alone",
+   "desc": "demo_filters_stretcher cut 24: binop(and,keep-right), line 39"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_25",
+   "outcome": "valid alone",
+   "desc": "demo_filters_stretcher cut 25: binop(shl,keep-left), line 39"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_26",
+   "outcome": "valid alone",
+   "desc": "demo_filters_stretcher cut 26: binop(land,keep-left), line 55"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_27",
+   "outcome": "valid alone",
+   "desc": "demo_filters_stretcher cut 27: binop(land,keep-right), line 55"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_28",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "demo_filters_stretcher cut 28: binop(and,keep-left), line 63"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_29",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "demo_filters_stretcher cut 29: binop(and,keep-right), line 63"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_3",
+   "outcome": "valid alone",
+   "desc": "demo_filters_stretcher cut 3: ternary(keep-true), line 18"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_30",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "demo_filters_stretcher cut 30: binop(and,keep-left), line 64"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_31",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "demo_filters_stretcher cut 31: binop(and,keep-right), line 64"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_32",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_stretcher cut 32: binop(and,keep-left), line 87"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_33",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_stretcher cut 33: binop(and,keep-right), line 87"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_34",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "demo_filters_stretcher cut 34: binop(and,keep-left), line 90"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_35",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_stretcher cut 35: binop(and,keep-right), line 90"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_36",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "demo_filters_stretcher cut 36: binop(or,keep-left), line 90"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_37",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "demo_filters_stretcher cut 37: binop(or,keep-right), line 90"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_38",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "demo_filters_stretcher cut 38: force-const(0), line 61"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_39",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "demo_filters_stretcher cut 39: force-const(1), line 61"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_4",
+   "outcome": "valid alone",
+   "desc": "demo_filters_stretcher cut 4: if(keep-false), line 26"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_40",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "demo_filters_stretcher cut 40: force-const(0), line 62"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_41",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "demo_filters_stretcher cut 41: force-const(1), line 62"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_42",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_stretcher cut 42: force-const(0), line 67"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_43",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "demo_filters_stretcher cut 43: force-const(1), line 67"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_5",
+   "outcome": "valid alone",
+   "desc": "demo_filters_stretcher cut 5: if(keep-true), line 26"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_6",
+   "outcome": "valid alone",
+   "desc": "demo_filters_stretcher cut 6: if(keep-false), line 39"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_7",
+   "outcome": "valid alone",
+   "desc": "demo_filters_stretcher cut 7: if(keep-true), line 39"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_8",
+   "outcome": "valid alone",
+   "desc": "demo_filters_stretcher cut 8: if(keep-false), line 44"
+  },
+  {
+   "cut": "pc_sel_demo_filters_stretcher_9",
+   "outcome": "valid alone",
+   "desc": "demo_filters_stretcher cut 9: if(keep-true), line 44"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_0",
+   "outcome": "valid alone",
+   "desc": "demo_filters_usec_pulser cut 0: ternary(keep-false), line 12"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_1",
+   "outcome": "valid alone",
+   "desc": "demo_filters_usec_pulser cut 1: ternary(keep-true), line 12"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_10",
+   "outcome": "valid alone",
+   "desc": "demo_filters_usec_pulser cut 10: if(keep-false), line 66"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_11",
+   "outcome": "rescued",
+   "rescue": [
+    "pc_sel_demo_filters_usec_pulser_26"
+   ],
+   "iters": 0,
+   "s": 19.9,
+   "desc": "demo_filters_usec_pulser cut 11: if(keep-true), line 66"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_12",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.4,
+   "desc": "demo_filters_usec_pulser cut 12: if(keep-false), line 79"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_13",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.3,
+   "desc": "demo_filters_usec_pulser cut 13: if(keep-true), line 79"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_14",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.3,
+   "desc": "demo_filters_usec_pulser cut 14: if(keep-false), line 82"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_15",
+   "outcome": "valid alone",
+   "desc": "demo_filters_usec_pulser cut 15: if(keep-true), line 82"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_16",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.4,
+   "desc": "demo_filters_usec_pulser cut 16: bitshrink, line 58"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_17",
+   "outcome": "valid alone",
+   "desc": "demo_filters_usec_pulser cut 17: binop(and,keep-left), line 23"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_18",
+   "outcome": "valid alone",
+   "desc": "demo_filters_usec_pulser cut 18: binop(and,keep-right), line 23"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_19",
+   "outcome": "valid alone",
+   "desc": "demo_filters_usec_pulser cut 19: binop(shl,keep-left), line 23"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_2",
+   "outcome": "valid alone",
+   "desc": "demo_filters_usec_pulser cut 2: ternary(keep-false), line 15"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_20",
+   "outcome": "valid alone",
+   "desc": "demo_filters_usec_pulser cut 20: binop(and,keep-left), line 36"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_21",
+   "outcome": "valid alone",
+   "desc": "demo_filters_usec_pulser cut 21: binop(and,keep-right), line 36"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_22",
+   "outcome": "valid alone",
+   "desc": "demo_filters_usec_pulser cut 22: binop(shl,keep-left), line 36"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_23",
+   "outcome": "valid alone",
+   "desc": "demo_filters_usec_pulser cut 23: binop(land,keep-left), line 52"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_24",
+   "outcome": "valid alone",
+   "desc": "demo_filters_usec_pulser cut 24: binop(land,keep-right), line 52"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_25",
+   "outcome": "valid alone",
+   "desc": "demo_filters_usec_pulser cut 25: binop(xor,keep-left), line 67"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_26",
+   "outcome": "valid alone",
+   "desc": "demo_filters_usec_pulser cut 26: binop(xor,keep-right), line 67"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_27",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.4,
+   "desc": "demo_filters_usec_pulser cut 27: force-const(0), line 59"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_28",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.4,
+   "desc": "demo_filters_usec_pulser cut 28: force-const(1), line 59"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_3",
+   "outcome": "valid alone",
+   "desc": "demo_filters_usec_pulser cut 3: ternary(keep-true), line 15"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_4",
+   "outcome": "valid alone",
+   "desc": "demo_filters_usec_pulser cut 4: if(keep-false), line 23"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_5",
+   "outcome": "valid alone",
+   "desc": "demo_filters_usec_pulser cut 5: if(keep-true), line 23"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_6",
+   "outcome": "valid alone",
+   "desc": "demo_filters_usec_pulser cut 6: if(keep-false), line 36"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_7",
+   "outcome": "valid alone",
+   "desc": "demo_filters_usec_pulser cut 7: if(keep-true), line 36"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_8",
+   "outcome": "valid alone",
+   "desc": "demo_filters_usec_pulser cut 8: if(keep-false), line 41"
+  },
+  {
+   "cut": "pc_sel_demo_filters_usec_pulser_9",
+   "outcome": "valid alone",
+   "desc": "demo_filters_usec_pulser cut 9: if(keep-true), line 41"
+  }
+ ]
+}

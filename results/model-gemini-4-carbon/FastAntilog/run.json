@@ -1,0 +1,109 @@
+{
+ "name": "FastAntilog",
+ "tag": "model-gemini-4-carbon",
+ "problem_sha256": "d79ff1018a281a811d9541a06affac562f29eb9012a643331a69936ec4e028b4",
+ "model_requested": "gemini-4-carbon",
+ "effort": "default",
+ "models_used": [
+  "gemini-4-carbon"
+ ],
+ "budget_usd": 10.0,
+ "max_turns": 100,
+ "timeout_s": 1800,
+ "isolate_config": true,
+ "auto_memory": false,
+ "condition": {
+  "helpers": false,
+  "source": false,
+  "persist": false
+ },
+ "started_utc": "2026-12-14T19:20:15+00:00",
+ "wall_s": 184.6,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 1,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 0.6040658999999999,
+ "turns": 15,
+ "duration_ms": 181189,
+ "duration_api_ms": 171943,
+ "usage": {
+  "input_tokens": 261047,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 177919,
+  "output_tokens": 6418,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "gemini-4-carbon": {
+   "inputTokens": 261047,
+   "outputTokens": 6418,
+   "cacheReadInputTokens": 177919,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.6040658999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 32000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "gemini-4-carbon",
+   "provider": "firstParty",
+   "costBasis": "unknown"
+  }
+ },
+ "tool_calls": {
+  "Read": 3,
+  "ToolSearch": 2,
+  "mcp__lean-lsp__lean_run_code": 5,
+  "mcp__lean-lsp__lean_diagnostic_messages": 2,
+  "Edit": 1,
+  "mcp__lean-lsp__lean_verify": 1
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 2,
+ "proof_lines": 55,
+ "witness": {},
+ "objective": {
+  "card": 0
+ },
+ "solution_scrubbed": false,
+ "versions": {
+  "repo_commit": "f2f767af5b34c862366f8921522cfe1b01b2945b",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles cleanly with no `sorry` or errors.\n\n### Summary\n- **Maximal valid cut set (`witness`)**: `{ pc_sel0 := 0#1, pc_sel1 := 0#1, pc_sel2 := 0#1, pc_sel3 := 0#1 }` (cardinality 0 \u2014 none of the four candidate cuts preserve equivalence across all allowed states).\n- **Invariant**: Exact register equality (`init`: `g.DOUT = m.DOUT \u2227 g.LUTout = m.LUTout \u2227 g.barrelshfcnt = m.barrelshfcnt`), shown inductive via `Miter.valid_of_inv` and `bv_decide` on the bit-level `DOUT` update when all cuts are disabled.\n- **Refutations**:\n  - `refute_A`: Starting from `{ DOUT := 0#24, LUTout := 4194304#23, barrelshfcnt := 8#4 }`, one step (`n = 1`) shifts bit 22 of `LUTout` into `DOUT` (`tmp1[30]`), while zeroing bit 3 of `barrelshfcnt` (`pc_sel0`), zeroing bit 22 of `LUTout` (`pc_sel1`), or bypassing the left shift (`pc_sel3`) produces a different `DOUT` regardless of the remaining select bits (`pc_sel0 = 0#1 \u2227 pc_sel1 = 0#1 \u2227 pc_sel3 = 0#1`).\n  - `refute_B`: Starting from `{ DOUT := 0#24, LUTout := 0#23, barrelshfcnt := 15#4 }`, one step (`n = 1`) shifts the leading `1` at bit 23 of `n47` to bit 38 of `tmp1` (`DOUT[23]`); any valid `S` must therefore have `pc_sel2 = 0#1` (otherwise `DOUT[23]` is forced to `0`, whereas `orig` sets `DOUT = 0x800000#24` and no combination of other cuts can reproduce bit 38 at `1` when `pc_sel2 = 1#1`)."
+}

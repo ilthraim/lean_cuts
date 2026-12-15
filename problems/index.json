@@ -1,0 +1,362 @@
+{
+ "CaPrng": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "opencores__ca_prng",
+  "build": null,
+  "source": "real/opencores__ca_prng/ca_prng_miter.btor"
+ },
+ "ConfigurableCrcCore": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "opencores__configurable_crc_core",
+  "build": null,
+  "source": "real/opencores__configurable_crc_core/cfg_crc_miter.btor"
+ },
+ "Ctr": {
+  "objective": "card",
+  "kind": "fixture",
+  "design": null,
+  "source": "smt_ec/tests/fixtures/ctr.btor"
+ },
+ "CtrFree": {
+  "objective": "card",
+  "kind": "fixture",
+  "design": null,
+  "source": "smt_ec/tests/fixtures/ctrfree.btor"
+ },
+ "Deep": {
+  "objective": "card",
+  "kind": "fixture",
+  "design": null,
+  "source": "smt_ec/tests/fixtures/deep.btor"
+ },
+ "Diffeq1": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "vtr__diffeq1",
+  "build": null,
+  "source": "real/vtr__diffeq1/diffeq_paj_convert_miter.btor"
+ },
+ "Diffeq2": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "vtr__diffeq2",
+  "build": null,
+  "source": "real/vtr__diffeq2/diffeq_f_systemC_miter.btor"
+ },
+ "FastAntilog": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "opencores__fast_antilog",
+  "build": null,
+  "source": "real/opencores__fast_antilog/AntiLog2_miter.btor"
+ },
+ "Fht": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "opencores__fht",
+  "build": null,
+  "source": "real/opencores__fht/fht_miter.btor"
+ },
+ "Gost2814789Cfb": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "opencores__gost28147-89__cfb",
+  "build": null,
+  "source": "real/opencores__gost28147-89__cfb/gost89_cfb_miter.btor"
+ },
+ "NoInit": {
+  "objective": "card",
+  "kind": "fixture",
+  "design": null,
+  "source": "smt_ec/tests/fixtures/noinit.btor"
+ },
+ "Ptc": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "opencores__ptc",
+  "build": null,
+  "source": "real/opencores__ptc/ptc_top_miter.btor"
+ },
+ "QnrAmt": {
+  "objective": "lex(cuts,bits)",
+  "kind": "dataset",
+  "design": "opencores__video_systems_qnr",
+  "build": "rebuild_max",
+  "source": "real/opencores__video_systems_qnr@rebuild_max/jpeg_qnr_miter.btor"
+ },
+ "QnrFv": {
+  "objective": "lex(cuts,bits)",
+  "kind": "dataset",
+  "design": "opencores__video_systems_qnr",
+  "build": "rebuild_fv",
+  "source": "real/opencores__video_systems_qnr@rebuild_fv/jpeg_qnr_miter.btor"
+ },
+ "Rtc": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "opencores__rtc",
+  "build": null,
+  "source": "real/opencores__rtc/rtc_top_miter.btor"
+ },
+ "Sasc": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "opencores__sasc",
+  "build": null,
+  "source": "real/opencores__sasc/sasc_top_miter.btor"
+ },
+ "SbdSqrtFp": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "opencores__sbd_sqrt_fp",
+  "build": null,
+  "source": "real/opencores__sbd_sqrt_fp/sbd_sqrt_fp_miter.btor"
+ },
+ "ScalableArbiterDemoFilters": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "opencores__scalable_arbiter__demo_filters",
+  "build": null,
+  "source": "real/opencores__scalable_arbiter__demo_filters/demo_filters_miter.btor"
+ },
+ "Seq": {
+  "objective": "card",
+  "kind": "fixture",
+  "design": null,
+  "source": "smt_ec/tests/fixtures/seq.btor"
+ },
+ "SeqEnc": {
+  "objective": "card",
+  "kind": "fixture",
+  "design": null,
+  "source": "smt_ec/tests/fixtures/seqenc.btor"
+ },
+ "SeqPipe": {
+  "objective": "card",
+  "kind": "fixture",
+  "design": null,
+  "source": "smt_ec/tests/fixtures/seqpipe.btor"
+ },
+ "Test": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "koios__test",
+  "build": null,
+  "source": "real/koios__test/top_miter.btor"
+ },
+ "VideoSystemsQnr": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "opencores__video_systems_qnr",
+  "build": null,
+  "source": "real/opencores__video_systems_qnr/jpeg_qnr_miter.btor"
+ },
+ "VideoSystemsQnrRebuilt": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "opencores__video_systems_qnr",
+  "build": "rebuilt",
+  "source": "real/opencores__video_systems_qnr@rebuilt/jpeg_qnr_miter.btor"
+ },
+ "Watchdog": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "opencores__watchdog",
+  "build": null,
+  "source": "real/opencores__watchdog/watchdog_miter.btor"
+ },
+ "Xtea": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "opencores__xtea",
+  "build": null,
+  "source": "real/opencores__xtea/xtea_miter.btor"
+ },
+ "FhtAmt": {
+  "objective": "lex(cuts,bits)",
+  "kind": "dataset",
+  "design": "opencores__fht",
+  "build": "rebuild_max",
+  "source": "work/opencores__fht@rebuild_max/fht_miter.btor"
+ },
+ "CaPrngAmt": {
+  "objective": "lex(cuts,bits)",
+  "kind": "dataset",
+  "design": "opencores__ca_prng",
+  "build": "rebuild_max",
+  "source": "work/opencores__ca_prng@rebuild_max/ca_prng_miter.btor"
+ },
+ "Diffeq1Amt": {
+  "objective": "lex(cuts,bits)",
+  "kind": "dataset",
+  "design": "vtr__diffeq1",
+  "build": "rebuild_max",
+  "source": "work/vtr__diffeq1@rebuild_max/diffeq_paj_convert_miter.btor"
+ },
+ "Diffeq2Amt": {
+  "objective": "lex(cuts,bits)",
+  "kind": "dataset",
+  "design": "vtr__diffeq2",
+  "build": "rebuild_max",
+  "source": "work/vtr__diffeq2@rebuild_max/diffeq_f_systemC_miter.btor"
+ },
+ "FastAntilogAmt": {
+  "objective": "lex(cuts,bits)",
+  "kind": "dataset",
+  "design": "opencores__fast_antilog",
+  "build": "rebuild_max",
+  "source": "work/opencores__fast_antilog@rebuild_max/AntiLog2_miter.btor"
+ },
+ "RtcAmt": {
+  "objective": "lex(cuts,bits)",
+  "kind": "dataset",
+  "design": "opencores__rtc",
+  "build": "rebuild_max",
+  "source": "work/opencores__rtc@rebuild_max/rtc_top_miter.btor"
+ },
+ "WatchdogAmt": {
+  "objective": "lex(cuts,bits)",
+  "kind": "dataset",
+  "design": "opencores__watchdog",
+  "build": "rebuild_max",
+  "source": "work/opencores__watchdog@rebuild_max/watchdog_miter.btor"
+ },
+ "Gost2814789CfbAmt": {
+  "objective": "lex(cuts,bits)",
+  "kind": "dataset",
+  "design": "opencores__gost28147-89__cfb",
+  "build": "rebuild_max",
+  "source": "work/opencores__gost28147-89__cfb@rebuild_max/gost89_cfb_miter.btor"
+ },
+ "SascAmt": {
+  "objective": "lex(cuts,bits)",
+  "kind": "dataset",
+  "design": "opencores__sasc",
+  "build": "rebuild_max",
+  "source": "work/opencores__sasc@rebuild_max/sasc_top_miter.btor"
+ },
+ "ScalableArbiterDemoFiltersAmt": {
+  "objective": "lex(cuts,bits)",
+  "kind": "dataset",
+  "design": "opencores__scalable_arbiter__demo_filters",
+  "build": "rebuild_max",
+  "source": "work/opencores__scalable_arbiter__demo_filters@rebuild_max/demo_filters_miter.btor"
+ },
+ "XteaAmt": {
+  "objective": "lex(cuts,bits)",
+  "kind": "dataset",
+  "design": "opencores__xtea",
+  "build": "rebuild_max",
+  "source": "work/opencores__xtea@rebuild_max/xtea_miter.btor"
+ },
+ "XteaRst": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "opencores__xtea",
+  "build": null,
+  "source": "real/opencores__xtea/xtea_miter.btor",
+  "reset": "reset",
+  "power_up": "Xtea"
+ },
+ "Diffeq2Rst": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "vtr__diffeq2",
+  "build": null,
+  "source": "real/vtr__diffeq2/diffeq_f_systemC_miter.btor",
+  "reset": "reset",
+  "power_up": "Diffeq2"
+ },
+ "FhtRst": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "opencores__fht",
+  "build": null,
+  "source": "real/opencores__fht/fht_miter.btor",
+  "reset": "!reset",
+  "power_up": "Fht"
+ },
+ "CaPrngRst": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "opencores__ca_prng",
+  "build": null,
+  "source": "real/opencores__ca_prng/ca_prng_miter.btor",
+  "reset": "!reset_n",
+  "power_up": "CaPrng"
+ },
+ "ConfigurableCrcCoreRst": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "opencores__configurable_crc_core",
+  "build": null,
+  "source": "real/opencores__configurable_crc_core/cfg_crc_miter.btor",
+  "reset": "rst",
+  "power_up": "ConfigurableCrcCore"
+ },
+ "Diffeq1Rst": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "vtr__diffeq1",
+  "build": null,
+  "source": "real/vtr__diffeq1/diffeq_paj_convert_miter.btor",
+  "reset": "reset",
+  "power_up": "Diffeq1"
+ },
+ "PtcRst": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "opencores__ptc",
+  "build": null,
+  "source": "real/opencores__ptc/ptc_top_miter.btor",
+  "reset": "wb_rst_i",
+  "power_up": "Ptc"
+ },
+ "RtcRst": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "opencores__rtc",
+  "build": null,
+  "source": "real/opencores__rtc/rtc_top_miter.btor",
+  "reset": "wb_rst_i",
+  "power_up": "Rtc"
+ },
+ "WatchdogRst": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "opencores__watchdog",
+  "build": null,
+  "source": "real/opencores__watchdog/watchdog_miter.btor",
+  "reset": "wb_rst_i",
+  "power_up": "Watchdog"
+ },
+ "SascRst": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "opencores__sasc",
+  "build": null,
+  "source": "real/opencores__sasc/sasc_top_miter.btor",
+  "reset": "!rst",
+  "power_up": "Sasc"
+ },
+ "ScalableArbiterDemoFiltersRst": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "opencores__scalable_arbiter__demo_filters",
+  "build": null,
+  "source": "real/opencores__scalable_arbiter__demo_filters/demo_filters_miter.btor",
+  "reset": "reset",
+  "power_up": "ScalableArbiterDemoFilters"
+ },
+ "TestRst": {
+  "objective": "card",
+  "kind": "dataset",
+  "design": "koios__test",
+  "build": null,
+  "source": "real/koios__test/top_miter.btor",
+  "reset": "reset",
+  "power_up": "Test"
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "name": "CaPrng",
+ "tag": "model-sonnet",
+ "problem_sha256": "1fd72fd29730de46c0a93c10d22d2a0f560cc4a818cf24217636fd012f08e7c1",
+ "model_requested": "sonnet",
+ "effort": "default",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "budget_usd": 10.0,
+ "max_turns": 100,
+ "timeout_s": 1800,
+ "isolate_config": true,
+ "auto_memory": false,
+ "condition": {
+  "helpers": false,
+  "source": false,
+  "persist": false
+ },
+ "started_utc": "2026-12-14T21:03:11+00:00",
+ "wall_s": 190.3,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 0.6254714,
+ "turns": 12,
+ "duration_ms": 187430,
+ "duration_api_ms": 140677,
+ "usage": {
+  "input_tokens": 20,
+  "cache_creation_input_tokens": 99761,
+  "cache_read_input_tokens": 436174,
+  "output_tokens": 18277,
+  "output_tokens_details": {
+   "thinking_tokens": 9224
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 99761,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 20,
+   "outputTokens": 18277,
+   "cacheReadInputTokens": 436174,
+   "cacheCreationInputTokens": 99761,
+   "webSearchRequests": 0,
+   "costUSD": 0.6254714,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 9224,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 99761,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 3,
+  "Grep": 1,
+  "Edit": 3,
+  "ToolSearch": 1,
+  "mcp__lean-lsp__lean_diagnostic_messages": 3
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 16,
+ "proof_lines": 187,
+ "witness": {},
+ "objective": {
+  "card": 0
+ },
+ "solution_scrubbed": false,
+ "versions": {
+  "repo_commit": "59aa2d0602fc16c18d6a31ab14a90aea72b49842",
+  "repo_dirty": true,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles with no errors, no `sorry`, and no disallowed tactics. I only checked for errors with `lean_diagnostic_messages`; I did not run `lean_verify` or the checker.\n\n**Maximal cut set:** the empty set. `witness` has every select bit at 0, so `card witness = 0`. `witness_max : miter.IsMax admissible card witness` is proved, and `max_cut_set := \u27e8witness, witness_max\u27e9`.\n\n**Invariant for validity (`witness_valid`):** `g.ca_state_reg = m.ca_state_reg \u2227 g.update_rule_reg = m.update_rule_reg`, used with `Miter.valid_of_inv`. It holds at power-up because `init` says exactly this. With every cut off, `mod.step` computes the same next state as `orig.step`, which I proved with `bv_decide`. The check follows from the first equality.\n\n**Refuting larger sets:** every non-empty admissible set is invalid. Each single bit is shown to be 0 by `bv_decide` on one concrete trace, from a power-up pair with shared registers `c` and `r`. The bits are handled in this order, and each proof may assume the earlier bits are already 0:\n\n| Bit | Trace | Why it fails |\n|---|---|---|\n| 10 | check at cycle 0, `ca_state_reg = 0x80000000` | the mod copy masks bit 31, the golden copy does not |\n| 1 | one step: `load_init` with data all ones, reset released | mod is forced to 0, golden loads the data |\n| 0 | one step: reset asserted, state `1`, rule `0x7F` | golden clears to 0, mod ends nonzero |\n| 5 | one step: no load, no `next_pattern` | mod updates, golden holds |\n| 4, 7, 8, 14 | one step: `next_pattern` set, `load_init` clear | mod holds (4, 8, 14) or loads data instead of the CA update (7) |\n| 6, 15 | one step: `load_init` with data `2`, `next_pattern` clear | mod uses the CA update (6) or holds (15) |\n| 9 | one step: no load, no `next_pattern` | mod updates, golden holds |\n| 12 | one step: state all ones, rule `0xFF` | mod reads rule bit 7 as 0, golden does not |\n| 3, 2 | two steps: state `1`, rule `0x7F`, new rule `0xFF`, `next_pattern` set | the rule register differs after step 1, so the state differs at step 2 |\n\n`witness_max` chains these in that order and gets `card S = 0` for any valid admissible `S`."
+}

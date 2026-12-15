@@ -1,0 +1,99 @@
+{
+ "name": "Ptc",
+ "tag": "eval-small",
+ "problem_sha256": "74a5e0c43afa9abb029c9434eaa8cd12363e77f3b913d49767d76fd15d4337fb",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": false,
+ "started_utc": "2026-12-09T22:11:51+00:00",
+ "wall_s": 160.8,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 0.6791768000000001,
+ "turns": 6,
+ "duration_ms": 147881,
+ "duration_api_ms": 120078,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 47774,
+  "cache_read_input_tokens": 117064,
+  "output_tokens": 13677,
+  "output_tokens_details": {
+   "thinking_tokens": 8976
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 47774,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 13677,
+   "cacheReadInputTokens": 117064,
+   "cacheCreationInputTokens": 47774,
+   "webSearchRequests": 0,
+   "costUSD": 0.6791768000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 8976,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 47774,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 2,
+  "Edit": 1,
+  "ToolSearch": 1,
+  "mcp__lean-lsp__lean_diagnostic_messages": 1
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 8,
+ "proof_lines": 102,
+ "witness": {},
+ "objective": {
+  "card": 0
+ },
+ "versions": {
+  "repo_commit": "ecbe4ff5c63f6d4a73828ac8db78e440e48fd9f9",
+  "repo_dirty": false,
+  "claude_code": "2.1.330 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "The proof is finished: `Problem.lean` compiles with no errors, warnings or `sorry`.\n\n**Maximal cut set:** none of the 21 cuts can be on. `witness` sets every select bit to 0, so card is 0. Every single cut changes an output on some reachable state and input.\n\n**Proving the witness valid:** the invariant `Inv` says each pair of matching registers in the two copies is equal (ctrl, cntr, lrc, hrc, pwm_pad_o, int_sig). With every cut off, the modified step does exactly what the original step does, so `Inv` is kept from one cycle to the next and makes the check pass. `bv_decide` proves both facts once the definitions are unfolded, and `Miter.valid_of_inv` gives validity.\n\n**Refuting the larger sets:** I proved that every valid assignment has all 21 bits at 0, using two lemmas. Each one specializes `Valid` to a few concrete starts and inputs, leaves the select bits symbolic, and lets `bv_decide` finish it.\n- **`comb_zero`** covers the cuts that act directly on the check (34\u201346), using the check at cycle 0 under 8 inputs:\n  - Three reads at addresses 4, 8 and 12, with hrc, lrc and ctrl set different from cntr, catch the read-mux cuts 34\u201336.\n  - Five bus inputs catch the ack/err cuts 37\u201346. They vary cyc and stb, whether the address decodes (address 0 versus 0x8000), and whether `wb_sel_i` is 15.\n- **`pwm_zero`** covers the pwm register cuts (24\u201327, 101, 102, 135, 136), using the check at cycle 1 from 5 starting states:\n  - pwm=1 during a reset.\n  - pwm=1 and pwm=0 with the timer idle.\n  - An lrc match with pwm=1.\n  - An hrc match with pwm=0.\n\nBecause every bit is forced to 0, any admissible valid assignment has card 0, which is no more than the witness's."
+}

@@ -1,0 +1,107 @@
+{
+ "name": "ConfigurableCrcCore",
+ "tag": "model-sonnet",
+ "problem_sha256": "e478da6f659fda2e05b105f7405744d027b716e1679dc7750bac974fbf9d725f",
+ "model_requested": "sonnet",
+ "effort": "default",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "budget_usd": 10.0,
+ "max_turns": 100,
+ "timeout_s": 1800,
+ "isolate_config": true,
+ "auto_memory": false,
+ "condition": {
+  "helpers": false,
+  "source": false,
+  "persist": false
+ },
+ "started_utc": "2026-12-14T21:00:12+00:00",
+ "wall_s": 64.2,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 0.27871,
+ "turns": 10,
+ "duration_ms": 59986,
+ "duration_api_ms": 51921,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 49271,
+  "cache_read_input_tokens": 90460,
+  "output_tokens": 7256,
+  "output_tokens_details": {
+   "thinking_tokens": 3545
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 49271,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 7256,
+   "cacheReadInputTokens": 90460,
+   "cacheCreationInputTokens": 49271,
+   "webSearchRequests": 0,
+   "costUSD": 0.27871,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3545,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 49271,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 2,
+  "Edit": 4,
+  "ToolSearch": 1,
+  "mcp__lean-lsp__lean_diagnostic_messages": 2
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 2,
+ "proof_lines": 56,
+ "witness": {},
+ "objective": {
+  "card": 0
+ },
+ "solution_scrubbed": false,
+ "versions": {
+  "repo_commit": "59aa2d0602fc16c18d6a31ab14a90aea72b49842",
+  "repo_dirty": true,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles with no errors, and the diagnostics check came back empty.\n\n- **Cut set proved maximal:** the empty set, with every `pc_sel` at 0 (`witness`, card 0). I first expected `pc_sel8` or `pc_sel9` to be a free cut. The bit-2 mux is also enabled when `pc_sel4 = 0`, so they do change the output, and `bv_decide` confirmed that. No cut is valid.\n- **Invariant:** `g.dat_o = m.dat_o`. With every cut off, the muxed next-state function reduces to the golden one, so `Miter.valid_of_inv` goes through with `bv_decide`, and the check follows from the equality.\n- **Refutation of larger sets:**\n  - `key` turns validity of any `S` into one-step equality of the golden and muxed next-state functions. It uses state `d`, input `i` with `rst = 0`, and the run `fun _ => i` at cycle 1, where the check compares the two states.\n  - `forced` instantiates that equality on 16 concrete cases and has `bv_decide` derive that all twelve `pc_sel` bits are 0.\n  - The cases are states `0` and `31`, crossed with all eight values of `(crc_en, dat_i, rst_syn)`.\n  - This holds for every combination of cuts, so every valid assignment has card 0.\n  - `witness_max` closes the card comparison with `decide`."
+}

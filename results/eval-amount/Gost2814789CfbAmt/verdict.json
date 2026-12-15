@@ -1,0 +1,20 @@
+{
+ "ok": true,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 25,
+ "proof_lines": 567,
+ "objective": {
+  "cuts": 4,
+  "bits": 0
+ },
+ "witness": {
+  "pc_sel27": 1,
+  "pc_sel_gost89_cfb_ecb_encrypt_2": 1,
+  "pc_sel_gost89_cfb_ecb_encrypt_18": 1,
+  "pc_sel_gost89_cfb_ecb_encrypt_21": 1
+ }
+}

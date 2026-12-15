@@ -1,0 +1,114 @@
+{
+ "name": "Fht",
+ "tag": "model-gemini-4-carbon",
+ "problem_sha256": "2a9df414e00b03f35275d86753f2a62990b6a43acea57e83acbe268c970ae240",
+ "model_requested": "gemini-4-carbon",
+ "effort": "default",
+ "models_used": [
+  "gemini-4-carbon"
+ ],
+ "budget_usd": 10.0,
+ "max_turns": 100,
+ "timeout_s": 1800,
+ "isolate_config": true,
+ "auto_memory": false,
+ "condition": {
+  "helpers": false,
+  "source": false,
+  "persist": false
+ },
+ "started_utc": "2026-12-14T23:26:50+00:00",
+ "wall_s": 509.5,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 1,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 1.4756982,
+ "turns": 18,
+ "duration_ms": 506718,
+ "duration_api_ms": 493600,
+ "usage": {
+  "input_tokens": 542478,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 366422,
+  "output_tokens": 35410,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "gemini-4-carbon": {
+   "inputTokens": 542478,
+   "outputTokens": 35410,
+   "cacheReadInputTokens": 366422,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 1.4756982,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 32000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "gemini-4-carbon",
+   "provider": "firstParty",
+   "costBasis": "unknown"
+  }
+ },
+ "tool_calls": {
+  "Read": 2,
+  "ToolSearch": 2,
+  "mcp__lean-lsp__lean_run_code": 8,
+  "mcp__lean-lsp__lean_diagnostic_messages": 2,
+  "Edit": 1,
+  "mcp__lean-lsp__lean_verify": 2
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 2,
+ "proof_lines": 81,
+ "witness": {
+  "pc_sel1": 1,
+  "pc_sel6": 1,
+  "pc_sel7": 1,
+  "pc_sel9": 1
+ },
+ "objective": {
+  "card": 4
+ },
+ "solution_scrubbed": false,
+ "versions": {
+  "repo_commit": "59aa2d0602fc16c18d6a31ab14a90aea72b49842",
+  "repo_dirty": true,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles cleanly with no `sorry` or errors.\n\n### Summary\n\n- **Maximal Cut Set (`witness`, cardinality 4)**:\n  `pc_sel1 = 1#1`, `pc_sel6 = 1#1`, `pc_sel7 = 1#1`, `pc_sel9 = 1#1`, with all other select bits set to `0#1`.\n  - `pc_sel1` replaces the `cnt < 3` wrap condition with `true`, since 2-bit increment wraps `3#2 + 1#2 = 0#2` identically.\n  - `pc_sel6` and `pc_sel7` do not appear in the transition or check logic.\n  - `pc_sel9` masks the MSB of `temp_d`, which is only read when `cnt = 3#2` to compute `comp_d`; at `cnt = 0#2` on the following cycle, `comp_d` is ignored in favor of `data_d`.\n\n- **Validity Invariant (`Inv`)**:\n  `g.data_o = m.data_o \u2227 g.cnt = m.cnt \u2227 g.data_d = m.data_d \u2227 (g.cnt = 0#2 \u2228 g.comp_d = m.comp_d)`.\n  Using `Miter.valid_of_inv` and `bv_decide`, this holds from any shared initial state, is preserved across steps (since any discrepancy in `comp_d` created from `temp_d` at `cnt = 3#2` only occurs when `cnt` transitions to `0#2`, where `comp_d` is unused and overwritten from `data_d`), and guarantees output agreement (`g.data_o = m.data_o`).\n\n- **Refutation of Larger Sets (`bound_of_valid`)**:\n  We instantiate `Valid` on three short traces (1, 2, and 3 cycles with `reset = 1#1` and `data_i = 0#8`) starting from concrete allowed initial states at `cnt = 2#2`, `cnt = 1#2`, and `cnt = 0#2` (`g_t1`, `g_t2`, `g_t3`). Together with `admissible`, `bv_decide` proves that any admissible valid assignment must have `pc_sel0, pc_sel2, pc_sel3, pc_sel4, pc_sel5, pc_sel8, pc_sel11, pc_sel12, pc_sel13, pc_sel14` all equal to `0#1`, bounding `card S \u2264 4 = card witness`."
+}

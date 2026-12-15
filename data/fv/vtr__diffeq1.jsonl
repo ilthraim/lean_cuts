@@ -1,0 +1,16 @@
+{"ts": 1794795194.2211535, "phase": "selfcheck", "module": "diffeq_paj_convert", "idx": null, "type": "self-check", "line": null, "valid": true, "verdict": "proven"}
+{"ts": 1794795194.2220094, "phase": "gate", "module": "diffeq_paj_convert", "idx": null, "type": "elab-gate", "line": null, "valid": true, "verdict": "proven"}
+{"ts": 1794795194.2235096, "phase": "cuts", "module": "diffeq_paj_convert", "idx": 0, "type": "if(keep-false)", "line": 20, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795194.2238283, "phase": "cuts", "module": "diffeq_paj_convert", "idx": 1, "type": "if(keep-true)", "line": 20, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795194.22414, "phase": "cuts", "module": "diffeq_paj_convert", "idx": 2, "type": "if(keep-false)", "line": 26, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795194.2244127, "phase": "cuts", "module": "diffeq_paj_convert", "idx": 3, "type": "if(keep-true)", "line": 26, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795194.224743, "phase": "cuts", "module": "diffeq_paj_convert", "idx": 4, "type": "if(keep-false)", "line": 32, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795194.2251282, "phase": "cuts", "module": "diffeq_paj_convert", "idx": 5, "type": "if(keep-true)", "line": 32, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795194.2255936, "phase": "cuts", "module": "diffeq_paj_convert", "idx": 6, "type": "bitshrink", "line": 13, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795194.2259538, "phase": "cuts", "module": "diffeq_paj_convert", "idx": 7, "type": "bitshrink", "line": 14, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795194.2263243, "phase": "cuts", "module": "diffeq_paj_convert", "idx": 8, "type": "bitshrink", "line": 15, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795194.2266588, "phase": "cuts", "module": "diffeq_paj_convert", "idx": 9, "type": "bitshrink", "line": 16, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795194.226957, "phase": "cuts", "module": "diffeq_paj_convert", "idx": 10, "type": "force-const(0)", "line": 17, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795194.2272878, "phase": "cuts", "module": "diffeq_paj_convert", "idx": 11, "type": "force-const(1)", "line": 17, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795194.2287464, "phase": "consolidate", "module": "diffeq_paj_convert", "idx": -1, "type": "consolidated", "line": null, "valid": true, "verdict": "proven", "applied": 0, "elapsed": 0.0}
+{"ts": 1794795194.2290773, "phase": "consolidate", "method": "fv", "module": "diffeq_paj_convert", "idx": -1, "type": "joint", "line": null, "valid": true, "verdict": "proven", "applied": 0, "elapsed": 0.0}

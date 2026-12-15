@@ -1,0 +1,125 @@
+{
+ "name": "Sasc",
+ "tag": "abl-helpers",
+ "problem_sha256": "2b4e0cfa4bcebcb01777be4d4b0ac499a07cacfdeadfc070353d343e330e57e4",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": true,
+ "condition": {
+  "helpers": true,
+  "source": false
+ },
+ "started_utc": "2026-12-13T23:35:33+00:00",
+ "wall_s": 3852.5,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 8.8354088,
+ "turns": 83,
+ "duration_ms": 3847390,
+ "duration_api_ms": 1189179,
+ "usage": {
+  "input_tokens": 84,
+  "cache_creation_input_tokens": 610297,
+  "cache_read_input_tokens": 5990184,
+  "output_tokens": 137733,
+  "output_tokens_details": {
+   "thinking_tokens": 90259
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 610297,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 84,
+   "outputTokens": 137733,
+   "cacheReadInputTokens": 5990184,
+   "cacheCreationInputTokens": 610297,
+   "webSearchRequests": 0,
+   "costUSD": 8.8354088,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 90259,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 610297,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 8,
+  "ToolSearch": 1,
+  "mcp__lean-lsp__lean_run_code": 2,
+  "mcp__lean-lsp__lean_diagnostic_messages": 31,
+  "Glob": 1,
+  "Edit": 38,
+  "Grep": 1
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 35,
+ "proof_lines": 403,
+ "witness": {
+  "pc_sel48": 1,
+  "pc_sel_sasc_top_rx_fifo_0": 1,
+  "pc_sel_sasc_top_rx_fifo_4": 1,
+  "pc_sel_sasc_top_rx_fifo_12": 1,
+  "pc_sel_sasc_top_tx_fifo_0": 1,
+  "pc_sel_sasc_top_tx_fifo_4": 1,
+  "pc_sel_sasc_top_tx_fifo_12": 1
+ },
+ "objective": {
+  "card": 7
+ },
+ "versions": {
+  "repo_commit": "dcb4faa1dadba9707993a59a62bd5a43c07844c1",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "The proof is finished: `Problem.lean` compiles with no errors and no `sorry` (only linter and deprecation warnings). It includes `witness`, `witness_max` and `max_cut_set := \u27e8witness, witness_max\u27e9`. I added declarations only before `max_cut_set`, changed no existing line, and the temporary `#eval` experiments are gone. The only `set_option`s are `maxHeartbeats 4000000` and `maxRecDepth`. Some unused simulation helper `def`s are still in the file; they are allowed, but you can delete them.\n\n**Maximal cut set (7 cuts):** `pc_sel48`, `pc_sel_sasc_top_rx_fifo_0`, `rx_fifo_4`, `rx_fifo_12`, `tx_fifo_0`, `tx_fifo_4` and `tx_fifo_12`. These are exactly the selects the model never reads. `pc_sel49` is also unread, but admissibility forbids it together with `pc_sel48`. Every other cut is invalid, whatever the other selects are set to.\n\n**Invariant for validity:** `witness` has the same muxed step and check as the all-zero assignment (`Miter.valid_congr \u2026 rfl rfl`). The all-zero assignment is valid by `Miter.valid_of_inv` with the invariant `m = toM g` (every corresponding register equal). It holds at power-up and is kept by each step; the step and check goals are closed by `bv_decide`.\n\n**Refuting larger sets:** I proved staged lemmas `st0 \u2026 st7`, each saying that `Valid sel` and `admissible sel` force a group of selects to 0. Each lemma uses short concrete traces from hand-picked power-up states with `sel` left symbolic. The checks are unfolded, the zeros from earlier stages are rewritten in, and `bv_decide` closes the goal. That handles cuts that other cuts could mask: for example, cuts 73 and 75 had to be refuted together with the start-detect cuts.\n\nStages, from shallow to deep:\n1. FIFO empty/full comparators.\n2. `txd_o`, the RX FIFO, the TX FIFO.\n3. Transmit shifter and load, `tx_bit_cnt`, `txf_empty_r`, TX memory write enables.\n4. `rxr`/`rx_valid`, the RX bit counter and start detection, `rx_sio_ce`.\n5. DPLL, `change` and `rxd_r1`. These are observed through a fixed setup (counter at 8, `rx_go` on) where the first `rx_sio_ce` pulse triggers a FIFO write.\n6. Hold-register bit-shrinks 50/51, using 11-cycle shift traces.\n\nCut 34 (`change` not cleared by reset) was the hardest, because random simulation missed it:\n- **Why the obvious traces miss it:** after a reset it only shows up as a one-cycle shift in DPLL phase. An edge on `rxd` with `sio_ce_x4` asserted every cycle re-aligns the two copies.\n- **Counterexample:** a 45-cycle trace that clocks the DPLL sparsely around the start-bit edge, so the phase difference survives a full received character. The two copies then write the RX FIFO one cycle apart, which shows on `empty_o` at cycle 44.\n- **How it's proved:** with every other cut already zero and bit 34 set, `sel` has the same step and check as the concrete assignment `single 34`. That assignment is refuted by kernel evaluation (`decide +kernel`).\n\nFinally, `card \u2264 7` follows from all the zero lemmas plus the 48/49 exclusivity, via `bv_omega`.",
+ "original_verdict": {
+  "accepted": false,
+  "reason": "does not compile",
+  "axioms": null,
+  "bv_decide_native": null,
+  "proof_lines": null,
+  "witness": null,
+  "objective": null,
+  "rejudged_utc": "2026-12-14T02:07:07+00:00",
+  "rejudge_reason": "checker could not import PapercutsLean.Helpers (not built on the run host; check_proof now builds imported modules)"
+ }
+}

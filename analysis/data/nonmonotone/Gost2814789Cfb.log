@@ -1,0 +1,65 @@
+Gost2814789Cfb: 63 selects, 26 exclusive pairs, depth 6, built in 0 s
+  pc_sel0: excluded (0 iters, 0.3 s)
+  pc_sel1: excluded (2 iters, 1.7 s)
+  pc_sel10: excluded (1 iters, 2.6 s)
+  pc_sel11: excluded (0 iters, 0.7 s)
+  pc_sel12: excluded (0 iters, 1.0 s)
+  pc_sel13: excluded (0 iters, 0.7 s)
+  pc_sel14: excluded (0 iters, 0.2 s)
+  pc_sel15: excluded (0 iters, 0.1 s)
+  pc_sel16: excluded (0 iters, 0.1 s)
+  pc_sel17: excluded (0 iters, 2.2 s)
+  pc_sel18: excluded (0 iters, 1.7 s)
+  pc_sel19: excluded (0 iters, 0.0 s)
+  pc_sel2: excluded (0 iters, 0.1 s)
+  pc_sel20: excluded (0 iters, 0.1 s)
+  pc_sel21: excluded (0 iters, 0.5 s)
+  pc_sel22: excluded (0 iters, 0.3 s)
+  pc_sel23: undecided
+  pc_sel24: valid alone
+  pc_sel25: excluded (0 iters, 0.9 s)
+  pc_sel26: excluded (0 iters, 0.1 s)
+  pc_sel27: valid alone
+  pc_sel28: rescued with ['pc_sel_gost89_cfb_ecb_encrypt_2', 'pc_sel_gost89_cfb_ecb_encrypt_21'] (1 iters, 279.7 s)
+  pc_sel29: excluded (0 iters, 0.5 s)
+  pc_sel3: excluded (0 iters, 1.3 s)
+  pc_sel30: excluded (0 iters, 0.4 s)
+  pc_sel31: excluded (0 iters, 1.2 s)
+  pc_sel32: excluded (0 iters, 1.2 s)
+  pc_sel4: excluded (0 iters, 0.1 s)
+  pc_sel5: excluded (0 iters, 0.1 s)
+  pc_sel6: valid alone
+  pc_sel7: valid alone
+  pc_sel8: valid alone
+  pc_sel9: excluded (0 iters, 1.9 s)
+  pc_sel_gost89_cfb_ecb_encrypt_0: excluded (0 iters, 0.7 s)
+  pc_sel_gost89_cfb_ecb_encrypt_1: excluded (0 iters, 1.1 s)
+  pc_sel_gost89_cfb_ecb_encrypt_10: excluded (0 iters, 0.2 s)
+  pc_sel_gost89_cfb_ecb_encrypt_11: excluded (0 iters, 1.0 s)
+  pc_sel_gost89_cfb_ecb_encrypt_12: excluded (0 iters, 1.3 s)
+  pc_sel_gost89_cfb_ecb_encrypt_13: excluded (0 iters, 1.3 s)
+  pc_sel_gost89_cfb_ecb_encrypt_14: excluded (0 iters, 2.5 s)
+  pc_sel_gost89_cfb_ecb_encrypt_15: excluded (0 iters, 0.2 s)
+  pc_sel_gost89_cfb_ecb_encrypt_16: excluded (0 iters, 2.8 s)
+  pc_sel_gost89_cfb_ecb_encrypt_17: excluded (0 iters, 2.6 s)
+  pc_sel_gost89_cfb_ecb_encrypt_18: rescued with ['pc_sel27', 'pc_sel_gost89_cfb_ecb_encrypt_2', 'pc_sel_gost89_cfb_ecb_encrypt_21']
+  pc_sel_gost89_cfb_ecb_encrypt_19: rescued with ['pc_sel_gost89_cfb_ecb_encrypt_2'] (0 iters, 298.1 s)
+  pc_sel_gost89_cfb_ecb_encrypt_2: valid alone
+  pc_sel_gost89_cfb_ecb_encrypt_20: valid alone
+  pc_sel_gost89_cfb_ecb_encrypt_21: valid alone
+  pc_sel_gost89_cfb_ecb_encrypt_22: excluded (0 iters, 2.6 s)
+  pc_sel_gost89_cfb_ecb_encrypt_23: valid alone
+  pc_sel_gost89_cfb_ecb_encrypt_3: excluded (0 iters, 2.1 s)
+  pc_sel_gost89_cfb_ecb_encrypt_4: excluded (0 iters, 0.2 s)
+  pc_sel_gost89_cfb_ecb_encrypt_5: excluded (0 iters, 0.7 s)
+  pc_sel_gost89_cfb_ecb_encrypt_6: excluded (0 iters, 0.8 s)
+  pc_sel_gost89_cfb_ecb_encrypt_7: excluded (0 iters, 1.3 s)
+  pc_sel_gost89_cfb_ecb_encrypt_8: excluded (0 iters, 0.2 s)
+  pc_sel_gost89_cfb_ecb_encrypt_9: excluded (0 iters, 0.9 s)
+  pc_sel_gost89_cfb_ecb_encrypt_rnd_0: excluded (0 iters, 0.4 s)
+  pc_sel_gost89_cfb_ecb_encrypt_rnd_1: excluded (0 iters, 0.2 s)
+  pc_sel_gost89_cfb_ecb_encrypt_rnd_2: excluded (0 iters, 0.1 s)
+  pc_sel_gost89_cfb_ecb_encrypt_rnd_3: excluded (0 iters, 0.2 s)
+  pc_sel_gost89_cfb_ecb_encrypt_rnd_4: excluded (0 iters, 0.5 s)
+  pc_sel_gost89_cfb_ecb_encrypt_rnd_5: excluded (0 iters, 0.2 s)
+Gost2814789Cfb: {'excluded': 50, 'undecided': 1, 'valid alone': 9, 'rescued': 3}; 56 traces; 2195 s

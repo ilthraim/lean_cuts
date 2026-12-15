@@ -1,0 +1,109 @@
+{
+ "name": "Watchdog",
+ "tag": "model-gemini-4-carbon",
+ "problem_sha256": "447d849234e060fc56f44996d4d57778fe3f36fb0d1252723da6c0eb7b6aacb7",
+ "model_requested": "gemini-4-carbon",
+ "effort": "default",
+ "models_used": [
+  "gemini-4-carbon"
+ ],
+ "budget_usd": 10.0,
+ "max_turns": 100,
+ "timeout_s": 1800,
+ "isolate_config": true,
+ "auto_memory": false,
+ "condition": {
+  "helpers": false,
+  "source": false,
+  "persist": false
+ },
+ "started_utc": "2026-12-14T23:26:07+00:00",
+ "wall_s": 398.2,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 1,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 0.8227006000000001,
+ "turns": 14,
+ "duration_ms": 395350,
+ "duration_api_ms": 381913,
+ "usage": {
+  "input_tokens": 305415,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 201906,
+  "output_tokens": 19168,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "gemini-4-carbon": {
+   "inputTokens": 305415,
+   "outputTokens": 19168,
+   "cacheReadInputTokens": 201906,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.8227006000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 32000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "gemini-4-carbon",
+   "provider": "firstParty",
+   "costBasis": "unknown"
+  }
+ },
+ "tool_calls": {
+  "Read": 3,
+  "ToolSearch": 2,
+  "mcp__lean-lsp__lean_diagnostic_messages": 2,
+  "mcp__lean-lsp__lean_run_code": 4,
+  "Edit": 1,
+  "mcp__lean-lsp__lean_verify": 1
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 2,
+ "proof_lines": 100,
+ "witness": {},
+ "objective": {
+  "card": 0
+ },
+ "solution_scrubbed": false,
+ "versions": {
+  "repo_commit": "59aa2d0602fc16c18d6a31ab14a90aea72b49842",
+  "repo_dirty": true,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` compiles with no errors and no `sorry`.\n\n### Summary\n- **Maximal cut set (`witness`)**: The empty cut set (`pc_sel0 = ... = pc_sel16 = 0#1`, `card witness = 0`). No non-empty admissible cut assignment preserves equivalence across all allowed power-up states and input sequences.\n- **Invariant (`witness_valid`)**: Exact register equality (`init`, i.e., `wb_dat_o`, `stb`, `wb_int_o`, `dat_ir`, and `we` agree between `orig` and `mod`), verified inductively via `Miter.valid_of_inv` and `bv_decide`.\n- **Refutation of larger sets (`suite_kills_all` / `witness_max`)**: A suite of 9 two-cycle concrete runs (`suite`) starting from shared initial states:\n  1. `stb = 0` and `stb = 1` at cycle 0 directly observe `stb_papercuts`, ruling out `pc_sel13` and `pc_sel14`.\n  2. One cycle with `(wb_cyc_i, wb_stb_i) = (1, 0)` and `(0, 1)` observes `stb.next` at cycle 1, ruling out `pc_sel9` and `pc_sel10`.\n  3. Initial states covering `(stb, we) \u2208 {(1,1), (1,0), (0,1), (0,0)}`, `dat_ir = 0x80000000` (testing MSB bit-shrink `pc_sel8`), `wb_dat_o \u2208 {0, 10, 0xffffffff}`, and `wb_int_o \u2208 {0, 1}` expose mismatches in `wb_dat_o.next` and `wb_int_o.next` at cycle 1, ruling out all remaining cuts and combinations (`pc_sel0`\u2013`pc_sel8`, `pc_sel11`\u2013`pc_sel12`, `pc_sel15`\u2013`pc_sel16`) via `bv_decide`."
+}

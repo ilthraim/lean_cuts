@@ -1,0 +1,16 @@
+CaPrng: 14 selects, 6 exclusive pairs, depth 10, built in 1 s
+  pc_sel0: excluded (0 iters, 0.7 s)
+  pc_sel1: excluded (0 iters, 0.2 s)
+  pc_sel10: excluded (0 iters, 0.2 s)
+  pc_sel12: excluded (0 iters, 1.5 s)
+  pc_sel14: excluded (0 iters, 0.4 s)
+  pc_sel15: excluded (0 iters, 0.6 s)
+  pc_sel2: excluded (0 iters, 0.5 s)
+  pc_sel3: excluded (0 iters, 0.6 s)
+  pc_sel4: excluded (0 iters, 0.2 s)
+  pc_sel5: excluded (0 iters, 0.5 s)
+  pc_sel6: excluded (0 iters, 0.3 s)
+  pc_sel7: excluded (0 iters, 0.3 s)
+  pc_sel8: excluded (0 iters, 0.2 s)
+  pc_sel9: excluded (0 iters, 2.8 s)
+CaPrng: {'excluded': 14}; 14 traces; 10 s

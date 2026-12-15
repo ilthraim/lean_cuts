@@ -1,0 +1,16 @@
+{"ts": 1794795172.4609175, "phase": "selfcheck", "module": "cfg_crc", "idx": null, "type": "self-check", "line": null, "valid": true, "verdict": "proven"}
+{"ts": 1794795172.46153, "phase": "gate", "module": "cfg_crc", "idx": null, "type": "elab-gate", "line": null, "valid": true, "verdict": "proven"}
+{"ts": 1794795172.4630947, "phase": "cuts", "module": "cfg_crc", "idx": 0, "type": "if(keep-false)", "line": 18, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795172.463402, "phase": "cuts", "module": "cfg_crc", "idx": 1, "type": "if(keep-true)", "line": 18, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795172.463687, "phase": "cuts", "module": "cfg_crc", "idx": 2, "type": "if(keep-false)", "line": 21, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795172.4639747, "phase": "cuts", "module": "cfg_crc", "idx": 3, "type": "if(keep-true)", "line": 21, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795172.4642506, "phase": "cuts", "module": "cfg_crc", "idx": 4, "type": "if(keep-false)", "line": 24, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795172.4645164, "phase": "cuts", "module": "cfg_crc", "idx": 5, "type": "if(keep-true)", "line": 24, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795172.4648147, "phase": "cuts", "module": "cfg_crc", "idx": 6, "type": "binop(xor,keep-left)", "line": 12, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795172.46527, "phase": "cuts", "module": "cfg_crc", "idx": 7, "type": "binop(xor,keep-right)", "line": 12, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795172.4655693, "phase": "cuts", "module": "cfg_crc", "idx": 8, "type": "binop(xor,keep-left)", "line": 25, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795172.4658418, "phase": "cuts", "module": "cfg_crc", "idx": 9, "type": "binop(xor,keep-right)", "line": 25, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795172.4661407, "phase": "cuts", "module": "cfg_crc", "idx": 10, "type": "force-const(0)", "line": 12, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795172.4664304, "phase": "cuts", "module": "cfg_crc", "idx": 11, "type": "force-const(1)", "line": 12, "valid": false, "verdict": "cex", "shrink_amount": 1, "elapsed": 0.0}
+{"ts": 1794795172.4678454, "phase": "consolidate", "module": "cfg_crc", "idx": -1, "type": "consolidated", "line": null, "valid": true, "verdict": "proven", "applied": 0, "elapsed": 0.0}
+{"ts": 1794795172.4681761, "phase": "consolidate", "method": "fv", "module": "cfg_crc", "idx": -1, "type": "joint", "line": null, "valid": true, "verdict": "proven", "applied": 0, "elapsed": 0.0}

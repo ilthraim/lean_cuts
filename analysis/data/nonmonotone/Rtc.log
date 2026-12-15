@@ -1,0 +1,20 @@
+Rtc: 18 selects, 6 exclusive pairs, depth 10, built in 1 s
+  pc_sel135: valid alone
+  pc_sel136: valid alone
+  pc_sel137: excluded (0 iters, 0.8 s)
+  pc_sel138: excluded (0 iters, 0.2 s)
+  pc_sel139: excluded (0 iters, 0.0 s)
+  pc_sel140: excluded (0 iters, 0.0 s)
+  pc_sel141: excluded (0 iters, 0.0 s)
+  pc_sel142: excluded (0 iters, 0.1 s)
+  pc_sel143: excluded (0 iters, 0.5 s)
+  pc_sel144: excluded (0 iters, 0.1 s)
+  pc_sel145: excluded (0 iters, 0.0 s)
+  pc_sel146: excluded (0 iters, 0.4 s)
+  pc_sel147: excluded (0 iters, 0.1 s)
+  pc_sel148: excluded (0 iters, 0.1 s)
+  pc_sel149: excluded (0 iters, 0.1 s)
+  pc_sel150: excluded (0 iters, 0.1 s)
+  pc_sel289: excluded (0 iters, 0.1 s)
+  pc_sel290: excluded (0 iters, 0.0 s)
+Rtc: {'valid alone': 2, 'excluded': 16}; 16 traces; 3189 s

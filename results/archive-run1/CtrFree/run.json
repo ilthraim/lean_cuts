@@ -1,0 +1,16 @@
+{
+ "name": "CtrFree",
+ "tag": "run1",
+ "model": "opus",
+ "status": "finished",
+ "wall_s": 29.6,
+ "cost_usd": 0.1631732,
+ "turns": 9,
+ "accepted": true,
+ "reason": null,
+ "bv_decide_native": 3,
+ "proof_lines": 41,
+ "agent_summary": "`Problem.lean` now compiles with no errors and no `sorry`. The only changes are the replaced `sorry` and three helper theorems inserted just before `max_cut_set`.\n\n**Maximal cut set:** `pc_sel0 = 1`, `pc_sel1 = 0`, which is 1 cut. The design is a counter that starts at 0, counts up to 127 and then wraps back to 0. Bit 7 is never set, so the `pc_sel0` cut (which forces bit 7 to 0) never changes anything.\n\n**Invariant** (`valid_best`, proved with `Miter.valid_of_inv`): `m.q = g.q \u2227 g.q < 128#8`. It holds at power-up because both registers start at 0. It is preserved by each step and implies the check; `bv_decide` proves both after unfolding the step and check definitions.\n\n**Refuting larger sets** (`invalid_sel1`): any assignment with `pc_sel1 = 1` fails on cycle 0, from the all-zero power-up state with any input. There `done` is forced to 1, but the golden `done_orig` is 0 because `q = 0 \u2260 127`. So every valid assignment has `pc_sel1 = 0`. It follows that its `card` is `pc_sel0.toNat \u2264 1`, which `omega` closes.",
+ "archive": true,
+ "note": "run before the repository split: older prompt (no witness), default effort, older Gen file header; witness, if present, read off solution.lean by hand"
+}

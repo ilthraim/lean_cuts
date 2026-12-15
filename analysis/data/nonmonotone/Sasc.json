@@ -1,0 +1,1269 @@
+{
+ "name": "Sasc",
+ "depth": 10,
+ "counts": {
+  "excluded": 172,
+  "valid alone": 11
+ },
+ "cuts": [
+  {
+   "cut": "pc_sel0",
+   "outcome": "excluded",
+   "iters": 15,
+   "s": 2.1,
+   "desc": "sasc_top cut 0: if(keep-false), line 68"
+  },
+  {
+   "cut": "pc_sel1",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.6,
+   "desc": "sasc_top cut 1: if(keep-true), line 68"
+  },
+  {
+   "cut": "pc_sel10",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "sasc_top cut 10: if(keep-false), line 91"
+  },
+  {
+   "cut": "pc_sel100",
+   "outcome": "excluded",
+   "iters": 2,
+   "s": 0.7,
+   "desc": "sasc_top cut 100: force-const(0), line 28"
+  },
+  {
+   "cut": "pc_sel101",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.3,
+   "desc": "sasc_top cut 101: force-const(1), line 28"
+  },
+  {
+   "cut": "pc_sel102",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.3,
+   "desc": "sasc_top cut 102: force-const(0), line 30"
+  },
+  {
+   "cut": "pc_sel103",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.3,
+   "desc": "sasc_top cut 103: force-const(1), line 30"
+  },
+  {
+   "cut": "pc_sel104",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.4,
+   "desc": "sasc_top cut 104: force-const(0), line 31"
+  },
+  {
+   "cut": "pc_sel105",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.3,
+   "desc": "sasc_top cut 105: force-const(1), line 31"
+  },
+  {
+   "cut": "pc_sel106",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "sasc_top cut 106: force-const(0), line 32"
+  },
+  {
+   "cut": "pc_sel107",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "sasc_top cut 107: force-const(1), line 32"
+  },
+  {
+   "cut": "pc_sel108",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "sasc_top cut 108: force-const(0), line 33"
+  },
+  {
+   "cut": "pc_sel109",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "sasc_top cut 109: force-const(1), line 33"
+  },
+  {
+   "cut": "pc_sel11",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.4,
+   "desc": "sasc_top cut 11: if(keep-true), line 91"
+  },
+  {
+   "cut": "pc_sel110",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.4,
+   "desc": "sasc_top cut 110: force-const(0), line 34"
+  },
+  {
+   "cut": "pc_sel111",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.4,
+   "desc": "sasc_top cut 111: force-const(1), line 34"
+  },
+  {
+   "cut": "pc_sel112",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.6,
+   "desc": "sasc_top cut 112: force-const(0), line 35"
+  },
+  {
+   "cut": "pc_sel113",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.1,
+   "desc": "sasc_top cut 113: force-const(1), line 35"
+  },
+  {
+   "cut": "pc_sel114",
+   "outcome": "excluded",
+   "iters": 1,
+   "s": 2.4,
+   "desc": "sasc_top cut 114: force-const(0), line 36"
+  },
+  {
+   "cut": "pc_sel115",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.9,
+   "desc": "sasc_top cut 115: force-const(1), line 36"
+  },
+  {
+   "cut": "pc_sel116",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.3,
+   "desc": "sasc_top cut 116: force-const(0), line 37"
+  },
+  {
+   "cut": "pc_sel117",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.0,
+   "desc": "sasc_top cut 117: force-const(1), line 37"
+  },
+  {
+   "cut": "pc_sel12",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "sasc_top cut 12: if(keep-false), line 92"
+  },
+  {
+   "cut": "pc_sel120",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.7,
+   "desc": "sasc_top cut 120: force-const(0), line 39"
+  },
+  {
+   "cut": "pc_sel121",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.6,
+   "desc": "sasc_top cut 121: force-const(1), line 39"
+  },
+  {
+   "cut": "pc_sel122",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.7,
+   "desc": "sasc_top cut 122: force-const(0), line 40"
+  },
+  {
+   "cut": "pc_sel123",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.7,
+   "desc": "sasc_top cut 123: force-const(1), line 40"
+  },
+  {
+   "cut": "pc_sel124",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.8,
+   "desc": "sasc_top cut 124: force-const(0), line 41"
+  },
+  {
+   "cut": "pc_sel125",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.9,
+   "desc": "sasc_top cut 125: force-const(1), line 41"
+  },
+  {
+   "cut": "pc_sel13",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.3,
+   "desc": "sasc_top cut 13: if(keep-true), line 92"
+  },
+  {
+   "cut": "pc_sel14",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.0,
+   "desc": "sasc_top cut 14: if(keep-false), line 101"
+  },
+  {
+   "cut": "pc_sel15",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.9,
+   "desc": "sasc_top cut 15: if(keep-true), line 101"
+  },
+  {
+   "cut": "pc_sel16",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.0,
+   "desc": "sasc_top cut 16: if(keep-false), line 104"
+  },
+  {
+   "cut": "pc_sel17",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.0,
+   "desc": "sasc_top cut 17: if(keep-true), line 104"
+  },
+  {
+   "cut": "pc_sel18",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.0,
+   "desc": "sasc_top cut 18: if(keep-false), line 107"
+  },
+  {
+   "cut": "pc_sel19",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.1,
+   "desc": "sasc_top cut 19: if(keep-true), line 107"
+  },
+  {
+   "cut": "pc_sel2",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.0,
+   "desc": "sasc_top cut 2: if(keep-false), line 71"
+  },
+  {
+   "cut": "pc_sel20",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.3,
+   "desc": "sasc_top cut 20: if(keep-false), line 115"
+  },
+  {
+   "cut": "pc_sel21",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.0,
+   "desc": "sasc_top cut 21: if(keep-true), line 115"
+  },
+  {
+   "cut": "pc_sel22",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.4,
+   "desc": "sasc_top cut 22: if(keep-false), line 118"
+  },
+  {
+   "cut": "pc_sel23",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.4,
+   "desc": "sasc_top cut 23: if(keep-true), line 118"
+  },
+  {
+   "cut": "pc_sel24",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.4,
+   "desc": "sasc_top cut 24: if(keep-false), line 130"
+  },
+  {
+   "cut": "pc_sel25",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.1,
+   "desc": "sasc_top cut 25: if(keep-true), line 130"
+  },
+  {
+   "cut": "pc_sel26",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.2,
+   "desc": "sasc_top cut 26: if(keep-false), line 133"
+  },
+  {
+   "cut": "pc_sel27",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.9,
+   "desc": "sasc_top cut 27: if(keep-true), line 133"
+  },
+  {
+   "cut": "pc_sel28",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.1,
+   "desc": "sasc_top cut 28: if(keep-false), line 136"
+  },
+  {
+   "cut": "pc_sel29",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.1,
+   "desc": "sasc_top cut 29: if(keep-true), line 136"
+  },
+  {
+   "cut": "pc_sel3",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.1,
+   "desc": "sasc_top cut 3: if(keep-true), line 71"
+  },
+  {
+   "cut": "pc_sel30",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.5,
+   "desc": "sasc_top cut 30: if(keep-false), line 151"
+  },
+  {
+   "cut": "pc_sel31",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.6,
+   "desc": "sasc_top cut 31: if(keep-true), line 151"
+  },
+  {
+   "cut": "pc_sel32",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 7.5,
+   "desc": "sasc_top cut 32: if(keep-false), line 159"
+  },
+  {
+   "cut": "pc_sel33",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.5,
+   "desc": "sasc_top cut 33: if(keep-true), line 159"
+  },
+  {
+   "cut": "pc_sel34",
+   "outcome": "valid alone",
+   "desc": "sasc_top cut 34: if(keep-false), line 164"
+  },
+  {
+   "cut": "pc_sel35",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.8,
+   "desc": "sasc_top cut 35: if(keep-true), line 164"
+  },
+  {
+   "cut": "pc_sel36",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.5,
+   "desc": "sasc_top cut 36: if(keep-false), line 167"
+  },
+  {
+   "cut": "pc_sel37",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.1,
+   "desc": "sasc_top cut 37: if(keep-true), line 167"
+  },
+  {
+   "cut": "pc_sel38",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.6,
+   "desc": "sasc_top cut 38: if(keep-false), line 170"
+  },
+  {
+   "cut": "pc_sel39",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.8,
+   "desc": "sasc_top cut 39: if(keep-true), line 170"
+  },
+  {
+   "cut": "pc_sel4",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.5,
+   "desc": "sasc_top cut 4: if(keep-false), line 80"
+  },
+  {
+   "cut": "pc_sel40",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.8,
+   "desc": "sasc_top cut 40: if(keep-false), line 178"
+  },
+  {
+   "cut": "pc_sel41",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.8,
+   "desc": "sasc_top cut 41: if(keep-true), line 178"
+  },
+  {
+   "cut": "pc_sel42",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.7,
+   "desc": "sasc_top cut 42: if(keep-false), line 186"
+  },
+  {
+   "cut": "pc_sel43",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.5,
+   "desc": "sasc_top cut 43: if(keep-true), line 186"
+  },
+  {
+   "cut": "pc_sel44",
+   "outcome": "excluded",
+   "iters": 2,
+   "s": 4.9,
+   "desc": "sasc_top cut 44: if(keep-false), line 195"
+  },
+  {
+   "cut": "pc_sel45",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 4.1,
+   "desc": "sasc_top cut 45: if(keep-true), line 195"
+  },
+  {
+   "cut": "pc_sel46",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.6,
+   "desc": "sasc_top cut 46: if(keep-false), line 203"
+  },
+  {
+   "cut": "pc_sel47",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.9,
+   "desc": "sasc_top cut 47: if(keep-true), line 203"
+  },
+  {
+   "cut": "pc_sel48",
+   "outcome": "valid alone",
+   "desc": "sasc_top cut 48: if(keep-false), line 211"
+  },
+  {
+   "cut": "pc_sel49",
+   "outcome": "valid alone",
+   "desc": "sasc_top cut 49: if(keep-true), line 211"
+  },
+  {
+   "cut": "pc_sel5",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.7,
+   "desc": "sasc_top cut 5: if(keep-true), line 80"
+  },
+  {
+   "cut": "pc_sel50",
+   "outcome": "valid alone",
+   "desc": "sasc_top cut 50: bitshrink, line 17"
+  },
+  {
+   "cut": "pc_sel51",
+   "outcome": "valid alone",
+   "desc": "sasc_top cut 51: bitshrink, line 20"
+  },
+  {
+   "cut": "pc_sel52",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.1,
+   "desc": "sasc_top cut 52: bitshrink, line 23"
+  },
+  {
+   "cut": "pc_sel53",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.0,
+   "desc": "sasc_top cut 53: bitshrink, line 27"
+  },
+  {
+   "cut": "pc_sel54",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.3,
+   "desc": "sasc_top cut 54: bitshrink, line 29"
+  },
+  {
+   "cut": "pc_sel55",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.8,
+   "desc": "sasc_top cut 55: bitshrink, line 42"
+  },
+  {
+   "cut": "pc_sel57",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.8,
+   "desc": "sasc_top cut 57: bitshrink, line 44"
+  },
+  {
+   "cut": "pc_sel58",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.7,
+   "desc": "sasc_top cut 58: binop(and,keep-left), line 76"
+  },
+  {
+   "cut": "pc_sel59",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.0,
+   "desc": "sasc_top cut 59: binop(and,keep-right), line 76"
+  },
+  {
+   "cut": "pc_sel6",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.0,
+   "desc": "sasc_top cut 6: if(keep-false), line 83"
+  },
+  {
+   "cut": "pc_sel60",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.5,
+   "desc": "sasc_top cut 60: binop(and,keep-left), line 76"
+  },
+  {
+   "cut": "pc_sel61",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.2,
+   "desc": "sasc_top cut 61: binop(and,keep-right), line 76"
+  },
+  {
+   "cut": "pc_sel62",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.0,
+   "desc": "sasc_top cut 62: binop(and,keep-left), line 78"
+  },
+  {
+   "cut": "pc_sel63",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.8,
+   "desc": "sasc_top cut 63: binop(and,keep-right), line 78"
+  },
+  {
+   "cut": "pc_sel64",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.3,
+   "desc": "sasc_top cut 64: binop(and,keep-left), line 83"
+  },
+  {
+   "cut": "pc_sel65",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.2,
+   "desc": "sasc_top cut 65: binop(and,keep-right), line 83"
+  },
+  {
+   "cut": "pc_sel66",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.8,
+   "desc": "sasc_top cut 66: binop(or,keep-left), line 92"
+  },
+  {
+   "cut": "pc_sel67",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.9,
+   "desc": "sasc_top cut 67: binop(or,keep-right), line 92"
+  },
+  {
+   "cut": "pc_sel68",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.7,
+   "desc": "sasc_top cut 68: binop(and,keep-left), line 107"
+  },
+  {
+   "cut": "pc_sel69",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.5,
+   "desc": "sasc_top cut 69: binop(and,keep-right), line 107"
+  },
+  {
+   "cut": "pc_sel7",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.9,
+   "desc": "sasc_top cut 7: if(keep-true), line 83"
+  },
+  {
+   "cut": "pc_sel70",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.7,
+   "desc": "sasc_top cut 70: binop(and,keep-left), line 128"
+  },
+  {
+   "cut": "pc_sel71",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.7,
+   "desc": "sasc_top cut 71: binop(and,keep-right), line 128"
+  },
+  {
+   "cut": "pc_sel72",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.6,
+   "desc": "sasc_top cut 72: binop(and,keep-left), line 133"
+  },
+  {
+   "cut": "pc_sel73",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.7,
+   "desc": "sasc_top cut 73: binop(and,keep-right), line 133"
+  },
+  {
+   "cut": "pc_sel74",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.6,
+   "desc": "sasc_top cut 74: binop(and,keep-left), line 136"
+  },
+  {
+   "cut": "pc_sel75",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.7,
+   "desc": "sasc_top cut 75: binop(and,keep-right), line 136"
+  },
+  {
+   "cut": "pc_sel76",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.8,
+   "desc": "sasc_top cut 76: binop(and,keep-left), line 149"
+  },
+  {
+   "cut": "pc_sel77",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.9,
+   "desc": "sasc_top cut 77: binop(and,keep-right), line 149"
+  },
+  {
+   "cut": "pc_sel78",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.9,
+   "desc": "sasc_top cut 78: binop(and,keep-left), line 149"
+  },
+  {
+   "cut": "pc_sel79",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.0,
+   "desc": "sasc_top cut 79: binop(and,keep-right), line 149"
+  },
+  {
+   "cut": "pc_sel8",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.6,
+   "desc": "sasc_top cut 8: if(keep-false), line 88"
+  },
+  {
+   "cut": "pc_sel80",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.9,
+   "desc": "sasc_top cut 80: binop(and,keep-left), line 151"
+  },
+  {
+   "cut": "pc_sel81",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.9,
+   "desc": "sasc_top cut 81: binop(and,keep-right), line 151"
+  },
+  {
+   "cut": "pc_sel82",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 4.1,
+   "desc": "sasc_top cut 82: binop(lor,keep-left), line 167"
+  },
+  {
+   "cut": "pc_sel83",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.1,
+   "desc": "sasc_top cut 83: binop(lor,keep-right), line 167"
+  },
+  {
+   "cut": "pc_sel84",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 4.2,
+   "desc": "sasc_top cut 84: binop(and,keep-left), line 227"
+  },
+  {
+   "cut": "pc_sel85",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.8,
+   "desc": "sasc_top cut 85: binop(and,keep-right), line 227"
+  },
+  {
+   "cut": "pc_sel86",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.0,
+   "desc": "sasc_top cut 86: force-const(0), line 18"
+  },
+  {
+   "cut": "pc_sel87",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.0,
+   "desc": "sasc_top cut 87: force-const(1), line 18"
+  },
+  {
+   "cut": "pc_sel88",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.0,
+   "desc": "sasc_top cut 88: force-const(0), line 19"
+  },
+  {
+   "cut": "pc_sel89",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.6,
+   "desc": "sasc_top cut 89: force-const(1), line 19"
+  },
+  {
+   "cut": "pc_sel9",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.8,
+   "desc": "sasc_top cut 9: if(keep-true), line 88"
+  },
+  {
+   "cut": "pc_sel90",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.3,
+   "desc": "sasc_top cut 90: force-const(0), line 21"
+  },
+  {
+   "cut": "pc_sel91",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.8,
+   "desc": "sasc_top cut 91: force-const(1), line 21"
+  },
+  {
+   "cut": "pc_sel92",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.0,
+   "desc": "sasc_top cut 92: force-const(0), line 22"
+  },
+  {
+   "cut": "pc_sel93",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.0,
+   "desc": "sasc_top cut 93: force-const(1), line 22"
+  },
+  {
+   "cut": "pc_sel94",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.8,
+   "desc": "sasc_top cut 94: force-const(0), line 24"
+  },
+  {
+   "cut": "pc_sel95",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.2,
+   "desc": "sasc_top cut 95: force-const(1), line 24"
+  },
+  {
+   "cut": "pc_sel96",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.1,
+   "desc": "sasc_top cut 96: force-const(0), line 25"
+  },
+  {
+   "cut": "pc_sel97",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.6,
+   "desc": "sasc_top cut 97: force-const(1), line 25"
+  },
+  {
+   "cut": "pc_sel98",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.3,
+   "desc": "sasc_top cut 98: force-const(0), line 26"
+  },
+  {
+   "cut": "pc_sel99",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 2.8,
+   "desc": "sasc_top cut 99: force-const(1), line 26"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_0",
+   "outcome": "valid alone",
+   "desc": "sasc_top_rx_fifo cut 0: if(keep-false), line 23"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_1",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.9,
+   "desc": "sasc_top_rx_fifo cut 1: if(keep-true), line 23"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_10",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.1,
+   "desc": "sasc_top_rx_fifo cut 10: if(keep-false), line 52"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_11",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.7,
+   "desc": "sasc_top_rx_fifo cut 11: if(keep-true), line 52"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_12",
+   "outcome": "valid alone",
+   "desc": "sasc_top_rx_fifo cut 12: if(keep-false), line 55"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_13",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.6,
+   "desc": "sasc_top_rx_fifo cut 13: if(keep-true), line 55"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_14",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.5,
+   "desc": "sasc_top_rx_fifo cut 14: if(keep-false), line 58"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_15",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.4,
+   "desc": "sasc_top_rx_fifo cut 15: if(keep-true), line 58"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_16",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.5,
+   "desc": "sasc_top_rx_fifo cut 16: if(keep-false), line 61"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_17",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.5,
+   "desc": "sasc_top_rx_fifo cut 17: if(keep-true), line 61"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_19",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.4,
+   "desc": "sasc_top_rx_fifo cut 19: bitshrink, line 14"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_2",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.5,
+   "desc": "sasc_top_rx_fifo cut 2: if(keep-false), line 26"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_20",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.4,
+   "desc": "sasc_top_rx_fifo cut 20: bitshrink, line 15"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_21",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.7,
+   "desc": "sasc_top_rx_fifo cut 21: bitshrink, line 16"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_22",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.4,
+   "desc": "sasc_top_rx_fifo cut 22: bitshrink, line 17"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_23",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.2,
+   "desc": "sasc_top_rx_fifo cut 23: binop(and,keep-left), line 49"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_24",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.4,
+   "desc": "sasc_top_rx_fifo cut 24: binop(and,keep-right), line 49"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_25",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.4,
+   "desc": "sasc_top_rx_fifo cut 25: binop(and,keep-left), line 50"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_26",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.6,
+   "desc": "sasc_top_rx_fifo cut 26: binop(and,keep-right), line 50"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_27",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.5,
+   "desc": "sasc_top_rx_fifo cut 27: binop(and,keep-left), line 58"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_28",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.3,
+   "desc": "sasc_top_rx_fifo cut 28: binop(and,keep-right), line 58"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_29",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.3,
+   "desc": "sasc_top_rx_fifo cut 29: force-const(0), line 18"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_3",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.4,
+   "desc": "sasc_top_rx_fifo cut 3: if(keep-true), line 26"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_30",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.4,
+   "desc": "sasc_top_rx_fifo cut 30: force-const(1), line 18"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_4",
+   "outcome": "valid alone",
+   "desc": "sasc_top_rx_fifo cut 4: if(keep-false), line 35"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_5",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.5,
+   "desc": "sasc_top_rx_fifo cut 5: if(keep-true), line 35"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_6",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.8,
+   "desc": "sasc_top_rx_fifo cut 6: if(keep-false), line 38"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_7",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.8,
+   "desc": "sasc_top_rx_fifo cut 7: if(keep-true), line 38"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_8",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.7,
+   "desc": "sasc_top_rx_fifo cut 8: if(keep-false), line 45"
+  },
+  {
+   "cut": "pc_sel_sasc_top_rx_fifo_9",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.5,
+   "desc": "sasc_top_rx_fifo cut 9: if(keep-true), line 45"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_0",
+   "outcome": "valid alone",
+   "desc": "sasc_top_tx_fifo cut 0: if(keep-false), line 23"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_1",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.3,
+   "desc": "sasc_top_tx_fifo cut 1: if(keep-true), line 23"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_10",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.1,
+   "desc": "sasc_top_tx_fifo cut 10: if(keep-false), line 52"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_11",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.8,
+   "desc": "sasc_top_tx_fifo cut 11: if(keep-true), line 52"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_12",
+   "outcome": "valid alone",
+   "desc": "sasc_top_tx_fifo cut 12: if(keep-false), line 55"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_13",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.8,
+   "desc": "sasc_top_tx_fifo cut 13: if(keep-true), line 55"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_14",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.8,
+   "desc": "sasc_top_tx_fifo cut 14: if(keep-false), line 58"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_15",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.8,
+   "desc": "sasc_top_tx_fifo cut 15: if(keep-true), line 58"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_16",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.4,
+   "desc": "sasc_top_tx_fifo cut 16: if(keep-false), line 61"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_17",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.4,
+   "desc": "sasc_top_tx_fifo cut 17: if(keep-true), line 61"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_19",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.1,
+   "desc": "sasc_top_tx_fifo cut 19: bitshrink, line 14"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_2",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.2,
+   "desc": "sasc_top_tx_fifo cut 2: if(keep-false), line 26"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_20",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.1,
+   "desc": "sasc_top_tx_fifo cut 20: bitshrink, line 15"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_21",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.4,
+   "desc": "sasc_top_tx_fifo cut 21: bitshrink, line 16"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_22",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.4,
+   "desc": "sasc_top_tx_fifo cut 22: bitshrink, line 17"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_23",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.8,
+   "desc": "sasc_top_tx_fifo cut 23: binop(and,keep-left), line 49"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_24",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.5,
+   "desc": "sasc_top_tx_fifo cut 24: binop(and,keep-right), line 49"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_25",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.6,
+   "desc": "sasc_top_tx_fifo cut 25: binop(and,keep-left), line 50"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_26",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.0,
+   "desc": "sasc_top_tx_fifo cut 26: binop(and,keep-right), line 50"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_27",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.5,
+   "desc": "sasc_top_tx_fifo cut 27: binop(and,keep-left), line 58"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_28",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.1,
+   "desc": "sasc_top_tx_fifo cut 28: binop(and,keep-right), line 58"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_29",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.8,
+   "desc": "sasc_top_tx_fifo cut 29: force-const(0), line 18"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_3",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.3,
+   "desc": "sasc_top_tx_fifo cut 3: if(keep-true), line 26"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_30",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.5,
+   "desc": "sasc_top_tx_fifo cut 30: force-const(1), line 18"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_4",
+   "outcome": "valid alone",
+   "desc": "sasc_top_tx_fifo cut 4: if(keep-false), line 35"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_5",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.1,
+   "desc": "sasc_top_tx_fifo cut 5: if(keep-true), line 35"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_6",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 1.0,
+   "desc": "sasc_top_tx_fifo cut 6: if(keep-false), line 38"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_7",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 0.9,
+   "desc": "sasc_top_tx_fifo cut 7: if(keep-true), line 38"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_8",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.7,
+   "desc": "sasc_top_tx_fifo cut 8: if(keep-false), line 45"
+  },
+  {
+   "cut": "pc_sel_sasc_top_tx_fifo_9",
+   "outcome": "excluded",
+   "iters": 0,
+   "s": 3.5,
+   "desc": "sasc_top_tx_fifo cut 9: if(keep-true), line 45"
+  }
+ ]
+}

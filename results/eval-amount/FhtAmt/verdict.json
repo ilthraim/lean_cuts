@@ -1,0 +1,20 @@
+{
+ "ok": true,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 2,
+ "proof_lines": 62,
+ "objective": {
+  "cuts": 4,
+  "bits": 21
+ },
+ "witness": {
+  "pc_sel1": 1,
+  "pc_sel6": 7,
+  "pc_sel7": 7,
+  "pc_sel9": 7
+ }
+}

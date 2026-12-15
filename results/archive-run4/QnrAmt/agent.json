@@ -1,0 +1,121 @@
+{
+ "duration_api_ms": 1226495,
+ "stop_reason": "end_turn",
+ "session_id": "f383d385-402d-44ca-9848-59df24a7cade",
+ "total_cost_usd": 6.1939488,
+ "usage": {
+  "input_tokens": 110,
+  "cache_creation_input_tokens": 233953,
+  "cache_read_input_tokens": 7685624,
+  "output_tokens": 139238,
+  "output_tokens_details": {
+   "thinking_tokens": 87596
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 233953,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1385,
+    "cache_read_input_tokens": 228160,
+    "cache_creation_input_tokens": 10127,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 10127
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 110,
+   "outputTokens": 139238,
+   "cacheReadInputTokens": 7685624,
+   "cacheCreationInputTokens": 233953,
+   "webSearchRequests": 0,
+   "costUSD": 6.1939488,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 87596,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 233953,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 87,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I've replaced the `sorry` in `max_cut_set`. `Problem.lean` compiles with no errors and no `sorry`, and I removed all the temporary `#eval` simulation code; only linter warnings remain. I only added helper declarations before the theorem and changed no existing line.\n\nOne thing to check: the axiom check on `max_cut_set` lists, besides `propext`, `Classical.choice` and `Quot.sound`, many auxiliary axioms named `\u2026_native.bv_decide.ax_\u2026`. They come from the `bv_decide` tactic itself, which the hints recommend, not from anything I declared. Your checker should be fine with them, but they are there.\n\n**Largest cut set (14 cuts, 41 bits removed)**\n- Cuts that change the design but are never visible at the outputs:\n  - `pc_sel13 = 4`: the masked bits of the loaded divisor are always zero.\n  - `pc_sel15 = 1`: it only clears `rq[12]`, which isn't an output.\n  - `divider_divider_21 = 1`: it only clears quotient-pipe bit 11, which is dropped anyway.\n- Cuts whose select bits never appear in the step or check functions. For each mutually exclusive pair, one is on:\n  - `divider_12` (or 13), `divider_19` (or 20), `divider_21` (or 22).\n  - `divider_divider_2`, `_10`, `_12`, `_14`, `_18`.\n  - The amounts `divider_18 = 11`, `divider_divider_24 = 12` and `divider_divider_25 = 12`, each at its maximum.\n\n**Validity:** the invariant is that the modified state equals the golden state field by field (`m = toM g`). Each field's next-state function and the output check were closed with `bv_decide` (`best_step`, `best_valid`).\n\n**Refuting larger sets:** I proved that every valid admissible `sel` has all the other cuts at 0 and `pc_sel13 \u2264 4`, `pc_sel15 \u2264 1`, `divider_divider_21 \u2264 1`. Counting then gives at most 14 cuts and at most 41 bits (`omega`). The refutations go from the outputs back towards the inputs, and each stage uses the facts already proved:\n- **Output logic** (`pc_sel0`\u2013`pc_sel16`, the `divider_q`/`spipe` cuts, and the last divider stages): short traces of 0 to 5 cycles from a power-up state with the pipeline already loaded. The other select bits stay symbolic and each group is closed with one `bv_decide` call (`groupA`, `groupB`, `groupC1`, `groupC2`).\n- **Divider input side** (`divider_0`\u2013`divider_5`, `divider_14`, `divider_15`, `pc_sel12`, and `pc_sel13 \u2265 5`): these need traces of 15 or 16 cycles to reach the outputs. A lemma `step_eq` shows that on the chosen trace the symbolic-select run equals the run of one concrete select vector; the inputs are picked so the still-unknown cuts have no effect. The failing check of that concrete run is then confirmed by `decide +kernel`.\n- **Order:** the iz-side cuts come first, using divisor 1, which none of the id-side cuts can change. The id-side cuts follow, using a nonzero dividend. For `pc_sel12`, one trace covers every amount from 1 to 31.",
+ "ttft_ms": 1431,
+ "type": "result",
+ "duration_ms": 2115606,
+ "uuid": "331bbb6e-26b5-4268-88a4-8381732da3b7",
+ "ttft_stream_ms": 932,
+ "time_to_request_ms": 64,
+ "first_content_frame_ms": 933,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "model_usage_since_last_result": {
+  "claude-opus-5-5": {
+   "inputTokens": 110,
+   "outputTokens": 139238,
+   "cacheReadInputTokens": 7685624,
+   "cacheCreationInputTokens": 233953,
+   "webSearchRequests": 0,
+   "costUSD": 6.1939488,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 87596,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 233953,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "credential_expires_at": "2027-01-03T23:09:36.156Z",
+ "written_at": "2026-12-09T00:03:16.415Z"
+}

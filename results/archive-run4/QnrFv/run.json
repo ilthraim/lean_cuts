@@ -1,0 +1,36 @@
+{
+ "name": "QnrFv",
+ "tag": "run4",
+ "model": "opus",
+ "status": "finished",
+ "wall_s": 1813.7,
+ "cost_usd": 5.020108199999999,
+ "turns": 76,
+ "accepted": true,
+ "reason": null,
+ "bv_decide_native": 37,
+ "proof_lines": 900,
+ "agent_summary": "the 44 register updates preserves it. The output check is also proved with `bv_decide`.\n\n**Refuting the larger sets:** I proved that every one of the 43 cuts that actually affects the logic must be 0 in any valid assignment. Each proof assumes only the cuts already ruled out and treats every other select bit as arbitrary:\n- **Near the outputs:** `douten`, `qnt_cnt`, `dep` and the `rq` rounding logic fail at cycle 0 or 1. The `divider_q` cuts fail at cycle 2, the `ddq`/`spipe` cuts at cycle 3, and the `q_pipe`/`s_pipe_12`/`d_pipe_11` cuts at cycles 4\u20135. Each starts from a power-up state with the pipeline already loaded. `simp` unfolds only the registers that feed the outputs, and `bv_decide` refutes with the other select bits symbolic.\n- **Pipeline head:** the `iz`/`id` cuts (`divider_0`\u2013`5`, `14`, `15`) and `pc_sel12` need 15\u201317 cycles to reach the outputs. Every other cut is zero by then, so the selector reduces to 9 bits. A single kernel `decide` over all remaining combinations of those bits refutes each one on a concrete trace. For `divider_4` and `divider_5` I used admissibility (they are a pair) and the earlier result that `divider_2` is 0.\n\nWith all used cuts at 0, the admissibility pairs and the six unpaired free cuts bound `cuts \u2264 14` and `bits \u2264 19`, and `omega` closes the comparison.\n\nI accidentally created an empty file `tail.txt` in the project directory. I can't delete it without a shell, so please remove it, since the checker only allows edits to `Problem.lean`.",
+ "archive": true,
+ "note": "run before the repository split: older prompt (no witness), default effort, older Gen file header; witness, if present, read off solution.lean by hand",
+ "witness": {
+  "pc_sel13": 1,
+  "pc_sel15": 1,
+  "pc_sel_jpeg_qnr_divider_divider_21": 1,
+  "pc_sel_jpeg_qnr_divider_12": 1,
+  "pc_sel_jpeg_qnr_divider_18": 1,
+  "pc_sel_jpeg_qnr_divider_19": 1,
+  "pc_sel_jpeg_qnr_divider_21": 1,
+  "pc_sel_jpeg_qnr_divider_divider_2": 1,
+  "pc_sel_jpeg_qnr_divider_divider_10": 1,
+  "pc_sel_jpeg_qnr_divider_divider_12": 1,
+  "pc_sel_jpeg_qnr_divider_divider_14": 1,
+  "pc_sel_jpeg_qnr_divider_divider_18": 1,
+  "pc_sel_jpeg_qnr_divider_divider_24": 1,
+  "pc_sel_jpeg_qnr_divider_divider_25": 1
+ },
+ "objective": {
+  "cuts": 14,
+  "bits": 19
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "pc_sel0": {
+  "module": "fht",
+  "muxed_select": "pc_sel0",
+  "type": "if(keep-false)",
+  "line": 32,
+  "golden": "golden/fht.sv",
+  "muxed": "muxed/fht_muxed.sv"
+ },
+ "pc_sel1": {
+  "module": "fht",
+  "muxed_select": "pc_sel1",
+  "type": "if(keep-true)",
+  "line": 32,
+  "golden": "golden/fht.sv",
+  "muxed": "muxed/fht_muxed.sv"
+ },
+ "pc_sel2": {
+  "module": "fht",
+  "muxed_select": "pc_sel2",
+  "type": "if(keep-false)",
+  "line": 64,
+  "golden": "golden/fht.sv",
+  "muxed": "muxed/fht_muxed.sv"
+ },
+ "pc_sel3": {
+  "module": "fht",
+  "muxed_select": "pc_sel3",
+  "type": "if(keep-true)",
+  "line": 64,
+  "golden": "golden/fht.sv",
+  "muxed": "muxed/fht_muxed.sv"
+ },
+ "pc_sel4": {
+  "module": "fht",
+  "muxed_select": "pc_sel4",
+  "type": "bitshrink",
+  "line": 7,
+  "golden": "golden/fht.sv",
+  "muxed": "muxed/fht_muxed.sv"
+ },
+ "pc_sel5": {
+  "module": "fht",
+  "muxed_select": "pc_sel5",
+  "type": "bitshrink",
+  "line": 8,
+  "golden": "golden/fht.sv",
+  "muxed": "muxed/fht_muxed.sv"
+ },
+ "pc_sel6": {
+  "module": "fht",
+  "muxed_select": "pc_sel6",
+  "type": "bitshrink",
+  "line": 9,
+  "golden": "golden/fht.sv",
+  "muxed": "muxed/fht_muxed.sv"
+ },
+ "pc_sel7": {
+  "module": "fht",
+  "muxed_select": "pc_sel7",
+  "type": "bitshrink",
+  "line": 10,
+  "golden": "golden/fht.sv",
+  "muxed": "muxed/fht_muxed.sv"
+ },
+ "pc_sel8": {
+  "module": "fht",
+  "muxed_select": "pc_sel8",
+  "type": "bitshrink",
+  "line": 11,
+  "golden": "golden/fht.sv",
+  "muxed": "muxed/fht_muxed.sv"
+ },
+ "pc_sel9": {
+  "module": "fht",
+  "muxed_select": "pc_sel9",
+  "type": "bitshrink",
+  "line": 12,
+  "golden": "golden/fht.sv",
+  "muxed": "muxed/fht_muxed.sv"
+ },
+ "pc_sel11": {
+  "module": "fht",
+  "muxed_select": "pc_sel11",
+  "type": "bitshrink",
+  "line": 14,
+  "golden": "golden/fht.sv",
+  "muxed": "muxed/fht_muxed.sv"
+ },
+ "pc_sel12": {
+  "module": "fht",
+  "muxed_select": "pc_sel12",
+  "type": "case(prune-item)",
+  "line": 41,
+  "golden": "golden/fht.sv",
+  "muxed": "muxed/fht_muxed.sv"
+ },
+ "pc_sel13": {
+  "module": "fht",
+  "muxed_select": "pc_sel13",
+  "type": "case(prune-item)",
+  "line": 45,
+  "golden": "golden/fht.sv",
+  "muxed": "muxed/fht_muxed.sv"
+ },
+ "pc_sel14": {
+  "module": "fht",
+  "muxed_select": "pc_sel14",
+  "type": "case(prune-item)",
+  "line": 49,
+  "golden": "golden/fht.sv",
+  "muxed": "muxed/fht_muxed.sv"
+ }
+}

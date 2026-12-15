@@ -1,0 +1,95 @@
+{
+ "name": "SascRst",
+ "tag": "eval-reset",
+ "problem_sha256": "9a246d29e8e5e9a7f74705f785cd8e7ef3244da64aa023fafb02fb5aeddf8853",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": false,
+ "started_utc": "2026-12-11T21:19:44+00:00",
+ "wall_s": 3087.4,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 4.2805159999999995,
+ "turns": 39,
+ "duration_ms": 3070562,
+ "duration_api_ms": 490512,
+ "usage": {
+  "input_tokens": 54,
+  "cache_creation_input_tokens": 342321,
+  "cache_read_input_tokens": 2601860,
+  "output_tokens": 51068,
+  "output_tokens_details": {
+   "thinking_tokens": 39097
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 342321,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 54,
+   "outputTokens": 51068,
+   "cacheReadInputTokens": 2601860,
+   "cacheCreationInputTokens": 342321,
+   "webSearchRequests": 0,
+   "costUSD": 4.2805159999999995,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 39097,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 342321,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 12,
+  "Glob": 1,
+  "Grep": 3,
+  "Edit": 10,
+  "ToolSearch": 1,
+  "mcp__lean-lsp__lean_diagnostic_messages": 11
+ },
+ "paths_outside_scratch": [],
+ "accepted": false,
+ "reason": "forbidden token `sorry` at line 1089",
+ "axioms": null,
+ "bv_decide_native": null,
+ "proof_lines": null,
+ "witness": null,
+ "objective": null,
+ "versions": {
+  "repo_commit": "d161616e30d8bf7dafae204cfbfced422511f294",
+  "repo_dirty": false,
+  "claude_code": "2.1.341 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "I didn't finish the proof. `Problem.lean` is back to its original contents, still ending in `sorry`, and I added no helper declarations. All the temporary simulation code (the `#eval` harness) has been removed.\n\n**What I found** (by random simulation from reset, not by proof):\n\n- **Likely maximal cut set, 9 cuts:** `pc_sel48` (or its partner `pc_sel49`), `pc_sel_sasc_top_rx_fifo_{0,4,12,27}` and `pc_sel_sasc_top_tx_fifo_{0,4,12,27}`.\n  - `pc_sel48/49` and fifo cuts 0, 4 and 12 never appear in `mod`, so they change nothing.\n  - Cut 27 (in both FIFOs) drops the write enable from the \"guard bit set\" condition. The guard bit is then set whenever `wp+1 = rp`, which only matters once `wp = rp`, and reads clear it before that state is reached.\n  - These 9 cuts together passed 1000 random from-reset runs of 300 cycles each. Every other cut failed on its own in random runs (100 seeds \u00d7 300 cycles).\n- **Invariant I planned for validity:** all registers equal except the two guard bits, plus for each FIFO:\n  - `gb_orig = 1 \u2192 gb_mod = 1`\n  - `gb_orig \u2260 gb_mod \u2192 (wp \u2212 rp) \u2208 {2, 3}`\n\n  It is kept by every step, including reset steps, and it implies the check.\n\n**Why I stopped:** the upper bound needs a refutation for each of the ~174 other cut bits, and each one has to hold whatever the other select bits are set to. Random search found traces of 8 cycles or fewer for about 120 of them. The other ~50 are on the receive/DPLL path and would need hand-designed traces of roughly 20+ cycles. That was more than the remaining budget could cover.\n\n**How I'd continue:**\n1. For each trace, get one equation per register per cycle from a lemma \"`m' = mod.step S m i` \u2192 each field of `m'` equals its `.next` function\". Keep the `run \u2026` states as opaque atoms instead of unfolding them, so terms grow linearly with trace length.\n2. Use `bv_decide` to show each bad bit is 0, with admissibility and the bits already proven 0 as hypotheses.\n3. Finish the card bound with `omega`: each FIFO cut contributes at most 1, and `pc_sel48 + pc_sel49 \u2264 1`."
+}

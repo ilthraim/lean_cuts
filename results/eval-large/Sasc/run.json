@@ -1,0 +1,110 @@
+{
+ "name": "Sasc",
+ "tag": "eval-large",
+ "problem_sha256": "f9f340221e81b016339ea3132d47a5685ab34864e9244cfc59038c8c652f406b",
+ "model_requested": "opus",
+ "effort": "medium",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "budget_usd": 10.0,
+ "timeout_s": 5400,
+ "isolate_config": true,
+ "started_utc": "2026-12-09T23:02:50+00:00",
+ "wall_s": 3661.5,
+ "status": "finished",
+ "result_subtype": "success",
+ "api_trouble": false,
+ "api_trouble_kinds": [],
+ "api_retries": 0,
+ "stderr_lines": 0,
+ "transcript_dropped": {
+  "non_json_lines": 0,
+  "rate_limit_events": 0,
+  "rate_limit_not_allowed": 0
+ },
+ "cost_usd": 6.827350999999998,
+ "turns": 56,
+ "duration_ms": 3656332,
+ "duration_api_ms": 1150256,
+ "usage": {
+  "input_tokens": 68,
+  "cache_creation_input_tokens": 411751,
+  "cache_read_input_tokens": 4800855,
+  "output_tokens": 128645,
+  "output_tokens_details": {
+   "thinking_tokens": 89594
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 411751,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-opus-5-5": {
+   "inputTokens": 68,
+   "outputTokens": 128645,
+   "cacheReadInputTokens": 4800855,
+   "cacheCreationInputTokens": 411751,
+   "webSearchRequests": 0,
+   "costUSD": 6.827350999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 89594,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 411751,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "tool_calls": {
+  "Read": 5,
+  "Grep": 4,
+  "ToolSearch": 1,
+  "Edit": 20,
+  "mcp__lean-lsp__lean_diagnostic_messages": 22,
+  "Glob": 1,
+  "mcp__lean-lsp__lean_goal": 2
+ },
+ "paths_outside_scratch": [],
+ "accepted": true,
+ "reason": null,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "bv_decide_native": 13,
+ "proof_lines": 551,
+ "witness": {
+  "pc_sel48": 1,
+  "pc_sel_sasc_top_rx_fifo_0": 1,
+  "pc_sel_sasc_top_rx_fifo_4": 1,
+  "pc_sel_sasc_top_rx_fifo_12": 1,
+  "pc_sel_sasc_top_tx_fifo_0": 1,
+  "pc_sel_sasc_top_tx_fifo_4": 1,
+  "pc_sel_sasc_top_tx_fifo_12": 1
+ },
+ "objective": {
+  "card": 7
+ },
+ "versions": {
+  "repo_commit": "1700dc49f7510f643defa1257885e97016e41f06",
+  "repo_dirty": false,
+  "claude_code": "2.1.330 (Claude Code)",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_lsp_mcp": "lean-lsp-mcp==0.33.0",
+  "python": "3.14.0"
+ },
+ "agent_summary": "`Problem.lean` now compiles with no errors, no `sorry`, no `#eval` and no `native_decide`. It defines `witness`, proves `witness_max : miter.IsMax admissible card witness`, and proves `max_cut_set` as `\u27e8witness, witness_max\u27e9`. I did not run the `lean_verify` axiom check.\n\n**Maximal cut set (card = 7):** `pc_sel48`, plus cuts 0, 4 and 12 in both `sasc_top_rx_fifo` and `sasc_top_tx_fifo`. None of these select bits appears anywhere in the logic (each only forces an always-0 condition false). `pc_sel49` is also unused, but it is paired with `pc_sel48`, so only one of them can be on. Every other cut changes behaviour on some allowed power-up state.\n\n**Validity invariant:** plain equality, `m = toM g`, where `toM` copies the golden state into the muxed one. `bv_decide` shows that with the witness one step keeps the states equal and the outputs agree.\n\n**Refuting larger sets:** all other ~170 cuts are proven forced to 0 in any valid assignment, whatever the other bits are:\n- I instantiate `Valid S` on hand-picked power-up states and short input traces, evaluate them with `simp`, and let `bv_decide` derive \"these bits are 0\" from all the resulting facts at once. Because the other bits stay symbolic, combinations of cuts that might cancel each other are covered.\n- The bits are cleared in order of how many cycles a cut needs to reach an output. Groups A\u2013H go from depth 0 (cuts inside the check logic, refuted at cycle 0) up to the DPLL/change logic (6\u20138 cycles). Each group uses the zeros already proven, which keeps the symbolic terms small.\n- Three tricks keep the traces short:\n  - Driving `rst = 0` on the cycle being checked makes the fifo full/empty outputs read the `gb` register directly.\n  - Doing an rx-fifo write shows up immediately on empty/dout.\n  - A counter preset to 8 turns a single receive pulse into a visible write.\n- The last three cuts needed long traces:\n  - Cut 51 needs 10 cycles of shifting the transmit register.\n  - Cut 50 needs a transmit load followed by 9 shifts.\n  - Cut 34 (the change register ignoring reset) shifts the DPLL phase by one cycle. That shows up only at cycle 41, after 9 receive pulses. By then every other bit is known to be 0, so this trace runs fully concrete.\n- `witness_max` then bounds the card: the only bits that can be on are the 8 unused ones, and the `pc_sel48`/`pc_sel49` admissibility pair limits those to 7.\n\n**Slow lemmas:** several proofs need `maxHeartbeats 4000000` and `maxRecDepth 100000`. `grpF` and `grpH` each took several minutes to elaborate. They finished, but a checker with a per-file time limit could time out on them."
+}
