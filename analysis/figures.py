@@ -73,8 +73,8 @@ def cactus(out_dir: str) -> str:
 
 # ---------------------------------------------------------------------------------------- non-monotone
 NONMONO_ORDER = ["CaPrng", "ConfigurableCrcCore", "Diffeq1", "Diffeq2", "FastAntilog", "Fht", "Ptc", "Rtc",
-                 "Watchdog", "Gost2814789Cfb", "Sasc", "SbdSqrtFp", "ScalableArbiterDemoFilters", "Test", "Xtea",
-                 "VideoSystemsQnr", "QnrFv"]
+                 "Watchdog", "Gost2814789Cfb", "Sasc", "SbdSqrtFp", "ScalableArbiterDemoFilters", "Test", "Xtea"]
+# the qnr problems were searched too (analysis/data/nonmonotone) but are not in the report
 OUTCOMES = ["valid alone", "excluded", "rescued", "undecided"]
 SHORT = {"ScalableArbiterDemoFilters": "ScalableArbiter", "Gost2814789Cfb": "Gost", "ConfigurableCrcCore": "ConfigCrcCore"}
 
